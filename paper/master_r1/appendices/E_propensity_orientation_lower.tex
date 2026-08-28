@@ -1,0 +1,75 @@
+\section{Proof of the P lower mechanism}
+\label{app:lower-p}
+
+Assume first \(n\ge16\) and \(s^2\ge q_n\).  Put
+\begin{align}
+ r&=s,\quad v_b=b\wedge s,\quad \eta_b=v_b/4,
+ \quad \gamma=r/64,\\
+ \Delta&=\eta_b\gamma,\quad N=2n,
+ \quad p=\lceil e^{4Nr^2}\rceil.
+\end{align}
+Use the classes in \eqref{eq:p-classes}.  Both labels have
+\(\mu=\sigma\gamma\phi_j\).  Label zero has
+\((\bet,\pi)=(0,\sigma\eta_b\phi_j)\), while label one has
+\((\bet,\pi)=(\Delta,0)\).  The binary conditionals are again
+\eqref{eq:o-binary-conditionals}.
+
+All masses are nonnegative because \(\eta_b\le1/4\),
+\(\gamma\le1/64\), and \(\Delta\le1/256\).  The treatment residual
+variance is \(1-\eta_b^2\ge15/16\) under label zero and one under label
+one.  The two raw mass tables are
+\begin{align}
+ p_{0,j,\sigma}(t_0,y\mid x)
+ &=\frac{1+\Delta t_0y+
+ \sigma\phi_j(x)(\eta_bt_0+\gamma y)}4,\\
+ p_{1,j,\sigma}(t_0,y\mid x)
+ &=\frac{1+\Delta t_0y+\sigma\phi_j(x)\gamma y}4.
+ \label{eq:p-raw-masses}
+\end{align}
+Their \(TY\) coefficient agrees because
+\(\eta_b\gamma=\Delta\), and their target coefficients differ by
+\(\Delta\).
+
+\paragraph{Budget certificate.}
+The singleton propensity class has zero stochastic complexity, and its
+approximation error is \(\eta_b\le v_b\le b\).  The outcome truth belongs
+to its finite public dictionary.  Repeating the pairwise-difference bound
+from Appendix~\ref{app:lower-o}, now at amplitude \(\gamma=r/64\), gives
+for every \(\ell\ge r\),
+\begin{equation}
+ \frac{\Radem_{n,P_X}(\ell;\diff{\cG_\mu})}{3\ell}
+ \le\frac{2(1/64)\sqrt{18}}3r<r=s.
+\end{equation}
+Thus the family lies in the declared \((a,s,b,t)\) cell for every unused
+\(a,t\ge0\).
+
+\paragraph{Divergence certificate.}
+The centered coefficient pair is \((\eta_b,\gamma)\) under label zero and
+\((0,\gamma)\) under label one.  Equation \eqref{eq:kernel} gives
+\begin{align}
+ K_0&=\frac{\eta_b^2+\gamma^2-2\Delta\eta_b\gamma}
+ {1-\Delta^2}\le r^2/8,\\
+ K_1&=\frac{\gamma^2}{1-\Delta^2}\le r^2/8.
+\end{align}
+The bounds use \(\eta_b\le r/4\), \(\gamma=r/64\), and
+\(\Delta\le1/256\).  Hence for both labels
+\begin{equation}
+ \chi^2(M_z^N,Q^N)\le e^{-3Nr^2}.
+\end{equation}
+Since \(Nr^2\ge8\), the total-variation bound in
+\eqref{eq:tv-triangle} is below \(1/2\), and
+\begin{equation}
+ \mM\ge\Delta/8=v_bs/2048.
+\end{equation}
+
+If \(n\ge16\) and \(s^2<q_n\), then
+\(s(b\wedge s)\le s^2<q_n\); if \(n<16\), use
+\(q_n\ge1/4\).  Equation \eqref{eq:anchored-lower-app} covers these
+branches.  At \(s=0\) or \(b=0\), the target term vanishes.  This proves
+Theorem~\ref{thm:p-lower}.
+
+The contraction \(\eta_b=v_b/4\), the label-dependent residual variances,
+and the two kernels above are the obligations that prevent a symmetry-only
+proof.  Positive thickening at \((0,s;b,\epsilon)\) follows because the
+propensity singleton has actual stochastic complexity zero and the declared
+\(\epsilon\) only enlarges the legal class cell.

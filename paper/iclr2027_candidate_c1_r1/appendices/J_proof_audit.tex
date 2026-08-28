@@ -1,0 +1,69 @@
+\section{Independent proof reconstruction and hostile audit}
+\label{app:audit}
+
+\paragraph{Reconstruction from statements.}
+Starting only from the model and public-pair definition, the upper proof
+requires: the represented all-radii process lemma; split-sample initial
+fits; the normalized O edit and two-sample R edit; their exact identities;
+all-\(z\) integration; the public four-cell partition; and the fixed-pair
+quantifier lift.  These occur, in that order, in
+Appendix~\ref{app:upper}.  The lower proof requires the testing calculus and
+three-point equal-variance channel; five legal hard experiments; a maximum
+over their scalar minimax bounds; and deterministic max-to-sum algebra.
+These occur in Appendices~\ref{app:qp}--\ref{app:assembly}.  The empty and
+saturation strata are proved independently in Appendix~\ref{app:boundary}.
+This reconstruction contains no reference to an internal certificate.
+
+\paragraph{Line-by-line risk points.}
+For O, the most dangerous implication is the passage from exact
+normalization to (B.16) at a random fitted outcome difference.  It is legal
+because the objective is a countable uniform supremum before that difference
+is inserted.  For R, the most dangerous implication is (B.25): D2 outcomes
+and D1 covariates enter the edit, but D1 treatments remain centered after
+conditioning on \(\mathcal F_X\).  The denominator event is empirical, not
+inferred from population positivity.  Both all-\(z\) families retain the
+terms divided by \(\bar s\) or \(\bar t\); the radius floor controls their
+integrals.
+
+For P, the strongest attack is that the compensating \(\kappa\) might alter
+variance or class complexity.  Equations (C.10)--(C.18) separately close
+both.  For O, the label-one outcome factor cancels in the likelihood
+coefficient only because the atomwise reference identity (D.8) holds.  For
+\(ab\), the Walsh functions index off-class laws and never enter the public
+singleton pair.  For \(M\), both stochastic budgets are checked separately
+in (F.6)--(F.7); public knowledge of the dictionary is already allowed by
+the mixture TV inequality.
+
+\paragraph{Boundary matrix.}
+\begin{center}
+\small
+\begin{tabular}{p{0.25\linewidth}p{0.65\linewidth}}
+\toprule
+Case & Explicit closure \\
+\midrule
+\(n=1\) & Upper clipping and lower native \(q\) experiment. \\
+Zero budgets & Positive radius floor for upper programs; zero interaction
+terms and singleton \(q\) witness below. \\
+Equal budgets, \(a=t,b=s\) & Weak inequalities in (B.31), (G.2), and
+the nonparametric branches include equality. \\
+\(v_-\downarrow0\), fixed positive & Every displayed tuple constant remains
+positive; no uniform-in-\(\rho\) claim. \\
+\(v_-\uparrow B_0^2\) & Interior constants may vanish; equality is handled
+only by Appendix~\ref{app:boundary}. \\
+Singleton classes & Used explicitly in the \(q\) and \(ab\) witnesses. \\
+Large finite dictionaries & Cardinality is finite, public, and appears
+explicitly in every Massart and mixture bound. \\
+Empty/saturation strata & No numerical risk assigned in E; pairwise upper
+and one-pair outer lower in S. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Quantifier conclusion.}
+The upper constructs one Borel rule for each fixed public pair before the
+inner law supremum.  Each lower prior is supported on laws from one fixed
+pair, although different components may use different pairs.  Only a maximum
+of valid lower bounds is taken.  The final statements preserve \(N=2n\),
+expected absolute loss, known budgets, M1 access, fixed-\(\rho\) constants,
+and all \(n\ge1\).  No computational, adaptive, confidence-interval, or
+uniform-boundary claim is introduced.

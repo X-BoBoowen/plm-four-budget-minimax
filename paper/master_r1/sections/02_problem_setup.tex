@@ -1,0 +1,125 @@
+\section{Problem setup}
+\label{sec:setup}
+
+We observe two independent halves
+\(
+\cD_1=\{(X_i,T_i,Y_i)\}_{i=1}^{n}
+\)
+and
+\(
+\cD_2=\{(X_i,T_i,Y_i)\}_{i=n+1}^{2n}
+\)
+from a partially linear law
+\begin{equation}
+  T=\pi_0(X)+u,
+  \qquad
+  Y=\bet_0 T+\mu_0(X)+\eps .
+  \label{eq:plm}
+\end{equation}
+The target is the scalar \(\bet_0\).  The regression residuals obey
+\begin{equation}
+ \bE[u\mid X]=0,
+ \qquad
+ \bE[\eps\mid X,T]=0,
+ \qquad
+ \bE[u^2\mid X]=v\in[v_-,v_+],
+ \label{eq:orthogonality}
+\end{equation}
+where \(0<v_-\le v_+<\infty\) are fixed.  A common envelope
+\(B_0\ge3\) bounds \(Y,T,\bet_0,\mu_0,\pi_0,u,\eps\) in the
+places required below.  The bounded formulation isolates the interaction of
+approximation and learnability; it is not used to infer a computational
+claim for arbitrary oracle classes.
+
+\subsection{Public classes and four budgets}
+
+Before the distribution is chosen, the learner receives public reference
+classes \(\cG_\mu\) and \(\cG_\pi\), their measurable representations, and
+four declared upper bounds \((a,s,b,t)\in[0,1]^4\).  Approximation is measured
+in population \(L_2(P_X)\):
+\begin{equation}
+ \inf_{g\in\cG_\mu}\|g-\mu_0\|_2\le a,
+ \qquad
+ \inf_{g\in\cG_\pi}\|g-\pi_0\|_2\le b.
+ \label{eq:approx-budgets}
+\end{equation}
+For a class \(\cG\), write
+\(\diff{\cG}=\{g-g':g,g'\in\cG\}\), and let
+\(\Radem_{n,\nu}(r;\diff{\cG})\) denote its localized Rademacher
+complexity under covariate law \(\nu\), restricted to population radius
+\(r\).  This localization follows the fixed-point/local-complexity line of
+\citet{bartlett2005local,koltchinskii2006local}; the particular public
+all-radii budget below is inherited from the native four-budget experiment.
+The stochastic budgets satisfy the all-radii conditions
+\begin{equation}
+ \sup_{r\ge s}\frac{\Radem_{n,P_X}(r;\diff{\cG_\mu})}{3r}\le s,
+ \qquad
+ \sup_{r\ge t}\frac{\Radem_{n,P_X}(r;\diff{\cG_\pi})}{3r}\le t.
+ \label{eq:stochastic-budgets}
+\end{equation}
+The constants in the denominator can be absorbed into the fixed regularity
+constant \(c_{\rm rad}\).  Crucially, \(a,s,b,t\) are public budgets of the
+class-pair experiment.  They are neither realized errors nor outputs of a
+post-data oracle.
+
+\subsection{The M1 measurable-class convention}
+
+The theorem is formulated for classes supplied with a fixed countable
+pointwise-dense representation \((g_j)_{j\ge1}\).  Evaluation
+\((z,j)\mapsto g_j(z)\) is measurable, every class member has a pointwise
+approximating sequence, and the envelope permits dominated convergence.
+Empirical infima and suprema can therefore be written as countable
+infima and suprema of Borel functions.  Whenever an objective need not attain
+its infimum, the learner selects the first enumerated element within
+\(\tau_n=n^{-12}\) of it.  Joint scalar coefficients are enumerated over
+\(\bQ\cap[-3,3]\), and finite-dimensional branch variables are enumerated
+over rational parameterizations.
+
+Examples are limited to standard encoded separable subclasses satisfying the
+stated M1 representation; no unconditional claim is made for all parametric,
+VC, RKHS, or bounded neural-network classes.  In particular, an example must
+supply measurable evaluation, a separable parameter domain or fixed
+countable dense subset, pointwise approximation, and an envelope supporting
+dominated convergence.  M1 does not claim equivalence to a literal
+nonseparable set of functions with no coding.  That boundary is formal but real: outer
+probability can audit a supremum, yet it cannot manufacture a Borel
+estimator from an uncoded action space.
+
+\begin{definition}[M1 minimax risk]
+\label{def:minimax}
+Let \(\cP_{\rm M1}(a,s,b,t)\) be the union over public M1 class pairs and
+laws satisfying \eqref{eq:plm}--\eqref{eq:stochastic-budgets} and the fixed
+regularity assumptions.  The expected absolute-error minimax risk is
+\begin{equation}
+ \mM(n,(a,s),(b,t))
+ =\inf_{\widehat\bet\ \mathrm{Borel}}
+   \sup_{P\in\cP_{\rm M1}(a,s,b,t)}
+   \bE_P|\widehat\bet-\bet(P)| .
+ \label{eq:minimax}
+\end{equation}
+The estimator is fixed before the outer supremum.  Near-best population
+approximants may be used in proofs but are unavailable to the estimator.
+\end{definition}
+
+\subsection{Rate notation and the target phase diagram}
+
+Put
+\begin{equation}
+ \qrate=n^{-1/2},\quad
+ \TermA=a+s^2,\quad
+ \TermB=b+t^2,\quad
+ \TermM=(s\wedge t)^2,
+ \label{eq:base-terms}
+\end{equation}
+and define the two oriented terms
+\begin{equation}
+ \TermO=t(a\wedge t),
+ \qquad
+ \TermP=s(b\wedge s),
+ \qquad
+ \RateX=\TermA\TermB+\TermM+\TermO+\TermP.
+ \label{eq:oriented-terms}
+\end{equation}
+All comparison constants below depend only on
+\((B_0,v_-,v_+,c_{\rm rad})\), never on the four budgets, the law, the class
+instance, or \(n\).

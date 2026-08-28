@@ -1,0 +1,5 @@
+{
+  "balanced": {"weight_sum_minus_one": "0", "moment_residuals": ["0", "0", "0", "0", "0", "0", "0", "0", "0"]},
+  "dominant": {"weight_sum_minus_one": "0", "moment_residuals": ["0", "0", "0", "0", "0", "0", "0", "0", "0"]},
+  "split": {"weight_sum_minus_one": "0", "moment_residuals": ["0", "0", "0", "0", "0", "0", "0", "0", "0"]}
+}

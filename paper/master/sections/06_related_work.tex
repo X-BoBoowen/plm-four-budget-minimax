@@ -1,0 +1,49 @@
+\section{Related work and attribution boundary}
+\label{sec:related}
+
+\paragraph{Native four-budget experiment.}
+The statistical experiment, four public budgets, and the anchored lower terms
+in this paper come from \citet{gu2026tamingbiases}.  Their appendix gives the
+lower rate \(q_n+AB+M\) and a nonmatching upper bracket.  We retain the same
+input model and expected absolute-error minimax order.  The residual addressed
+here is the necessity of \(O=t(a\wedge t)\) and
+\(P=s(b\wedge s)\), together with a matching global closure.  We assign no
+contribution credit to the experiment, the parametric term, \(AB\), or
+\(M\).
+
+\paragraph{Editing and black-box upper bounds.}
+The O/R editing architecture is closely related to TAME
+\citep{gu2026optimalblackbox}.  That work develops branchwise oracle
+inequalities and a two-learner upper architecture.  Our upper proof adapts
+that architecture to the exact finite-sample M1 class-pair quantifiers,
+separate reference classes, public routing, and Borel approximate
+optimization.  Its role is to close the characterization, not to claim a new
+generic editing principle.  The information-theoretic contribution lies in
+the two native-interface lower families.
+
+\paragraph{Structure-agnostic functional estimation.}
+Lower bounds for black-box or structure-agnostic functionals provide the
+nearest methodological context
+\citep{balakrishnan2023fundamentalstructureagnostic,jin2025hardnormal,jin2026sharpstructureagnostic}.
+Those results motivate fuzzy hypotheses and product-type obstructions, but
+their anchored nuisance radii are not interchangeable with the public
+localized-complexity budget in \eqref{eq:stochastic-budgets}.  Substituting a
+truth-neighborhood radius for \(t\) or \(s\) would skip the common public
+class, all-radii membership, and observational-mixture certificates.  The P
+orientation also has a directional residual-variance obligation absent from
+a word-level exchange of nuisance roles.
+
+\paragraph{Functional targeting.}
+Functional undersmoothing studies how black-box fitting should be modified
+for semiparametric targets \citep{yu2026functionalundersmoothing}.  It is
+adjacent in motivation but does not state the matching four-budget minimax
+law considered here.
+
+\input{tables/prior_work}
+
+The comparison in Table~\ref{tab:prior-work} is theorem-level and bounded by
+the literature cutoff recorded with this manuscript.  It supports no
+priority or ``first'' claim.  In particular, an updated version of the
+rapidly developing 2026 black-box line could narrow the residual and must be
+rechecked before submission.
+

@@ -1,0 +1,22 @@
+# Completion self-check
+
+- [x] M1 and Q1 independently reconstructed from the manuscript.
+- [x] Key quantifiers explicitly expanded.
+- [x] Fixed variance audited without assuming WLOG normalization.
+- [x] Public-class information structure and timing made explicit.
+- [x] BBM, Gu et al., and TAME checked against primary sources and exact versions.
+- [x] `ab` and `M` proof/result attribution supported by an evidence chain.
+- [x] Direct prior-work collisions searched beyond the manuscript's terminology.
+- [x] Search platforms, queries, candidates, exclusions, dates, and limits recorded.
+- [x] Prior, concurrent, and later work rules stated; actual submission uncertainty retained.
+- [x] Contributions compared item by item with the closest works.
+- [x] Mathematical correctness separated from novelty and significance.
+- [x] Independent ICLR significance conclusion supplied.
+- [x] Open-audit items beyond the prescribed checklist included.
+- [x] Every issue includes a PDF locator or explains why none applies, plus the earliest unsupported step.
+- [x] No page, theorem, formula, author, DOI, arXiv ID, or search result intentionally invented.
+- [x] All original blank forms and assigned packets filled in mirrored paths.
+- [x] Original manuscript, appendix, bibliography, and input ZIP left unmodified.
+- [x] Actual output files created rather than only a chat summary.
+- [x] Qualification scope, conflict, independence, search limits, date, AI identity, and verifiable checksums included.
+- [x] Final file/hash/archive verification — preliminary archive structure matched the source tree; final checksum and archive verification evidence is reported in the final response.

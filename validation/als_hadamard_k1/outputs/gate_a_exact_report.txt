@@ -1,0 +1,27 @@
+ALS-HADAMARD-K1 exact Gate-A report
+Arithmetic: fractions.Fraction
+Instance: b=4, L=4, ell=2, s=8, r=16, k=32
+
+reconstruction_max_abs=0
+relative_loss_squared=1/2
+gram_qr_max_abs=0
+gram_pr_max_abs=0
+gram_pq_max_abs=0
+gram_qr_eigenvalue=1
+gram_pr_eigenvalue=1/4
+gram_pq_eigenvalue=1/4
+gram_qr_multiplicity=32
+gram_pr_multiplicity=32
+gram_pq_multiplicity=32
+p_update_max_abs=0
+q_update_max_abs=0
+r_update_max_abs=0
+
+Scaling sanity at b=4,L=4:
+log2_b=2
+log2_r=4
+k/(r log2 r)=1/2
+k/r^2=1/8
+
+Test suite: 4/4 PASS after the recorded implementation-level expected failure.
+No floating non-hit is used as a certificate.

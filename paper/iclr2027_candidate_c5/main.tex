@@ -1,0 +1,493 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,graphicx,microtype,array}
+\usepackage{hyperref}
+\usepackage{url}
+\hypersetup{hidelinks,hypertexnames=false}
+\input{macros}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{Four-Budget Minimax Rates\\for Bounded Partially Linear Models}
+\author{Anonymous Authors}
+% \iclrfinalcopy
+
+\begin{document}
+\raggedbottom
+\maketitle
+
+\begin{abstract}
+Black-box semiparametric theory often summarizes two nuisance learners by one error each and a product remainder.  We show that this summary is incomplete for a bounded partially linear experiment on a fixed nonempty infinite standard Borel covariate space, with conditionally constant treatment-residual variance and separate approximation and stochastic budgets.  On the strict lower-endpoint slack stratum \(0<v_-<B_0^2\), a condition on the field endpoint rather than on each law's actual \(v\), the sharp information-theoretic expected-absolute-error rate is
+\(
+n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2+t(a\wedge t)+s(b\wedge s)
+\).
+The last two oriented terms have separate finite witnesses and exceed the closest inherited lower envelope by unbounded factors on explicit rays.  A public measurable selector, tailored to each represented public-class pair and its known budget certificates, attains the rate using a TAME-derived architecture.  Five component lower bounds, possibly witnessed by different legal public pairs, combine only through the outer supremum and deterministic maximum-to-sum algebra, not simultaneous one-pair hardness.  The problem also has a boundary phase change: it is infeasible above shared-envelope saturation, whereas exact saturation identifies the propensity and leaves the parametric rate.  The target is a statistical PLM coefficient; no causal, common-rule, adaptive, or computational claim is made.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Modern semiparametric procedures insert flexible predictions into orthogonal estimating equations.  A standard heuristic says that a scalar target pays a parametric term plus a product of two nuisance errors.  That description is informative when each learner is summarized by one realized rate.  It is incomplete when a learner is instead given two public black-box classes, each with a deterministic approximation budget and a stochastic learning budget.  The question is then not merely how well each nuisance is estimated, but which direction carries misspecification and which supplies statistical resolution.
+
+We answer this question for a bounded partially linear model (PLM).  On the lower-endpoint slack stratum defined in the abstract, the exact rate up to fixed-tuple constants is
+\begin{equation}
+ n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2+t(a\wedge t)+s(b\wedge s).
+ \label{eq:intro-rate}
+\end{equation}
+The terms \(t(a\wedge t)\) and \(s(b\wedge s)\), denoted \(O\) and \(P\), are directional: each combines approximation in one nuisance with stochastic resolution in the other.  Each has a finite native testing witness and can dominate the product-only lower envelope on a legal budget ray.  A public oriented selector attains the full rate without using nuisance truths or realized errors.
+
+The same bounded experiment has three strata.  Above the variance ceiling implied by the residual envelope, it is empty.  Under strict lower-endpoint slack, all four nuisance interactions can matter.  At equality, the propensity is identified and the rate is purely parametric.  Saturation is thus a separate identification theorem, not the limit of an I-stratum constant.
+
+Our contribution is the combination of: (i) a matching four-budget characterization under the exact public-pair minimax order; (ii) independent O/P necessity; (iii) a measurable interface closure for the TAME-derived upper architecture; and (iv) the E/I/S boundary theorem.  Gu--Yin--Cai--Fan already state the (q+AB+M) lower order, so neither the (ab) nor M rate is claimed as new; our contribution for those components is their native bounded, M1, fixed-variance embedding and their use in the matching assembly.  Calibration/editing and the two-branch upper architecture are TAME-derived, and fuzzy/product testing is prior technology.  We do not claim a new generic editor, unknown-budget adaptation, computational efficiency, or practical superiority.
+
+\section{Experiment and native quantifiers}
+\label{sec:setup}
+
+Fix once and for all a nonempty infinite standard Borel measurable space
+\((\mathcal X,\mathcal A)\).  This ambient space is fixed before the sample size, budget tuple, public pair, and compatible law.  All laws, public class pairs, decision rules, and hard families below live on this same space; only the covariate law may vary where the Q1 quantifiers permit.  Let
+\(Z=(X,T,Y)\) take values in
+\(\mathcal Z=\mathcal X\times\mathbb R\times\mathbb R\), equipped with the
+product sigma-field.  We observe two independent halves \(\cD_1,\cD_2\), each
+with \(n\) iid copies of (Z), from
+\begin{equation}
+T=\pi_0(X)+u,\qquad Y=\beta_0T+\mu_0(X)+\varepsilon,
+\label{eq:plm}
+\end{equation}
+where conditional expectations are taken with respect to this probability
+space, \(\E[u\mid X]=0\), \(\E[\varepsilon\mid X,T]=0\), and
+\(\E[u^2\mid X]=v\) for a constant \(v\in[v_-,v_+]\).  A fixed
+\(B_0\ge3\) bounds the variables, target, nuisances, and residuals, while a
+fixed \(B_{\mathcal G}>0\) bounds every public candidate and its represented
+copy, as detailed in Appendix~\ref{app:model}; write
+\(\rho=(B_0,B_{\mathcal G},v_-,v_+,c_{\rm rad})\).  Here \(\beta_0\) is the statistical
+coefficient in the conditional-mean PLM.  A causal interpretation requires
+additional identification assumptions; no potential-outcomes conclusion is
+part of the theorem.
+
+Under the sequential M1 access convention, a public instance
+\(\Gamma=(\cG_\mu,\cG_\pi)\) gives nuisance classes pointwise bounded by the
+declared \(B_{\mathcal G}\), together with ordered countable measurable
+representations obeying the same bound and having measurable evaluation maps.
+These representations converge pointwise everywhere to every full-class element:
+for every \(g\) in either full class, some sequence from its representation
+converges to \(g\) at every \(x\in\mathcal X\).  The instance also gives known
+budgets \((a,s,b,t)\in[0,1]^4\).  Approximation is measured by
+\begin{equation}
+\inf_{g\in\cG_\mu}\norm{g-\mu_0}_2\le a,
+\qquad
+\inf_{g\in\cG_\pi}\norm{g-\pi_0}_2\le b.
+\label{eq:approx}
+\end{equation}
+The budgets \(s,t\) bound, at all positive radii above themselves, localized
+Rademacher complexities of the public difference classes.  All four budgets
+are declared pre-data upper certificates, not realized errors: \(a,b\) may
+come from approximation guarantees for the stated classes, while \(s,t\) may
+come from finite-class, parametric, or localized-complexity certificates.  The
+theorem does not estimate or adapt to these certificates from data.  The
+sequential condition and common envelope make the represented and full-class
+population approximation infima, as well as the finite-sample continuous fit
+and calibration objectives used below, coincide.
+
+Let \(\cP(\Gamma)\) be the compatible laws and let
+\(\GammaSet_{\rho,n}(a,s,b,t)\) be the public pairs admissible for this sample
+size and declared budget cell and for which \(\cP(\Gamma)\) is nonempty.  Our
+Q1 expected-absolute-error risk is
+\begin{equation}
+\risk(a,s,b,t)=
+\sup_{\Gamma\in\GammaSet_{\rho,n}(a,s,b,t)}
+\inf_{\delta_\Gamma\ {\rm Borel}}
+\sup_{P\in\cP(\Gamma)}
+\E_P\abs{\delta_\Gamma(Z_{1:2n})-\beta(P)}.
+\label{eq:risk}
+\end{equation}
+For each \(n\) and budget cell, the outer adversary may select an admissible
+public pair and a lower-bound hard pair may therefore vary with \(n\) and the
+budgets.  That pair is fixed before the sample and before any latent hard
+label.  The rule may use data, \(\Gamma\), \(\rho\), and the budgets, but is
+fixed before \(P\).  This Q1 order allows a different public rule for each
+pair; it does not permit realized-data or label-dependent classes, a
+law-dependent estimator, or an exchange of \(\sup_\Gamma\inf_\delta\) with
+\(\inf_\delta\sup_\Gamma\).  It does not require one public pair to remain
+fixed across all \(n\) and budget cells.  The ambient space is not part of
+\(\Gamma\) and is never selected by the outer supremum.
+
+\begin{table}[t]
+\caption{Native information and restrictions.  Public inputs and proof-only objects are deliberately separated.}
+\label{tab:access}
+\centering
+\small
+\begin{tabular}{L{0.22\textwidth}L{0.34\textwidth}L{0.34\textwidth}}
+\toprule
+Layer & Available or assumed & Explicitly unavailable / not claimed \\
+\midrule
+Statistical law & \(2n\) iid tuples, bounded PLM, fixed conditional residual variance in \([v_-,v_+]\) & no hidden clean sample, latent label, or extra oracle \\
+Public instance & fixed-envelope represented class pair, four exact public upper budgets, fixed \(\rho\) & no nuisance truths, population best approximants, realized errors, or latent hard label \\
+Decision rule & arbitrary Borel map, class-pair specific, target clipping & no polynomial-time or finite-oracle guarantee \\
+Result & expected \(L_1\) risk, all \(n\), all budget boundaries & no confidence interval, unknown-budget adaptation, or uniform-in-\(\rho\) constant \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Put
+\begin{align}
+q&=n^{-1/2},& A&=a+s^2,& B&=b+t^2,\nonumber\\
+M&=(s\wedge t)^2,& O&=t(a\wedge t),& P&=s(b\wedge s),
+\label{eq:terms}
+\end{align}
+and \(X=AB+M+O+P\).
+
+\section{Sharp characterization and regimes}
+\label{sec:theorem}
+
+\begin{theorem}[Three-stratum minimax law]
+\label{thm:main}
+Fix a nonempty infinite standard Borel measurable space
+\((\mathcal X,\mathcal A)\), and fix \(B_0\ge3\), \(B_{\mathcal G}>0\),
+\(0<v_-\le v_+\), and \(c_{\rm rad}>0\).  Use the sequential M1 interface above.
+\begin{enumerate}
+\item[\textnormal{E.}] If \(v_->B_0^2\), the experiment is empty and no minimax rate is assigned.
+\item[\textnormal{I.}] If \(0<v_-<B_0^2\), there are \(0<c_\rho\le C_\rho<\infty\), depending only on fixed \(\rho\), such that, for every \(n\ge1\) and budget tuple,
+\begin{equation}
+c_\rho(q+X)\le\risk(a,s,b,t)\le C_\rho(q+X).
+\label{eq:mainrate}
+\end{equation}
+One valid lower constant is one tenth the minimum of the five component constants in Appendix~\ref{app:assembly}.
+\item[\textnormal{S.}] If \(v_-=B_0^2\), the upper bound holds uniformly for every legal nonempty public pair, while one explicit legal singleton pair witnesses the outer lower bound; consequently
+\begin{equation}
+\frac{3}{128\sqrt n}\le\risk(a,s,b,t)\le\frac1{\sqrt{2n}}.
+\label{eq:saturation}
+\end{equation}
+\end{enumerate}
+The I constants are pointwise in \(\rho\), not uniform as
+\(v_-\uparrow B_0^2\) or as \(c_{\rm rad}\downarrow0\).
+\end{theorem}
+
+The strata use different quantifiers only where the experiment requires it.  The I-stratum upper is proved for every fixed legal pair and made uniform before taking the outer supremum.  Each I-stratum lower term needs only one legal pair because it lower-bounds that supremum.  In S, the upper likewise holds for every legal pair, but the minimax lower is witnessed by one legal singleton pair; it is not a pairwise lower statement.  E is recorded as nonexistence rather than assigned a value through a convention for \(\sup\varnothing\).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/theory_summary.pdf}
+\caption{\textbf{Directional separation and boundary strata.} (a) With \(q\) suppressed to isolate the nuisance-dominated comparison, the O-ray \((a,t)=(r,r),b=s=0\) and mirror P-ray have inherited lower order \(AB+M=r^3\), but the directional term is \(r^2\); the exact ratio \(1+r^{-1}\) diverges.  (b) E, I, and S are categorical regimes of the stated shared-envelope model.  No uniform continuous behavior of I-stratum constants at saturation is asserted.}
+\label{fig:summary}
+\end{figure}
+
+Figure~\ref{fig:summary}(a) makes the difference from the closest inherited lower envelope quantitative.  The separation is not a constant improvement and does not rely on a hidden observation model.  Panel (b) prevents a different error: the saturation conclusion cannot be inferred by continuing the I-stratum formula to equality.
+
+\section{Upper bound: an oriented public selector}
+\label{sec:upper}
+
+The upper follows a two-branch TAME-derived architecture.  Set \(x=a+s\), \(y=b+t\),
+\[
+T_\mu=ay+x^2,\qquad T_\pi=bx+y^2,\qquad W=T_\mu\wedge T_\pi.
+\]
+The O branch edits treatment-side weights when the outcome side is easier; the R branch performs the mirror operation.  The public rule selects O when \(x\le y\), R when \(y<x\), and invokes a bounded zero fallback if the selected branch's public small-radius certificate fails.  Its output is clipped to the target interval.  It never queries a nuisance truth, population best approximant, realized error, denominator quality, or risk.
+
+The branch lemmas give \(C_O(q+T_\mu)\) and \(C_R(q+T_\pi)\) on their certified cells.  The deterministic selector core is
+\begin{equation}
+T_{\rm selected}\le2W\le48X.
+\label{eq:selector-algebra}
+\end{equation}
+Indeed, on \(x\le y\), \(T_\mu\le2xy\le2T_\pi\); the mirror holds on \(y<x\).  For \(V=\min\{A,xy,T_\mu,T_\pi\}\), direct budget-cell checks give \(V\le W\le4V\) and \(X/5\le V\le6X\).  On an unsafe cell, failure of the public radius test forces \(q+X\) above a fixed threshold, so bounded clipping pays at most a fixed multiple of \(q+X\).  The four cells are disjoint and exhaustive.  Countable class representations and first-within-tolerance optimizers make the assembled rule Borel.  Because the fixed-pair bound is uniform, it lifts through \eqref{eq:risk} without a quantifier exchange.  Appendix~\ref{app:upper} gives the complete assembly.
+
+\begin{proposition}[Global class-pair upper]
+\label{prop:upper}
+For every fixed legal \(\Gamma\), the public clipped four-cell rule satisfies
+\[
+\sup_{P\in\cP(\Gamma)}\E_P\abs{\widehat\beta_\Gamma-\beta(P)}
+\le C_\rho(q+X).
+\]
+The constant is uniform over \(\Gamma,n,a,s,b,t\), and therefore proves the upper half of \eqref{eq:mainrate}.
+\end{proposition}
+
+The proof has three layers.  First, sample-split approximate empirical minimizers produce bounded initial fits, and one-sided adversarial moment calibration gives the O and R branch inequalities on their declared radius cells.  Second, \eqref{eq:selector-algebra} compares whichever branch is publicly selected with the target rate; it never inspects sample output.  Third, unsafe cells use a max-radius implication, not an extension of a branch lemma beyond its hypotheses.  The result is one Borel sample function before the inner law supremum.  Population near-best functions are proof witnesses only.
+
+This construction is close to TAME but its theorem field is narrower and more explicit.  TAME supplies the editing objectives and one-sided oracle view.  Here the task is to close the M1 access convention, cover every budget boundary, add the public unsafe-cell fallback, and prove a uniform fixed-pair inequality compatible with \(\sup_\Gamma\inf_{\delta_\Gamma}\sup_P\).  We claim this interface closure, not a new generic calibration principle.
+
+\section{Why O and P are independently necessary}
+\label{sec:lower}
+
+Both directional lower bounds use finite Walsh dictionaries, signed mixtures,
+and expected-loss testing, but their statistical channels are different.  Each
+dictionary is supported on a measurable finite block inside the same fixed
+ambient space; changing \(n\), budgets, or the public pair never changes
+\((\mathcal X,\mathcal A)\).  Put
+\[
+\lambda_\rho=\min\{1,192c_{\rm rad}/23,128B_{\mathcal G}\}\in(0,1].
+\]
+If two mixture laws have target separation \(\Delta\) and total variation at
+most \(1/2\), every rule has maximum expected absolute error at least
+\(\Delta/8\).
+
+\paragraph{P mechanism: propensity approximation against outcome resolution.}
+Let \(w=b\wedge s\), \(N=2n\), and \(p=\lceil\exp(64Ns^2)\rceil\).  For a Walsh sign \(z\), set \(\eta=m_\rho w/4\), \(\gamma=\lambda_\rho s/256\),
+\[
+\Delta=2\eta\gamma/v_-=\frac{\lambda_\rho m_\rho}{512v_-}s(b\wedge s),
+\qquad \kappa=\gamma+\Delta\eta.
+\]
+Label zero has \((\beta,\pi,\mu)=(0,z\eta,z\gamma)\); label one has \((\Delta,-z\eta,z\kappa)\).  Flipping \(\pi\) while compensating \(\mu\) hides the target shift in the signed mixture.  The public finite classes separately meet approximation budget \(b\) and stochastic budget \(s\), and both labels have residual variance exactly \(v_-\).  The exact mixture second moment gives the required observation-distance certificate, hence \(R\gtrsim_\rho P\).
+
+\paragraph{O mechanism: outcome approximation against propensity resolution.}
+Let \(w=a\wedge t\), \(p=\lceil\exp(64Nt^2)\rceil\),
+\(\gamma=\lambda_\rho m_\rho t/4\), and \(\eta=w/256\).  Here the
+propensity \(\pi=z\gamma\) is common.  Label zero has
+\((\beta,\mu)=(0,z\eta)\); label one has
+\[
+\left(\beta,\mu\right)=\left(\frac{\gamma\eta}{v_-+\gamma^2},0\right).
+\]
+A bounded three-point outcome channel aligns the observable moment while maintaining the outcome approximation budget \(a\) and propensity stochastic budget \(t\).  The same style of finite mixture certificate yields \(R\gtrsim_\rho O\).  Unlike the P witness, this construction keeps the propensity common and deletes an outcome perturbation; one mechanism is not a relabeling of the other inside a fixed experiment.
+
+Each construction independently certifies model membership, optimality of target separation for the chosen channel, both budget types, exact variance, envelopes, observation distance, and all-\(n\) closure.  The exponential finite dimension is adversarial but public; no latent label or inaccessible oracle is given to the learner.  Full constants appear in Appendices~\ref{app:qp} and~\ref{app:o}.
+
+\begin{table}[t]
+\caption{Directional witness differential.  Amplitudes are deterministic functions of public budgets and fixed \(\rho\); \(z\) indexes a finite public Walsh mixture, not learner side-information.}
+\label{tab:directional}
+\centering
+\small
+\begin{tabular}{L{0.15\textwidth}L{0.22\textwidth}L{0.22\textwidth}L{0.22\textwidth}}
+\toprule
+Certificate & P witness & O witness & Mechanism difference \\
+\midrule
+Active budgets & \(b,s\) & \(a,t\) & approximation and resolution exchange roles \\
+Propensity & flips \(z\eta\to-z\eta\) & common \(z\gamma\) & P hides a propensity sign; O does not \\
+Outcome truth & compensates \(z\gamma\to z\kappa\) & perturbation \(z\eta\to0\) & distinct observable-moment cancellation \\
+Target gap & \(2\eta\gamma/v_-\asymp_\rho P\) & \(\gamma\eta/(v_-+\gamma^2)\asymp_\rho O\) & different denominators and channels \\
+Public class & outcome-resolution dictionary & propensity-resolution dictionary & complexity sits on opposite sides \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Observation distance.}
+The learner observes a mixture over \(p\) Walsh directions.  Orthogonality makes cross-direction likelihood inner products small; choosing \(\log p\) proportional to \(Ns^2\) or \(Nt^2\) offsets the \(N\)-fold product.  The resulting chi-square second moment bounds total variation by a fixed constant.  This is an exact finite-family reduction: no grid approximates a continuous optimization.  An all-\(n\) cap splices the interaction gap with the parametric experiment when the nominal separation is too large.  Solver failure or search non-hit plays no role.
+
+\paragraph{Budget and envelope certificates.}
+Walsh functions have unit \(L_2(P_X)\) norm and orthogonal Gram matrix.  Their amplitudes give the approximation radii directly, while finite-class Rademacher control at every radius gives stochastic budgets through \(\sqrt{\log p/N}\).  Treatment and outcome channels are chosen after fixing
+\[
+m_\rho=\min\{1/64,\ v_-/(4B_0),\ (B_0-\sqrt{v_-})/4\}>0.
+\]
+This simultaneously enforces bounded envelopes and exact variance.  Its final term shows why lower-endpoint-slack constants need not remain uniform near S.  The fixed factor \(\lambda_\rho\) makes P and O constants linear and the M constant quadratic in \(\lambda_\rho\); it changes no budget exponent.
+
+\section{The other mechanisms and lower assembly}
+\label{sec:assembly}
+
+Possibly on different legal public pairs, three additional native experiments give
+\begin{equation}
+R\ge c_{q,\rho}q,\qquad R\ge c_{ab,\rho}ab,\qquad R\ge c_{M,\rho}(s\wedge t)^2.
+\label{eq:other-lower}
+\end{equation}
+The \(ab\) witness uses singleton public classes and compensating off-class truths; the \(M\) witness has zero approximation error and two finite stochastic dictionaries; the parametric witness perturbs only \(\beta\).  Thus neither \(ab\) nor \(M\) is inferred by rewriting O/P.
+
+Together with the O/P certificates, every component bound targets the same scalar risk in \eqref{eq:risk}: its outer supremum separately dominates each legal pair.  We therefore take a maximum before deterministic max-to-sum algebra; we neither add Bayes risks from different priors nor assert simultaneous hardness on one pair.  Let \(S_0=ab+M+O+P\).  Then
+\begin{equation}
+S_0\le X\le2S_0.
+\label{eq:budget-equivalence}
+\end{equation}
+If \(c_{\min,\rho}\) is the minimum of the five component constants, then
+\[
+R\ge c_{\min,\rho}\max\{q,ab,M,O,P\}
+\ge\frac{c_{\min,\rho}}5(q+S_0)
+\ge\frac{c_{\min,\rho}}{10}(q+X).
+\]
+This proves the lower half of Theorem~\ref{thm:main}; Appendices~\ref{app:ab}--\ref{app:assembly} give the finite experiments and constant dependency.
+
+The first two rates occur in Gu--Yin--Cai--Fan, while their bounded M1 fixed-variance embeddings and joint assembly with O/P are proved here.  The algebra is boundary-safe: expanding \(AB\), assigning \(at^2,bs^2\) by the two comparisons with \(t,s\), and bounding \(s^2t^2\le M\) yields \eqref{eq:budget-equivalence} without division or limits.  Maximum-to-sum and \(S_0\)-to-\(X\) cost factors five and two, respectively.
+
+\section{Mechanism phase diagram and edge cases}
+\label{sec:mechanisms}
+
+The five lower witnesses have a direct interpretation as budget cells rather than as terms created by expanding one polynomial.  Table~\ref{tab:regimes} lists representative rays.  The table suppresses \(q\) only to compare nuisance orders; the full rate always includes \(q\).
+
+\begin{table}[t]
+\caption{Representative lower-endpoint-slack budget regimes.  Each row is legal for every sufficiently small \(r\in(0,1]\), and all zero-budget coordinates are included by the theorem.}
+\label{tab:regimes}
+\centering
+\small
+\begin{tabular}{L{0.16\textwidth}L{0.22\textwidth}L{0.19\textwidth}L{0.23\textwidth}}
+\toprule
+Dominant mechanism & Budget ray & Nuisance order & What the witness isolates \\
+\midrule
+Approximation product & \(a=b=r,\ s=t=0\) & \(ab=r^2\) & two off-class truths, zero public complexity \\
+Common stochastic & \(s=t=r,\ a=b=0\) & \(M=r^2\) & two in-class finite dictionaries \\
+Outcome-oriented O & \(a=t=r,\ b=s=0\) & \(O=r^2\), inherited \(r^3\) & outcome misspecification versus propensity resolution \\
+Propensity-oriented P & \(b=s=r,\ a=t=0\) & \(P=r^2\), inherited \(r^3\) & propensity misspecification versus outcome resolution \\
+Parametric & \(a=s=b=t=0\) & \(q\) & scalar uncertainty with fixed nuisances \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The O/P rays also show why replacing \((a,s)\) and \((b,t)\) by two aggregate errors loses information.  On the O-ray the outcome class is statistically trivial but misspecified, while the propensity class is exactly specified yet statistically rich.  On the P-ray the roles reverse.  Both aggregates can be arranged to have the same order, but the finite experiments hide the target through different coordinates.  A guarantee that records only a symmetric product cannot distinguish which calibration direction is needed.
+
+The upper selector uses precisely this directional information.  It compares the public aggregate radii \(x=a+s\) and \(y=b+t\), then calibrates against the easier side.  This is not an oracle comparison of two realized risks: the decision is made from declared budgets before data.  The safe predicates depend only on public critical radii and the fixed regularity tuple.  When both cells are unsafe, the fallback is statistically adequate because the target rate is already bounded below by a fixed constant.  Thus the global theorem includes large-budget and small-\(n\) corners rather than silently imposing an asymptotic small-radius regime.
+
+\paragraph{Dependency and M1 boundary.}
+The upper uses represented-class measurability, certified one-sided branch lemmas, public orientation/fallback, and a uniform fixed-pair lift.  Each lower independently proves membership, closeness, and separation before testing, and the boundary theorem uses neither branch oracle nor Walsh mixtures.  M1 covers finite dictionaries, rationally coded finite-dimensional families, and standard encoded separable subclasses under the declared envelopes.  It excludes uncoded nonseparable classes and does not manufacture a Borel optimizer; this is an access boundary, not smoothness, convexity, or realizability.
+
+\section{Why saturation identifies the propensity}
+\label{sec:boundary}
+
+Since \(\abs u\le B_0\), conditional residual variance cannot exceed \(B_0^2\), proving E.  In S, equality \(\E[u^2\mid X]=B_0^2\) forces \(u^2=B_0^2\) almost surely.  Conditional centering then makes \(u=\pm B_0\) equiprobable given \(X\).  Both support points must satisfy \(\abs{\pi_0(X)+u}\le B_0\), so their feasible intervals intersect only at \(\pi_0(X)=0\).  Consequently
+\[
+\beta_0=\frac{\E[TY]}{B_0^2}.
+\]
+The projected sample moment has expected absolute error at most \(1/\sqrt{2n}\) for every legal pair.  One bounded singleton-pair subexperiment gives the outer lower \(3/(128\sqrt n)\).  The variance slack that permits directional hidden perturbations in I is absent at equality; I-stratum constants may vanish as slack closes.  Appendix~\ref{app:boundary} proves both constants.
+
+This boundary is structural rather than cosmetic.  When \(v_-<B_0^2\), the signed lower families place hidden perturbations inside the residual support while preserving the observed constraints.  Their admissible amplitude contains \(B_0-\sqrt{v_-}\).  At equality that room is zero, and the support argument identifies \(\pi_0\).  The theorem therefore does not extrapolate a vanishing I-stratum constant to S; it proves S from a different moment identity.
+
+\section{Statistical interpretation}
+\label{sec:interpretation}
+
+Equation~\eqref{eq:mainrate} separates three distinct summaries of nuisance difficulty.  The product \(AB\) records the interaction of two aggregate budgets.  The term \(M\) records a shared stochastic bottleneck that remains even when both truths are exactly represented.  The oriented terms O/P record a mismatch between which side is misspecified and which side can be resolved statistically.  None is a circular definition through final estimation error: all five quantities are deterministic functions of the four declared class budgets before a law or data sample is chosen.
+
+This separation changes the interpretation of learner imbalance.  Suppose an outcome class is small and easy to fit but misses the truth by \(a\), while a rich propensity class contains its truth and has stochastic scale \(t\).  A symmetric product sees only the multiplication of aggregate errors.  The O witness shows that the outcome misspecification can instead be amplified up to scale \(t(a\wedge t)\).  The reverse configuration is controlled by P.  Therefore two pipelines with the same pair of aggregate nuisance rates may have different hard directions once approximation and stochastic components are exposed.
+
+The result suggests a theoretical design principle: retain the decomposition of class error long enough to select the calibration orientation.  It does not say that practitioners know sharp budgets, that the selector is computationally convenient for arbitrary classes, or that a particular implementation dominates DML empirically.  Turning the information-theoretic rule into an adaptive efficient procedure would require observable budget estimators, computational oracles, and a new analysis.  Those ingredients are not smuggled into the present theorem.
+
+The E/I/S split adds a second design warning.  Variance slack is not merely a condition number in the constants; it supplies room for the hidden directions used by the lower bounds.  When the residual variance saturates its envelope, this room disappears and the nuisance is identified.  Hence a theorem proved under strict lower-endpoint slack may have a qualitatively different boundary even if every displayed I-stratum rate term remains algebraically defined there.
+
+Finally, the characterization is finite-sample and covers zero budgets.  It
+does not require an asymptotic sequence with all radii tending to zero.  The
+lower dictionaries and admissible public pairs can depend on \(n\) and the
+declared budgets, but each is fixed before data and the hard label, finite and
+disclosed.  The upper rule covers unsafe large-radius cells by a deterministic
+fallback.  These features are why the rate is a global all-budget statement
+rather than a local expansion around a favorable estimator.  At
+\(c_{\rm rad}=0\), every legal difference class collapses in
+\(L_2(P_X)\);
+the headline nuisance lower is then false on positive-budget cells.  The
+present theorem therefore requires fixed \(c_{\rm rad}>0\), permits constants
+to deteriorate as it decreases, and makes no uniform-in-
+\(c_{\rm rad}\) claim.
+
+\section{Claim-boundary and access audit}
+\label{sec:audit}
+
+The main failure modes for a structure-agnostic characterization are hidden quantifier exchanges, unavailable optimizer inputs, and illegitimate addition of lower bounds.  Table~\ref{tab:audit} states where each is blocked.
+
+\begin{table}[h]
+\caption{Claim-boundary, quantifier, and access audit.}
+\label{tab:audit}
+\centering
+\small
+\begin{tabular}{L{0.20\textwidth}L{0.34\textwidth}L{0.36\textwidth}}
+\toprule
+Attack & Resolution inside the theorem & Remaining limitation \\
+\midrule
+Decision/lower quantifiers & one Borel \(\widehat\beta_\Gamma\) precedes \(\sup_P\); component pairs enter only through the outer \(\sup_\Gamma\) and a maximum & no common rule or simultaneous one-pair lower \\
+Budget/optimizer access & tuning uses represented classes, declared upper certificates, sample, and fixed \(\rho\) & no realized-error oracle or budget adaptation \\
+Measurability & countable coding and first-within-tolerance selection & uncoded classes and efficient implementation remain open \\
+Boundary continuation & prove S from support saturation and a moment identity, not I-stratum constants & no uniform I-to-S theorem \\
+Prior-work boundary & TAME upper and Gu et al. \(q+AB+M\) ancestry are explicit & no priority conclusion from a search non-hit \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Public stochastic budgets are upper certificates, so a zero-complexity singleton belongs to every larger declared cell.  This keeps the \(ab\) witness legal for positive \(s,t\) without any post-data choice.  Separate component pairs may vary with \(n\) and the budget cell, but each is fixed before data and its latent label, exactly as required by \eqref{eq:risk}.
+
+The complete appendices retain the exact finite amplitudes, all-\(n\) caps, Borel implementation, and constant dependency.  Their role is verification rather than discovery of a missing main-text mechanism: Sections~\ref{sec:upper}--\ref{sec:boundary} already specify how every term arises, how observation distance is controlled, why the bounds combine, and why the boundary changes the model.
+
+\section{Prior-work differential and limitations}
+\label{sec:related}
+
+Classical PLM and orthogonal learning give root-\(n\) behavior under sufficient
+nuisance control \citep{robinson1988root,chernozhukov2018doubledebiased,foster2023orthogonal}.
+Balakrishnan--Kennedy--Wasserman provide the modern fixed-pilot
+structure-agnostic product framework \citep{balakrishnan2023fundamentalstructureagnostic},
+whereas Robins--Tchetgen Tchetgen--Li--van der Vaart provide the earlier
+two-mixture/Hellinger technique in smoothness models \citep{robins2009semiparametric}.
+Gu gives the direct outer-family formulation and open four-budget PLM bracket,
+including the \(q+AB+M\) lower order \citep{gu2025structureagnosticplm}; TAME
+supplies our calibration/editing architecture \citep{gu2026tamingbiases,gu2026optimalblackbox}.
+Calibrated DML is a directional asymptotic neighbor
+\citep{vanderlaan2025calibrateddml}; \citet{jin2025hardnormal} and
+\citet{jin2026sharpstructureagnostic} give adjacent fixed-pilot and anchored
+lower results.
+
+At the equation level, TAME Corollary 3.2, equation (3.7), maps to our notation as
+\[
+ [a(b+t)+(a+s)^2]\wedge[b(a+s)+(b+t)^2]
+ =T_\mu\wedge T_\pi.
+\]
+Thus the upper remainder architecture is inherited.  The new core claimed here is the matching necessity of O/P and closure in the same exact M1/Q1 model, not the minimum-of-two-branches principle.
+
+\begin{table}[t]
+\caption{Checked theorem fields.  Differences refer only to the displayed theorems, not to all literature.}
+\label{tab:prior}
+\centering
+\small
+\begin{tabular}{L{0.21\textwidth}L{0.35\textwidth}L{0.34\textwidth}}
+\toprule
+Result & Source field & Relation to this theorem \\
+\midrule
+BKW Thms. 1--2 & fixed pilots; \(L_2\) neighborhoods; MSE product lower/first-order upper & structure-agnostic framework ancestor; no four-budget O/P theorem \\
+Gu--Yin--Cai--Fan A.1 & squared loss; four budgets; outer family on \([0,1]^d\); variance lower bound; \(q+AB+M\) lower & direct formulation/lower predecessor; present field has expected \(L_1\), constant \(v\), sequential M1, and O/P \\
+TAME Cor. 3.2/(3.7) & high-probability upper remainder with editing/calibration and \(T_\mu\wedge T_\pi\) & direct upper ancestor; all-\(n\) expected-\(L_1\) Borel closure, but no O/P lower necessity \\
+Calibrated DML & asymptotic inference when one nuisance is sufficiently good & directional neighbor; no bounded four-budget Q1 law or O/P necessity \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In this fixed-infinite, constant-variance, sequential-M1, known-four-budget
+expected-\(L_1\) Q1 experiment, the checked theorems do not give matching O/P
+necessity.  Our certificates change minimax order on explicit rays.  The upper
+method, \(ab/M\) rates, framework, and testing tools remain attributed; this
+comparison establishes neither priority nor a collision-free claim.
+
+The result is limited to this fixed-infinite-space, fixed-variance,
+known-budget, sequential-M1, pair-specific experiment.  It makes no
+finite-space matching, heteroskedastic, adaptive, common-rule, computational,
+confidence-interval, causal, or general-functional claim.  Constants depend
+on fixed \(\rho\), and no theorem crosses from I to S uniformly.
+
+\section{Conclusion}
+
+Separate approximation and stochastic budgets reveal directional nuisance
+interactions that a single error per learner cannot represent.  In the stated
+statistical PLM experiment, the matched upper/lower law shows that O and P are
+necessary, while the shared-envelope boundary shows when the mechanism
+disappears entirely.  The phase diagram argues for preserving directional
+budget information in black-box semiparametric guarantees; it is not a causal
+or practical-superiority claim.
+
+\subsection*{Reproducibility statement}
+This paper is theoretical.  The appendices give the model, quantifiers,
+selector, lower constructions, reductions, constants, boundary proof, and
+audit.  Figure~\ref{fig:summary} is generated analytically by
+\nolinkurl{figures/+generate_theory_summary.py}; from the source-tree root, run
+% Portable command: <PYTHON_EXECUTABLE> figures/+generate_theory_summary.py
+\texttt{<PYTHON\_EXECUTABLE>}\ \texttt{figures/+generate\_theory\_summary.py}.
+It
+contains no empirical or simulated performance evidence.
+
+\subsection*{AI use statement}
+Generative AI tools were used substantially for topic discovery, literature
+work, model and claim formulation, proof drafting and auditing, counterexample
+search, symbolic checks, analytic figures, and manuscript and reference
+editing.  Independent human verification remains pending.  Before submission,
+human authors must verify all content and assume responsibility.  No
+AI-generated empirical evidence is reported.
+
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+\appendix
+\input{appendices/A_model_quantifiers}
+\input{appendices/B_upper_proof}
+\input{appendices/C_q_p_lower}
+\input{appendices/D_o_lower}
+\input{appendices/E_ab_lower}
+\input{appendices/F_m_lower}
+\input{appendices/G_lower_assembly_constants}
+\input{appendices/H_boundary}
+\input{appendices/I_assumptions_measurability}
+\input{appendices/J_proof_audit}
+\input{appendices/K_proof_location_index}
+
+\end{document}

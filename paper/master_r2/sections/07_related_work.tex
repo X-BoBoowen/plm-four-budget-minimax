@@ -1,0 +1,7 @@
+\section{Related work and theorem-level differential}
+\label{sec:related}
+
+Classical partially linear estimation and orthogonal scores establish root-\(n\) behavior under sufficient nuisance control \citep{robinson1988root,chernozhukov2018doubledebiased,foster2023orthogonal}.  Semiparametric minimax work studies how function-class structure changes attainable rates \citep{robins2009semiparametric}.  Our question is different: what is the minimax risk when the learner receives arbitrary public black-box nuisance classes together with separate approximation and local-complexity budgets?
+
+The structure-agnostic open problem of \citet{gu2025structureagnosticplm} isolates this interface.  Recent black-box and structure-agnostic results derive sharp bias control or lower bounds for related functional-estimation experiments \citep{gu2026tamingbiases,jin2026sharpstructureagnostic,gu2026optimalblackbox,jin2025hardnormal}.  The closest available formulas motivate product and shared-complexity terms.  Our theorem differs at the theorem fields that determine the experiment: it uses the paired public-class quantifier \(\sup_\Gamma\inf_{\delta_\Gamma}\sup_P\), four separately declared budgets, two oriented interaction terms with native finite witnesses, and an E/I/S envelope stratification.  We do not claim that prior results are false on their own models, that our enlarged bounded envelope is identical to theirs, or that the present information-theoretic selector is computationally efficient.
+

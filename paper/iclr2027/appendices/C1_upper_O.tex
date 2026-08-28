@@ -1,0 +1,199 @@
+\subsection{Empirical-process lemmas and the O upper route}
+\label{app:upper-o}
+
+We first record the concentration event used by both routes.  Let
+\(z_0=8\log(en)\), and for a stochastic budget \(r\in\{s,t\}\) define
+\(\bar r=C_{\rm rad}(r\vee h_n)\).
+
+\begin{lemma}[Localized event]
+\label{lem:localized-event}
+There is an event \(\cE_0\) with
+\begin{equation}
+ \bP(\cE_0^c)\le K_{\rm fail}(en)^{-8}
+ \label{eq:event-probability}
+\end{equation}
+on which, for both classes and sample halves, the multiplier and quadratic
+processes obey
+\begin{align}
+ |(\Pemp-P)(uf)|&\le K_H\{\bar r\|f\|_2+\bar r^2\},\\
+ |(\Pemp-P)f^2|&\le \tfrac18\|f\|_2^2+K_H\bar r^2,
+ \label{eq:localized-process}
+\end{align}
+with the corresponding conditional-noise versions and fixed-comparator
+Bernstein bounds.  The event also contains denominator concentration and the
+initial-fit inequalities below.
+\end{lemma}
+
+\begin{proof}
+Partition a difference class into shells
+\(2^{j-1}\bar r<\|f\|_2\le2^j\bar r\), \(j\ge0\), embedding the inner ball
+in the \(j=0\) shell.  Conditional symmetrization costs a factor two.
+Contraction for the squared process costs at most \(4B_0\).  Bounded
+Bernstein at confidence \(z_0+2j\) contributes at most
+\begin{equation}
+ 8B_0^2\left\{2^j\bar r\sqrt{(z_0+2j)/n}
+ +(z_0+2j)/n\right\}.
+\end{equation}
+The all-radii assumption bounds the expected process on that shell by
+\(K_0r\,2^j\bar r\).  Apply
+\(2uv\le u^2/8+8v^2\) to absorb the shell norm and sum
+\(2e^{-(z_0+2j)}\) over \(j\ge0\).  The choice
+\(C_{\rm rad}=\up(8c_{\rm rad}+8)\) makes the remaining terms at most
+\(K_H\bar r^2\).  Repeating this finite list for two classes and two halves,
+then union bounding, yields \eqref{eq:event-probability}.  The same Bernstein
+calculation applies to a fixed approximation error.  No rescaling of a
+class member occurs, so the argument uses no star-shapedness.
+\end{proof}
+
+\begin{lemma}[Initial fits]
+\label{lem:initial-fits}
+On \(\cE_0\),
+\begin{align}
+ \|\widehat\pi-\pi_0\|_2
+ &\le K_{\rm fit}(b+t+\bar t+\rho_n),
+ \label{eq:pi-fit}\\
+ |\widehat\bet_0-\bet_0|+\|\widehat\mu-\mu_0\|_2
+ &\le K_{\rm fit}(a+s+\bar s+\rho_n).
+ \label{eq:mu-fit}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Choose a represented \(g_\pi\) with
+\(\|g_\pi-\pi_0\|_2\le b+\delta\).  The approximate-ERM inequality is
+\begin{equation}
+ \Ptwo(\widehat\pi-g_\pi)^2
+ \le2\Ptwo u(\widehat\pi-g_\pi)
+ +2\Ptwo(\pi_0-g_\pi)(\widehat\pi-g_\pi)+\tau_n.
+\end{equation}
+Apply \eqref{eq:localized-process} and
+\(2uv\le u^2/8+8v^2\) three times, move the absorbed quadratic pieces to
+the left, and let \(\delta\downarrow0\).  Since
+\(\sqrt{z_0/n}\le\bar t\) and \(\sqrt{\tau_n}=\rho_n\), this gives
+\eqref{eq:pi-fit}.
+
+For the joint fit, compare with \((\bet_0,g_\mu)\) and write
+\(\gamma=\widehat\bet_0-\bet_0\),
+\(f=\widehat\mu-g_\mu\).  With \(v_\gamma=\gamma T+f(X)\), conditional
+orthogonality and the constant residual variance give
+\begin{equation}
+ Pv_\gamma^2
+ =P\gamma^2u^2+P\{\gamma\pi_0+f\}^2
+ \ge\frac{v_-}{2(1+B_0)^2}
+ \{\gamma^2+\|f\|_2^2\}.
+ \label{eq:joint-curvature}
+\end{equation}
+Applying the same multiplier and quadratic bounds to the joint basic
+inequality, with \eqref{eq:joint-curvature}, proves
+\eqref{eq:mu-fit}.  Neither proof uses minimizer attainment or a
+first-order condition.
+\end{proof}
+
+On an O-safe cell, these bounds and the caps in \eqref{eq:tunings} imply
+\(\|\widehat\pi-\pi_0\|_2\le d_\pi\),
+\(d_\pi\ge K_d\bar s\), and therefore
+\begin{equation}
+ 0<\lambda_O\le K_\lambda/K_d^2\le1/16,
+ \qquad
+ \sqrt{\tau_n/\lambda_O}\le K_{\rm tol}q_n.
+ \label{eq:o-tuning-consequences}
+\end{equation}
+
+\begin{lemma}[O calibration]
+\label{lem:o-calibration}
+Let \(g_\mu\) be a represented near-best approximant.  On the O-safe cell
+and the level-\(z\) extension of \(\cE_0\), for \(1\le z\le n\),
+\begin{align}
+ \|\widehat a-\widetilde a\|_n
+ &\le K_{\rm obj}\{d_\pi+\sqrt{z/n}
+ +\sqrt{\tau_n/\lambda_O}\},
+ \label{eq:o-objective-distance}\\
+ |\Pone(g_\mu-\widehat\mu)\widehat a|
+ &\le \Pone(g_\mu-\widehat\mu)^2\\
+ &\quad+K_{\rm cal}\{\bar s^2+\lambda_Od_\pi^2+z/n+\tau_n\}.
+ \label{eq:o-calibration}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let \(D_n=\Pone(Tu)\) and \(a_{0i}=u_i/D_n\).  Denominator
+concentration gives \(D_n\ge v_-/2\), and \(\Pone(Ta_0)=1\).  For every
+represented \(f\in\diff{\cG_\mu}\), Lemma~\ref{lem:localized-event} and
+\(2uv\le u^2/2+2v^2\) give
+\begin{equation}
+ |\Pone fa_0|-\Pone f^2\le K_{\rm cmp}\bar s^2.
+\end{equation}
+Thus \(H_\mu(a_0)\le K_{\rm cmp}\bar s^2\).  Adding and subtracting
+\(u/v\), using \eqref{eq:pi-fit}, and expanding the two denominators yields
+\begin{equation}
+ \|\widetilde a-a_0\|_n
+ \le K_{\rm cmp}\{d_\pi+\sqrt{z/n}\}.
+\end{equation}
+Compare the \(\tau_n\)-minimizer in \eqref{eq:o-program} with \(a_0\).
+Because \(H_\mu\ge0\), the quadratic objective gives
+\eqref{eq:o-objective-distance}; the same comparison bounds
+\(H_\mu(\widehat a)\) by the remainder in
+\eqref{eq:o-calibration}.  Finally, the exact normalization
+\(\Pone(T\widehat a)=1\) and the definition of \(H_\mu\) imply
+\begin{equation}
+ |\Pone f\widehat a|\le\Pone f^2+H_\mu(\widehat a).
+\end{equation}
+Set \(f=g_\mu-\widehat\mu\).
+\end{proof}
+
+\begin{theorem}[O oracle inequality]
+\label{thm:o-oracle}
+On every O-safe cell,
+\begin{equation}
+ \bE|\widehat\bet_O-\bet_0|
+ \le K_{\rm exp}\{q_n+\Tmu\}.
+ \label{eq:o-oracle-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let \(w=u/v\).  Exact normalization gives
+\begin{align}
+ \widehat\bet_O-\bet_0
+ &=\Pone(\eps\widehat a)
+ +\Pone\{(\mu_0-g_\mu)\widehat a\}
+ +\Pone\{(g_\mu-\widehat\mu)\widehat a\}.
+ \label{eq:o-decomposition}
+\end{align}
+Conditional on \(\cD_2,X_{1:n},T_{1:n}\), \(\widehat a\) is independent
+of the first-half outcome noise.  Bernstein gives
+\begin{equation}
+ |\Pone\eps(\widehat a-w)|
+ \le K_{\rm noise}\|\widehat a-w\|_n\sqrt{z/n}
+ +K_{\rm noise}z/n.
+\end{equation}
+The influence term \(\Pone\eps w\) has expected absolute value at most
+\(K_{\rm noise}q_n\).  Since \(\bE[u\mid X]=0\), the comparator term
+\(\Pone(\mu_0-g_\mu)w\) obeys the same order, and its difference part is at
+most
+\begin{equation}
+ K_{\rm noise}(a+\sqrt{z/n})\|\widehat a-w\|_n.
+\end{equation}
+Lemma~\ref{lem:o-calibration}, Lemma~\ref{lem:initial-fits}, and
+\eqref{eq:o-tuning-consequences} combine to give
+\begin{align}
+ |\widehat\bet_O-\bet_0-\Pone(\eps u/v)|
+ &\le K_{\rm rate}\{ad_\pi+x^2+\bar s^2+q_n\\
+ &\qquad +(a+d_\pi)\sqrt{z/n}+z/n\}.
+ \label{eq:o-tail-bound}
+\end{align}
+Now \(d_\pi\le K_d(y+\bar s+\rho_n)\).  If \(h_n\le y\), then
+\(ah_n\le ay\); if \(y<h_n\), the O cell gives
+\(a\le x\le y<h_n\), hence \(ah_n\le h_n^2\le2q_n\).
+It follows that
+\begin{equation}
+ ad_\pi\le4K_d\{ay+x^2+q_n\},qquad
+ \bar s^2\le C_{\rm rad}^2(x^2+2q_n).
+\end{equation}
+Thus the deterministic part of \eqref{eq:o-tail-bound} is bounded by a
+fixed multiple of \(q_n+\Tmu\).  Integrating the displayed
+\(e^{-z}\)-tail over \(1\le z\le n\), then bounding the complement of
+\(\cE_0\) by the clipped loss and \eqref{eq:event-probability}, proves
+\eqref{eq:o-oracle-bound}.  Clipping cannot increase absolute loss because
+\(\bet_0\in[-3,3]\).
+\end{proof}

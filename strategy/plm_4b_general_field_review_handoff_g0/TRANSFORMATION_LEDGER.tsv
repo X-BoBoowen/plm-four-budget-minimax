@@ -1,0 +1,11 @@
+Archive path	Rule ID	Exact operations	Scientific-content impact	Notes
+anonymous_manuscript.pdf	G0-COPY-PDF	1	NONE	Protected Candidate copied byte-identically
+README.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+GENERAL_REVIEW_INSTRUCTIONS.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+ICLR_STYLE_REVIEW_FORM.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+TECHNICAL_ISSUE_LOG.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+NOVELTY_AND_CITATION_LOG.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+EXPERTISE_SCOPE_AND_CONFLICT_FORM.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+RETURN_FILE_CHECKLIST.md	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+CANDIDATE_SHA256.txt	G0-COPY-TEXT	1	NONE	Portable source copied byte-identically
+PACKAGE_MANIFEST.tsv	G0-MANIFEST-9	9	NONE	Deterministic manifest serialization

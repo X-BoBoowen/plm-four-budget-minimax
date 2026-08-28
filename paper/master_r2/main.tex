@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,graphicx,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\input{macros}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Sharp Four-Budget Minimax Rates for Bounded Partially Linear Models}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Black-box semiparametric theory often summarizes two nuisance learners by one error for each learner and a product remainder.  We show that this summary is incomplete for a bounded partially linear experiment in which approximation and stochastic budgets are declared separately.  In the strict interior of the treatment-variance envelope, the sharp information-theoretic expected-absolute-error rate is
+\[
+ n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2+t(a\wedge t)+s(b\wedge s).
+\]
+The last two oriented terms have separate finite witnesses and dominate the closest inherited lower envelope on explicit budget rays by unbounded factors.  The upper bound closes a public, measurable, class-pair-specific interface using a TAME-derived two-branch architecture; five independent lower mechanisms match it.  The witnesses need not share one public pair because the risk takes an outer supremum over pairs.  At the envelope boundary the problem changes stratum: infeasibility occurs above saturation, whereas exact saturation identifies the propensity and leaves the parametric rate.  Thus the full conclusion is a three-stratum theorem, not a uniform continuation of the interior formula.  The theorem assumes known budgets and countably represented public classes and makes no computational or adaptive claim.
+\end{abstract}
+
+\input{sections/09_introduction}
+\input{sections/01_setup}
+\input{sections/02_main_theorem}
+\input{sections/03_upper}
+\input{sections/04_lower_mechanisms}
+\input{sections/05_lower_assembly}
+\input{sections/06_boundary}
+\input{sections/07_related_work}
+\input{sections/08_discussion}
+\input{sections/10_conclusion}
+
+\section*{Reproducibility statement}
+The paper is theoretical.  Every theorem is reduced to stated lemmas, and the complete finite constructions, budget checks, testing reductions, constant bookkeeping, boundary argument, and measurable-selector definition appear in the appendices.  The analytic figure is generated from its displayed formulas; it contains no experimental measurements or simulated performance claims.
+
+\section*{AI use disclosure}
+Generative AI tools were used substantially for research-topic discovery and literature organization; development and refinement of the theoretical model and formulations; formulation and auditing of mathematical claims and proof ingredients; proof drafting and counterexample search; exact and symbolic checks; analytic-figure generation; and manuscript structuring, drafting, editing, and reference formatting.  This candidate has not yet received complete independent human verification.  Before submission, human authors must verify every theorem, proof, attribution, citation, figure, and disclosure and assume responsibility for the final content.  No AI-generated empirical evidence is reported.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{appendices/A_model_quantifiers}
+\input{appendices/B_upper_proof}
+\input{appendices/C_q_p_lower}
+\input{appendices/D_o_lower}
+\input{appendices/E_ab_lower}
+\input{appendices/F_m_lower}
+\input{appendices/G_lower_assembly_constants}
+\input{appendices/H_boundary}
+\input{appendices/I_assumptions_measurability}
+\input{appendices/J_proof_audit}
+\end{document}

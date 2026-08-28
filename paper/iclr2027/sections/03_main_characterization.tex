@@ -1,0 +1,92 @@
+\section{Sharp four-budget characterization}
+\label{sec:main}
+
+The first result gives a complete M1 phase diagram.
+
+\begin{theorem}[Four-budget minimax characterization]
+\label{thm:main}
+There are constants \(0<c<C<\infty\), depending only on the fixed
+regularity tuple, such that for every integer \(n\ge1\) and every
+\((a,s,b,t)\in[0,1]^4\),
+\begin{equation}
+ c\{\qrate+\RateX\}
+ \le \mM(n,(a,s),(b,t))
+ \le C\{\qrate+\RateX\}.
+ \label{eq:main-rate}
+\end{equation}
+Equivalently, the minimax rate is
+\begin{equation}
+ n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2
+ +t(a\wedge t)+s(b\wedge s).
+ \label{eq:expanded-rate}
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:main} separates approximation from stochastic capacity.
+The terms \(\TermA\TermB\) and \(\TermM\) are the anchored product and
+common-stochastic contributions.  The new orientation-sensitive terms obey
+the exact truncations
+\begin{align}
+ \TermO&=\begin{cases}at,&a\le t,\\ t^2,&a>t,\end{cases}
+ &
+ \TermP&=\begin{cases}bs,&b\le s,\\ s^2,&b>s.\end{cases}
+ \label{eq:truncation-cells}
+\end{align}
+Thus approximation on one nuisance can be exposed only up to the stochastic
+capacity of the opposing nuisance.
+
+\input{tables/rate_regimes}
+
+\begin{figure*}[t]
+ \centering
+ \includegraphics[width=0.94\textwidth]{figures/capacity_saturation.pdf}
+ \caption{Opposing stochastic capacity in the two oriented terms.  After
+ normalization, each mechanism grows linearly until approximation reaches
+ the opposing stochastic budget and then saturates.  The curves are analytic
+ plots of \(\min\{z,1\}\), not fitted or simulated data.}
+ \label{fig:capacity}
+\end{figure*}
+
+\subsection{Structural envelope}
+
+The upper construction uses two public branch targets rather than the five
+terms in \eqref{eq:expanded-rate}.  Let
+\begin{equation}
+ x=a+s,\quad y=b+t,\qquad
+ \Tmu=ay+x^2,\quad \Tpi=bx+y^2,
+ \label{eq:branch-targets}
+\end{equation}
+and
+\begin{equation}
+ V=\min\{\TermA,(a+s)(b+t),\Tmu,\Tpi\},
+ \qquad W=\min\{\Tmu,\Tpi\}.
+\end{equation}
+
+\begin{lemma}[Envelope equivalence]
+\label{lem:envelope}
+For all nonnegative \((a,s,b,t)\),
+\begin{equation}
+ \frac15\RateX\le V\le6\RateX,
+ \qquad
+ \frac15\RateX\le W\le24\RateX.
+ \label{eq:envelope-equivalence}
+\end{equation}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:algebra}.  This algebra aligns the lower
+phase diagram with a two-route learner; it does not establish either
+information-theoretic mechanism.  Necessity comes from the separate O and P
+families in Section~\ref{sec:mechanisms}.
+
+\subsection{Interpretive consequences}
+
+Two total nuisance radii would erase whether a class mismatch is
+approximation-limited or estimation-limited.  Four budgets retain both the
+cutoff location and the direction of the interaction.  For example, with
+\(a\) fixed, \(b=s=0\), and \(n^{-1/4}\ll t\ll1\), the O contribution is
+\(t^2\), whereas an untruncated product \(at\) would be order \(t\).
+Conversely, on \(a=t=n^{-1/8}\), \(b=s=0\), deleting O would predict
+\(n^{-3/8}\) while the actual nonparametric contribution is
+\(n^{-1/4}\).  The corresponding P examples exchange the budget roles but
+not the proof construction.
+

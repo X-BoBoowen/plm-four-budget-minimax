@@ -1,0 +1,21 @@
+\section{Introduction}
+\label{sec:intro}
+
+Modern semiparametric procedures routinely insert flexible machine-learning predictions into an orthogonal estimating equation.  The familiar heuristic is that the scalar target pays a parametric term plus a product of two nuisance errors.  That description is compelling when each nuisance is represented by one realized rate.  It becomes ambiguous when a learner instead receives two public black-box classes, each with a deterministic approximation budget and a stochastic learning budget.  Which combinations of these four resources are actually unavoidable?
+
+We answer this question for a bounded partially linear experiment.  The central conclusion is that a product-only description misses two directional interactions.  In the strict interior of the treatment-residual variance envelope, the exact expected-absolute-error rate is
+\[
+ n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2+t(a\wedge t)+s(b\wedge s).
+\]
+The terms \(t(a\wedge t)\) and \(s(b\wedge s)\) are not algebraic decorations: each has its own finite public-class testing experiment, and each dominates the product-only expression on a simple ray.  An oriented public selector attains the full rate without observing the nuisance truths or their realized errors.
+
+Our second conclusion is structural.  The same bounded experiment has three strata.  Above the envelope-implied variance ceiling, it is empty.  Strictly below the ceiling, all four nuisance interactions can matter.  At exact saturation, the propensity is identified and the rate becomes purely parametric.  The saturation statement is therefore a separate identification theorem, not a uniform limit of the interior characterization.
+
+The contributions are:
+\begin{itemize}
+\item a sharp paired-minimax characterization with the exact public-class quantifier order;
+\item native directional lower mechanisms, together with parametric, approximation-product, and common-stochastic witnesses;
+\item a measurable, class-pair-specific upper construction assembled from two one-sided branches and a public fallback;
+\item an explicit E/I/S boundary theorem and a theorem-field comparison to the closest structure-agnostic literature.
+\end{itemize}
+All budgets are known, classes are supplied through countable measurable representations, and the claim is statistical rather than computational.

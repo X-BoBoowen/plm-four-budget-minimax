@@ -1,0 +1,2 @@
+PASS: protected R0 fails with five preregistered defects
+PASS: Candidate-C1-R1 and Master-R3 have zero defects

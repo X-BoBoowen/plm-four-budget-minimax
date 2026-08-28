@@ -1,0 +1,25 @@
+PLM-4B-COMMON-STOCHASTIC-K10 test-first RED
+Time: 2026-08-23T22:03+08:00
+Command: py -3.11 -B -m unittest discover -s validation/plm_4b_common_stochastic_k10/tests -v
+Exit code: 1
+
+The forward test module failed at import with the expected missing-feature
+error:
+
+ModuleNotFoundError: No module named 'verify_exact_identities'
+
+The twelve behavioral tests existed before the forward checker.  This RED is
+not a mathematical result; it records the required test-first ordering.
+
+PLM-4B-COMMON-STOCHASTIC-K10 independent-falsifier RED
+Time: 2026-08-23T22:24+08:00
+Command: py -3.11 -B -m unittest validation/plm_4b_common_stochastic_k10/tests/test_falsifier_raw_laws.py -v
+Exit code: 1
+
+The hostile raw-law suite failed at import with the expected missing-feature
+error:
+
+ModuleNotFoundError: No module named 'falsifier_raw_laws'
+
+The seven hostile behavioral tests existed before the independent falsifier.
+This RED is an implementation-order certificate, not mathematical evidence.

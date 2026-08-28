@@ -1,0 +1,30 @@
+\section{A stratified sharp characterization}
+\label{sec:theorem}
+
+\begin{theorem}[Three-stratum minimax theorem]
+\label{thm:main}
+Fix \(B_0\ge3\), \(0<v_-\le v_+\), and \(c_{\rm rad}\).  The experiment separates into the following strata.
+\begin{enumerate}
+\item[\textnormal{E.}] If \(v_->B_0^2\), the law class is empty, so no minimax rate is assigned.
+\item[\textnormal{I.}] If \(0<v_-<B_0^2\), there are \(0<c_\rho\le C_\rho<\infty\), depending only on \(\rho\), such that for every \(n\ge1\) and \((a,s,b,t)\in[0,1]^4\),
+\begin{equation}
+ c_\rho(\qrate+\RateX)\le \risk(a,s,b,t)\le C_\rho(\qrate+\RateX).
+ \label{eq:mainrate}
+\end{equation}
+One valid lower constant is
+\(
+c_\rho=\frac1{10}\min\{c_{q,\rho},c_{P,\rho},c_{O,\rho},c_{ab,\rho},c_{M,\rho}\}
+\), with explicit positive components in Appendix~\ref{app:assembly}.
+\item[\textnormal{S.}] If \(v_-=B_0^2\), then, for every nonempty public pair and every budget tuple,
+\begin{equation}
+ \frac{3}{128\sqrt n}\le \risk(a,s,b,t)\le\frac{1}{\sqrt{2n}}.
+ \label{eq:saturation}
+\end{equation}
+\end{enumerate}
+The interior constants are pointwise in \(\rho\), not uniform as \(v_-\uparrow B_0^2\).
+\end{theorem}
+
+The theorem has two messages.  First, the product \(\TermA\TermB\) and shared stochastic term \(\TermM\) do not exhaust the interior difficulty: \(\TermO\) and \(\TermP\) can dominate.  For example, along \((a,t)=(r,r)\), \(b=s=0\), the product term is \(r^3\), whereas \(\TermO=r^2\).  The mirror ray exchanges the nuisances.  Second, saturation is not obtained by inserting \(v_-=B_0^2\) into an interior constant: the equality identifies \(\pi_0\), removing all nuisance interactions.
+
+The result is an information-theoretic characterization.  It does not provide polynomial-time optimization over arbitrary encoded classes, adaptation to unknown budgets, high-probability risk, or constants uniform over \(\rho\).
+

@@ -1,0 +1,8 @@
+test_deliberately_rescaled_p_column_is_rejected_by_independent_residuals ... ok
+test_fraction_and_float_reports_agree_for_gate_a_residuals ... ok
+test_known_b4_l4_construction_has_all_exact_gate_a_certificates ... ok
+test_scaling_identity_and_limits_are_reported_without_grid_claims ... ok
+
+Ran 4 tests in 4.803s
+
+OK

@@ -1,0 +1,65 @@
+\section{Complete model, quantifiers, and notation}
+\label{app:setup}
+
+This appendix makes explicit the assumptions suppressed in the main-text
+rate display.  They are fixed throughout the theorem and do not change by
+regime.
+
+\subsection{Law and envelopes}
+
+The observations are iid and satisfy \eqref{eq:plm}--\eqref{eq:orthogonality}.
+There is a fixed \(B_0\ge3\) for which
+\(|Y|,|T|,|\bet_0|,|\mu_0(X)|,|\pi_0(X)|,|u|,|\eps|\le B_0\)
+almost surely after the harmless rescaling fixed by the experiment.  Every
+public class has the corresponding bounded envelope, and the conditional
+treatment-residual variance is a distribution-specific constant
+\(v\in[v_-,v_+]\).  The lower families use binary variables and meet these
+conditions with room to spare.
+
+\subsection{Class-pair quantifiers}
+
+For each public pair \((\cG_\mu,\cG_\pi)\), the adversary may choose
+truths from larger model-side collections \((\cF_\mu,\cF_\pi)\) subject to
+the approximation certificates \eqref{eq:approx-budgets}.  The learner sees
+the public classes and budgets, not the model-side collections or truths.
+The all-radii conditions \eqref{eq:stochastic-budgets} apply to the public
+difference classes.  A budget is an upper bound: a singleton of actual
+complexity zero belongs to every declared stochastic-budget cell.
+
+The order in \eqref{eq:minimax} is essential.  A Borel estimator is selected
+from the native data and public inputs; the supremum then ranges over all
+legal class pairs and laws.  Distinct lower mechanisms may use distinct
+class pairs because they lower-bound this same outer-supremum value.  They
+may not be combined by adding Bayes risks, which is why
+\eqref{eq:combined-lower} uses a maximum before converting it to a sum.
+
+\subsection{Measurable representation}
+
+For each class \(\cG\), a public sequence \((g_j)_{j\ge1}\) is pointwise
+dense.  For every observation \(z\), \(j\mapsto g_j(z)\) is measurable, and
+the joint evaluation map is Borel on the product of the sample space and the
+discrete index set.  The envelope and dominated convergence imply
+\begin{equation}
+ \inf_{j\ge1}\|g_j-g_0\|_2
+ =\inf_{g\in\cG}\|g-g_0\|_2.
+\end{equation}
+On a finite sample, pointwise density preserves empirical squared losses and
+bounded difference-class suprema.  Appendix~\ref{app:measurability} turns
+these facts into Borel approximate optimizers.
+
+\subsection{Loss and constants}
+
+Risk is expected absolute target error.  The use of \(2n\) observations is
+not hidden in the rate: throughout \(q_n=n^{-1/2}\), so replacing \(n\) by
+the total sample size changes only a universal factor.  Constants written
+\(c,C,K\) may depend on \((B_0,v_-,v_+,c_{\rm rad})\).  Constants in the
+finite Walsh lower constructions are numeric and independent of that tuple.
+
+\subsection{Scope boundary}
+
+The characterization is not claimed for arbitrary nonseparable,
+non-coded set-valued classes.  The statistical assumptions do not imply an
+analytic optimizer graph, and an outer-expectation formulation would not
+produce a Borel decision rule.  The theorem therefore names M1 in both the
+class and the minimax quantity.  No statement in this paper equates M1 with
+the literal universe of all uncoded function sets.

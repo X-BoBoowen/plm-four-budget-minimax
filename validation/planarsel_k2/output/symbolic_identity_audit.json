@@ -1,0 +1,18 @@
+{
+  "evidence": "EXACT_SYMBOLIC",
+  "literal_n5_template_w0": "-1/24",
+  "n4_identity_residuals": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "n4_weight_sum_residual": "0",
+  "q_edge_2u_plus_v_equals_1": "56*u**2 - 39*u + 7",
+  "q_edge_minimum": "47/224 at u=39/112 on 2u+v=1",
+  "q_edge_u_equals_v": "56*u**2 - 39*u + 7",
+  "q_edge_v_1_over_8": "(8*u - 7)*(8*u - 5)/8",
+  "rare_d11_reduction_residual": "0",
+  "rare_d22_factor": "-p2*(2*n*p2 - 1)/(2*n - 1)",
+  "tool": "sympy 1.14.0"
+}

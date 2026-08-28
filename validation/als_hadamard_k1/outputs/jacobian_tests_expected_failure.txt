@@ -1,0 +1,9 @@
+ALS-HADAMARD-K1 Jacobian test-first record
+Command: bundled-python -m unittest validation.als_hadamard_k1.tests.test_jacobian -v
+Exit: 1 (expected before Jacobian implementation)
+
+Observed failure:
+ImportError: cannot import name 'finite_difference_sweep_action' from
+'validation.als_hadamard_k1.src.hadamard_k1'
+
+No stability implementation existed when this test was observed.

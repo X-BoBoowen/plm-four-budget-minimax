@@ -1,0 +1,27 @@
+# `R9-O05` Native Object Card
+
+1. **Object ID and allocated Source ID.** `R9-O05`; allocated `R9-S02`; allocation manifest SHA-256 `1B93B4C4365AF1282D2331566AF4EF9BBC79ADC1B798ED72DD50D021CC65DC3E`; created `2026-08-10T12:55:48.1983054+08:00`; replacement right `0`.
+2. **Source-supported native ML problem.** Audit an LLM training procedure’s privacy by planting canaries and applying membership-inference statistics to model queries. Panda et al. formulate this owner-side audit, but its informative statistics require losses/log-probabilities or derived score access.
+3. **Verified phenomenon or native decision.** Source fact: canary design and attack calibration change empirical privacy lower bounds. Analyst inference: black-box wording does not itself imply the frozen text-response-only transcript.
+4. **Source and exact locus.** `R9-S02`; Panda et al., ICLR 2025/arXiv:2503.06808; primary arXiv HTML; §3.2 lines 78–91, §4.1 lines 97–107, §4.2 lines 108–134.
+5. **Why the ML community should care.** Privacy audit conclusions are only as defensible as their deployed access model; score-dependent evidence cannot silently transfer to users who observe sampled text alone.
+6. **Native learner/system.** Owner-side auditor applying a calibrated membership-inference attack to an LLM trained with planted canaries.
+7. **Observed transcript and input domain.** Auditor knows planted canaries/training assignment and submits prompts/candidate strings; the source audit observes or reconstructs loss/log-probability-derived scores in addition to model interaction. Frozen D01 would expose only text responses.
+8. **Outputs/actions and codomain.** Attack outputs membership decisions/scores and an empirical privacy lower bound or region in `R_+`; model query output in the source includes score information not guaranteed by `Σ*` responses.
+9. **Feedback and interaction order.** Canaries selected/inserted; model trained; auditor queries and obtains attack statistic; membership labels calibrate TPR/FPR; privacy bound follows. No counterfactual retraining is performed.
+10. **Explicitly unavailable information.** Neighboring training run, exact privacy loss, model weights under black-box audit, natural-record ground truth, and—under frozen D01—token losses/log-probabilities.
+11. **Target risk/utility and target availability.** Target is an empirical lower bound/confidence region for privacy, evaluated from canary membership labels and attack outcomes; privacy loss is not directly observed.
+12. **Randomness and probability spaces.** Canary sampling, training, query/model output, and finite audit sampling define the confidence statements in the source.
+13. **Exact quantifier order.** Fix training mechanism, canary distribution/design, attack statistic, and audit sample sizes; sample/insert/train/query; estimate TPR/FPR and derive a privacy lower bound. No score-free universal quantifier is introduced.
+14. **Types, domains, codomains, and dimensions.** Prompt/canary `c∈Σ*`; model response `y∈Σ*`; source statistic `s(c,M)∈R` from loss/log-probability or substitute; decision `a∈{0,1}`; audit counts `m,q∈N`; model/token dimensions remain fixed source instantiations. Frozen interface lacks the `R`-valued channel.
+15. **Asymptotic and finite axes.** Source facts are finite audits/confidence calculations; no asymptotic response-only guarantee.
+16. **Compute/oracle model.** Source audit calls a black-box model plus a score-extraction/loss statistic. Frozen D01 permits only fixed text queries and returned text; a score/log-probability oracle is undeclared and forbidden.
+17. **Source-supported assumptions and realism.** Owner canaries and black-box queries are realistic; score access may exist for an API owner but is not frozen D01 access. It cannot be added as an assumption after observing results.
+18. **Historical eight-axis comparison.** Relative to `HX-020/064`, planted owner auditing differs from ordinary membership/global class existence. Input is canaries plus score-bearing queries; unavailable counterfactual; target privacy lower bound; mathematical object attack calibration; exact uncertainty placeholder `NOT YET EXTRACTED`; falsifier class TPR/FPR; closest community privacy auditing. The score channel creates a new mismatch, not a historical revival.
+19. **Closest-theorem direct field map.** Panda et al. §§3.2,4.1–4.2 matches planted canaries and privacy target but uses informative model-loss/log-probability statistics. Residual difference is unobserved under a fixed text-response-only API.
+20. **Direct-collision and standardness result.** Score-based canary privacy auditing is directly covered. A response-only Object is unsupported by the allocated source; search non-hit does not clear it.
+21. **Potential source-native falsifier existence and type.** `YES`: calibrated canary TPR/FPR/privacy-region outcomes under the source score-bearing interface.
+22. **Earliest S3-P2 fatal gate and exactness status.** First failure: native-interface gate. Required score is a `HIDDEN ORACLE/NONOBSERVABLE` under frozen D01. Text-only sampled responses do not determine the source statistic without an added method/assumption.
+23. **Field-level evidence confidence.** Source facts/mismatch: `HIGH`; historical mapping: `MEDIUM`; response-only absence is not claimed field-wide—only the allocated Object lacks native evidence. No confidence score rescues the fatal access mismatch.
+24. **Object disposition.** `CLOSE — HIDDEN ORACLE/NONOBSERVABLE`.
+

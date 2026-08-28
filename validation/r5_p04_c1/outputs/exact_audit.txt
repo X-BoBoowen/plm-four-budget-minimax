@@ -1,0 +1,14 @@
+EVIDENCE=EXACT
+tests=8 passed
+scalar_lambda_c=2
+lambda_regimes=BELOW,EQUAL,ABOVE
+singular_finite_rho=1
+singular_blind_rho=INFINITY
+repeated_q=3,E=3,multiplicity=6
+T5_support2_x=1/2,boundary=False
+T5_support3_x=1/4,boundary=True
+factor_weighted_nuclear=13
+factor_cost=104
+factor_residual=0
+float_decisions=0
+

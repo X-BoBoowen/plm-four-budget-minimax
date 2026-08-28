@@ -1,0 +1,14 @@
+PUBLIC SANITIZED DERIVATIVE: private path and identity values were replaced for publication.
+
+Command:
+<WINDOWS_USER_PROFILE>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -m unittest discover -s validation\plm_4b_o_interior_k7\tests -v
+
+Observed exit code: 1
+
+Expected RED cause:
+ModuleNotFoundError: No module named 'verify_exact_identities'
+
+The earlier Windows `python` app-alias failure was an environment lookup
+failure and was not counted as RED. The bundled workspace Python produced the
+required missing-implementation failure above.
+

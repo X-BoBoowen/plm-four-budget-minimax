@@ -1,0 +1,18 @@
+corrected_crossing
+status=crossing
+k_star=2
+w_a=-1/9
+w_ab=-49/81
+w_ba=-1/9
+loss_ratio=16/81
+risk_gap=1040/6561
+recurrence_residual=0
+loss_ratio_residual=0
+risk_gap_residual=0
+
+frozen_tuple
+status=boundary
+boundary_step=1
+
+Semantics: exact Python Fraction cross-check only. The analytic proof is controlling; zero residuals are not an independent general proof.
+

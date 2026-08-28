@@ -1,0 +1,28 @@
+CA-F03-K0 TEST RECORD
+
+RED 1:
+  Expected failure: ModuleNotFoundError: No module named 'critadam_k0'
+  Meaning: tests existed before implementation.
+
+ENVIRONMENT DIAGNOSTIC:
+  Bundled Python did not contain mpmath.
+  This was treated as an environment failure, not a mathematical result.
+  Root cause was confirmed by import-spec inspection.
+  The implementation was changed once to a stdlib Decimal backend.
+
+GREEN 1:
+  9 tests passed.
+
+RED 2:
+  Expected failure: cannot import name 'locate' from 'critadam_k0'.
+  Meaning: locator evidence API was tested before implementation.
+
+GREEN 2 AND FINAL PRE-AUDIT RUN:
+  10 tests passed; 0 failures; 0 errors.
+
+Covered behaviors:
+  endpoint values/gradients; clipped outer branch; even/odd symmetry;
+  exact first step; bias correction; scaled/raw recurrence agreement;
+  state indexing; closed stationarity boundary; locator evidence rejection;
+  one-step locator/recurrence agreement.
+

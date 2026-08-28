@@ -1,0 +1,44 @@
+{
+  "returns": {
+    "M": {
+      "outer_sha256": "7AC0FE245C1B85FB5D2AE58A93B51CB24A5D73E8AC08F970879338755FA9EDA8",
+      "entries": 22,
+      "manifest_rows": 21,
+      "manifest_errors": [],
+      "candidate_closure": true,
+      "candidate_mode": "embedded byte identity",
+      "declaration_present": true,
+      "raw_output_present": true,
+      "cross_reviewer_content_leak": false,
+      "utf8_replacement_characters": 0,
+      "status": "PASS"
+    },
+    "S": {
+      "outer_sha256": "8E408189C4369B08BADF118D0AA560078523545FAA2B4AA5FCF0DD0DE65FD1F4",
+      "entries": 18,
+      "manifest_rows": 17,
+      "manifest_errors": [],
+      "candidate_closure": true,
+      "candidate_mode": "declared input-package and manuscript hash chain",
+      "declaration_present": true,
+      "raw_output_present": true,
+      "cross_reviewer_content_leak": false,
+      "utf8_replacement_characters": 0,
+      "status": "PASS"
+    },
+    "G": {
+      "outer_sha256": "669F6C3D277C0DF5A1ECB77ADC3AF4EF71BA45EBF3FF1964FB8F4108FFFA4AF1",
+      "entries": 22,
+      "manifest_rows": 20,
+      "manifest_errors": [],
+      "candidate_closure": true,
+      "candidate_mode": "embedded byte identity",
+      "declaration_present": true,
+      "raw_output_present": true,
+      "cross_reviewer_content_leak": false,
+      "utf8_replacement_characters": 0,
+      "status": "PASS"
+    }
+  },
+  "terminal_e": false
+}

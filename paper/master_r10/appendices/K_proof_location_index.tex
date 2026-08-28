@@ -1,0 +1,70 @@
+\section{Proof-location index and theorem dependency graph}
+\label{app:proof-index}
+
+\begin{center}
+\small
+\begin{tabular}{L{0.26\linewidth}L{0.64\linewidth}}
+\toprule
+Claim & Self-contained locator \\
+\midrule
+Model, M1, and minimax order & Appendix~\ref{app:model} and
+Appendix~\ref{app:measurability}. \\
+Sequential full-to-represented transfer &
+Lemma~\ref{lem:sequential-density-transfer}; applications before (B.7),
+(B.9), (B.10), and (B.21)--(B.25). \\
+Localized processes, joint class, and initial fits &
+Lemmas~\ref{lem:bernstein} and \ref{lem:localized-process}, including the
+maximum-shell/confidence/range displays (B.2b)--(B.2d), and the joint-class
+display after (B.8), and the full basic-inequality chain ending at (B.9). \\
+O definition/calibration/oracle & Appendices
+\ref{app:upper-o-calibration}--\ref{app:upper-o-oracle},
+equations (B.10)--(B.20). \\
+R definition/calibration/oracle & Appendices
+\ref{app:upper-r-calibration}--\ref{app:upper-r-oracle},
+equations (B.21)--(B.30). \\
+Selector, fallback, and Q1 lift & Appendix~\ref{app:upper-selector},
+equations (B.31)--(B.33). \\
+Testing, finite Gram, Massart & Lemmas~\ref{lem:testing-tools} and
+\ref{lem:massart}; all lower amplitudes include the fixed positive
+\(\lambda_\rho\) where required. \\
+Fixed-space Walsh embedding & Appendix~\ref{app:p-raw}, opening convention;
+Appendices C--F use its measurable finite blocks and zero extensions. \\
+Equal-variance channel and target-capped \(q\) &
+Appendices~\ref{app:three-point} and \ref{app:q-lower}. \\
+P certificate & Appendices~\ref{app:p-raw}--\ref{app:p-testing}. \\
+O certificate & Appendix~\ref{app:o}, equations (D.1)--(D.15). \\
+\(ab\) certificate & Appendix~\ref{app:ab}, equations (E.1)--(E.13). \\
+\(M\) certificate & Appendix~\ref{app:m}, equations (F.1)--(F.15). \\
+Same-public-pair lift & Proposition~\ref{prop:same-pair-lower} and
+Appendix~\ref{app:same-pair}: common host, full classes, cross-band
+complexity, membership, arbitrary-rule reduction, and all-\(n\) splice. \\
+Lower assembly & Appendices~\ref{app:assembly} and \ref{app:same-pair},
+equations (G.1)--(G.3). \\
+E/S boundary & Appendix~\ref{app:boundary}, equations (H.1)--(H.6). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The dependency DAG is
+\[
+\begin{gathered}
+\text{sequential M1 transfer}+\text{positive-radius localized process}
+\longrightarrow\text{joint localization}\longrightarrow\text{initial fits}\\
+\longrightarrow
+\begin{cases}\text{O calibration}\longrightarrow\text{O tail},\\
+\text{R calibration}\longrightarrow\text{R tail},\end{cases}\\
+\{\text{O tail},\text{R tail},\text{fallback},\text{selector}\}\\
+\longrightarrow\text{fixed-pair upper}\longrightarrow\text{Q1 upper},\\
+\text{fixed-space Walsh embedding}+\text{four disjoint frequency bands}\\
++\text{target-capped scalar channel}+\text{three-point channel}\\
++\text{testing tools}\longrightarrow
+\{q,P,O,ab,M\}\subset\mathcal P(\Gamma^\star)\\
+\{q,P,O,ab,M\}\longrightarrow\text{fixed-pair maximum lower}
+\longrightarrow\text{interior characterization},\\
+\text{envelope equality}\longrightarrow\text{propensity identification}\\
+\longrightarrow\text{saturation theorem}.
+\end{gathered}
+\]
+\enlargethispage{2\baselineskip}
+Every leaf in this graph is a proved statement in these appendices.
+No project-internal file or historical terminal is a proof dependency.

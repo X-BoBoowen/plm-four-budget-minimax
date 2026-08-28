@@ -1,0 +1,154 @@
+\subsection{The R upper route, fallback, and global assembly}
+\label{app:upper-r}
+
+On an R-safe cell, Lemma~\ref{lem:initial-fits} and the caps in
+\eqref{eq:tunings} give the required total-error radius \(d_{\rm all}\),
+\(d_{\rm all}\ge K_d\bar t\), and
+\begin{equation}
+ 0<\lambda_R\le1/16,
+ \qquad
+ \sqrt{\tau_n/\lambda_R}\le K_{\rm tol}q_n.
+ \label{eq:r-tuning-consequences}
+\end{equation}
+
+\begin{lemma}[R calibration and denominator]
+\label{lem:r-calibration}
+Let \(m_0(X)=\bE[Y\mid X]=\bet_0\pi_0(X)+\mu_0(X)\).  On the R-safe cell
+and the level-\(z\) event, \(1\le z\le n\),
+\begin{align}
+ \|\widehat m-m_0\|_n
+ &\le K_{\rm obj}\{d_{\rm all}+\sqrt{z/n}
+ +\sqrt{\tau_n/\lambda_R}\},
+ \label{eq:r-objective-distance}\\
+ |\Pone\{(m_0-\widehat m)f\}|
+ &\le K_{\rm cal}\{\|f\|_2^2+\bar t^2
+ +\lambda_Rd_{\rm all}^2+z/n+\tau_n\}
+ \label{eq:r-calibration}
+\end{align}
+for each represented \(f\in\diff{\cG_\pi}\).  Moreover,
+\begin{equation}
+ \Pone(T-\widehat\pi)^2\ge v_-/2.
+ \label{eq:r-denominator}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on \(\cD_2\) and the first-half covariates.  Then the vector
+optimized in \eqref{eq:r-program} is fixed before the first-half treatments
+and outcomes.  Two applications of Lemma~\ref{lem:localized-event}, one to
+\(\Ptwo Yf-Pm_0f\) and one to \(\Pone m_0f-Pm_0f\), show that the comparator
+vector \(m_0(X_{1:n})\) has
+\(H_\pi(m_0)\le K_{\rm cmp}\bar t^2\).  Expanding
+\(\widetilde m=\widehat\bet_0\widehat\pi+\widehat\mu\) and using
+Lemma~\ref{lem:initial-fits} gives
+\begin{equation}
+ \|\widetilde m-m_0\|_n
+ \le K_{\rm cmp}\{d_{\rm all}+\sqrt{z/n}\}.
+\end{equation}
+Objective comparison with \(m_0\) proves
+\eqref{eq:r-objective-distance} and bounds \(H_\pi(\widehat m)\).  Insert
+and subtract \(Pm_0f\) between the two empirical samples in
+\(H_\pi\); use the two centered process bounds and the quadratic-process
+bound to obtain \eqref{eq:r-calibration}.
+
+For the denominator, write \(e_\pi=\widehat\pi-\pi_0\).  Conditional on
+\(\cD_2\),
+\begin{equation}
+ \Pone(T-\widehat\pi)^2
+ =v+\|e_\pi\|_2^2+\Delta_n.
+\end{equation}
+Decompose \(e_\pi=(\widehat\pi-g_\pi)+(g_\pi-\pi_0)\) and apply the
+multiplier, quadratic, and fixed-comparator bounds.  Their registered
+absorptions give \(|\Delta_n|\le v_-/2\), proving
+\eqref{eq:r-denominator}.  The truncation in \eqref{eq:r-output} is therefore
+inactive on the event.
+\end{proof}
+
+\begin{theorem}[R oracle inequality]
+\label{thm:r-oracle}
+On every R-safe cell,
+\begin{equation}
+ \bE|\widehat\bet_R-\bet_0|
+ \le K_{\rm exp}\{q_n+\Tpi\}.
+ \label{eq:r-oracle-bound}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set \(e_\pi=\widehat\pi-\pi_0\),
+\(r_m=\widehat m-m_0\), and
+\(D=\Pone(T-\widehat\pi)^2\).  Using
+\(Y=m_0+\bet_0u+\eps\) and \(T-\widehat\pi=u-e_\pi\), direct expansion
+gives
+\begin{equation}
+ D(\widehat\bet_R-\bet_0)
+ =\Pone\eps(u-e_\pi)-\Pone r_m(u-e_\pi)
+ +\bet_0\{\Pone ue_\pi-\Pone e_\pi^2\}.
+ \label{eq:r-exact-expansion}
+\end{equation}
+Conditional on \(\cD_2,X_{1:n}\), the terms \(u_ir_{m,i}\) are centered
+and independent.  Conditional also on \(T_{1:n}\), the outcome-noise terms
+are centered and independent.  Bernstein yields
+\begin{equation}
+ |\Pone\eps e_\pi|+|\Pone r_mu|
+ \le K_{\rm noise}\{(\|e_\pi\|_2+\|r_m\|_n)
+ \sqrt{z/n}+z/n\}.
+\end{equation}
+The influence term \(\Pone\eps u/v\) contributes order \(q_n\); denominator
+expansion controls the difference from \(D^{-1}\Pone\eps u\).
+
+Choose a represented near-best \(g_\pi\), decompose
+\(e_\pi=(\widehat\pi-g_\pi)+(g_\pi-\pi_0)\), and apply
+Lemma~\ref{lem:r-calibration} to the first component and Cauchy--Schwarz to
+the second.  Together with Lemma~\ref{lem:initial-fits}, this gives
+\begin{align}
+ |\widehat\bet_R-\bet_0-\Pone(\eps u/v)|
+ &\le K_{\rm rate}\{bd_{\rm all}+y^2+\bar t^2+q_n\\
+ &\qquad +(b+d_{\rm all})\sqrt{z/n}+z/n\}.
+ \label{eq:r-tail-bound}
+\end{align}
+Since \(d_{\rm all}\le K_d(x+y+\bar t+\rho_n)\) and \(y<x\),
+\begin{equation}
+ bd_{\rm all}\le4K_d\{bx+y^2+q_n\},qquad
+ \bar t^2\le C_{\rm rad}^2(y^2+2q_n).
+\end{equation}
+For the \(bh_n\) term, use \(h_n\le x\); if instead \(x<h_n\), then
+\(b\le y<x<h_n\), so \(bh_n\le h_n^2\le2q_n\).  Integrate the
+level-\(z\) tail in \eqref{eq:r-tail-bound}, add the bounded contribution
+of \(\cE_0^c\), and use clipping to obtain \eqref{eq:r-oracle-bound}.
+\end{proof}
+
+\begin{lemma}[Fallback cells]
+\label{lem:fallback}
+On every cell where \eqref{eq:selector} outputs zero,
+\begin{equation}
+ |0-\bet_0|\le12K_\eta^2\{q_n+\RateX\}.
+ \label{eq:fallback-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let \(\delta=\eta/C_{\rm rad}\).  The elementary function
+\(2\sqrt n-1-\log n\) is nondecreasing on \([1,\infty)\) and positive at
+one, so \(h_n^2\le2q_n\).  If \(h_n>\delta\), then
+\(q_n>\delta^2/2\), which controls the clipped loss \(3\).
+
+Suppose O is selected by total budgets but \(\bar s>\eta\), outside the
+preceding case.  Then \(s>\delta\).  If \(t\ge s/2\),
+\(M\ge s^2/4>\delta^2/4\).  If \(t<s/2\), the relation
+\(x\le y\) implies \(b>s/2\), so \(P\ge s^2/2\).  The R fallback is
+independent: \(t>\delta\); either \(s\ge t/2\), giving
+\(M>\delta^2/4\), or \(s<t/2\), in which case \(y<x\) implies
+\(a>t/2\) and \(O>\delta^2/2\).  Substituting
+\(\delta=\eta/C_{\rm rad}\) and the constant-DAG domination by
+\(K_\eta\) proves \eqref{eq:fallback-bound}.
+\end{proof}
+
+\paragraph{Global assembly.}
+The O-safe, R-safe, and fallback cells are mutually exclusive and exhaustive.
+On the safe cells Lemma~\ref{lem:selector} and
+Lemma~\ref{lem:envelope} give
+\(T_{\rm selected}\le2W\le48X\).  Apply
+Theorems~\ref{thm:o-oracle} and~\ref{thm:r-oracle}; on fallback cells apply
+Lemma~\ref{lem:fallback}.  This proves Theorem~\ref{thm:upper} and, with
+\eqref{eq:combined-lower}, Theorem~\ref{thm:main}.

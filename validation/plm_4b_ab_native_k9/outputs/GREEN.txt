@@ -1,0 +1,15 @@
+PLM-4B-AB-NATIVE-K9 exact validation GREEN
+Time: 2026-08-23T21:12+08:00
+
+- Main exact verifier tests: 11/11 passed.
+- Independent raw-law falsifier tests: 5/5 passed.
+- Total: 16/16 passed in 0.032 seconds.
+- Exact central, a=0, b=0, near-zero-variance, and near-saturation fixtures passed.
+- n=1, n=15, and n=16 boundary classifications passed.
+- G1 likelihood energy and independently raw-derived G2 Gram entries agreed.
+- Corrupted Delta, corrupted kappa, and public-interface leaks were rejected.
+- Main verifier exit code: 0.
+- Independent falsifier exit code: 0.
+
+These are arithmetic/falsification certificates, not standalone proof of the
+minimax theorem.  Boundary decimal experiments are not assigned proof credit.

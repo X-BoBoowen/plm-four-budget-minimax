@@ -1,0 +1,38 @@
+\section{Experiment and native quantifiers}
+\label{sec:setup}
+
+We observe two independent halves \(\cD_1,\cD_2\), each containing \(n\) iid copies of \(Z=(X,T,Y)\), from
+\begin{equation}
+ T=\pi_0(X)+u,\qquad Y=\beta_0T+\mu_0(X)+\varepsilon,
+ \label{eq:plm}
+\end{equation}
+with \(\E[u\mid X]=0\), \(\E[\varepsilon\mid X,T]=0\), and \(\E[u^2\mid X]=v\) for a constant \(v\in[v_-,v_+]\).  A fixed \(B_0\ge3\) bounds the variables, target, nuisances, and residuals as specified in Appendix~\ref{app:model}.  Write \(\rho=(B_0,v_-,v_+,c_{\rm rad})\).
+
+A public instance \(\Gamma=(\cG_\mu,\cG_\pi)\) supplies two bounded nuisance classes, countable pointwise-dense Borel representations, and four known budgets \((a,s,b,t)\in[0,1]^4\).  The approximation constraints are
+\begin{equation}
+ \inf_{g\in\cG_\mu}\norm{g-\mu_0}_{L_2(P_X)}\le a,
+ \qquad
+ \inf_{g\in\cG_\pi}\norm{g-\pi_0}_{L_2(P_X)}\le b.
+ \label{eq:approx}
+\end{equation}
+The declared stochastic budgets bound the localized Rademacher complexities of the public difference classes at every radius \(r\ge s\) and \(r\ge t\), respectively; the full normalization is in Appendix~\ref{app:model}.  These are public upper bounds, not realized nuisance errors.
+
+Let \(\cP(\Gamma)\) be the laws satisfying these conditions.  Let \(\GammaSet_\rho(a,s,b,t)\) contain precisely the public pairs for which \(\cP(\Gamma)\ne\varnothing\).  The native risk is
+\begin{equation}
+ \risk(a,s,b,t)
+ =\sup_{\Gamma\in\GammaSet_\rho(a,s,b,t)}
+   \inf_{\delta_\Gamma\ {\rm Borel}}
+   \sup_{P\in\cP(\Gamma)}
+   \E_P\abs{\delta_\Gamma(Z_1,\ldots,Z_{2n})-\beta(P)}.
+ \label{eq:risk}
+\end{equation}
+The estimator may use data, \(\Gamma\), \(\rho\), and the four budgets, but is fixed before \(P\).  This paired order is essential: it permits a different public rule for each public pair without exchanging \(\sup_\Gamma\) and \(\inf_\delta\).
+
+Define
+\begin{align}
+ \qrate&=n^{-1/2},& \TermA&=a+s^2,& \TermB&=b+t^2,\\
+ \TermM&=(s\wedgeop t)^2,& \TermO&=t(a\wedgeop t),& \TermP&=s(b\wedgeop s),
+ \label{eq:terms}
+\end{align}
+and \(\RateX=\TermA\TermB+\TermM+\TermO+\TermP\).  The oriented terms \(\TermO,\TermP\) retain which learner carries approximation error and which supplies stochastic resolution.
+

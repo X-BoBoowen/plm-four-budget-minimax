@@ -1,0 +1,16 @@
+PUBLIC SANITIZED DERIVATIVE: private path and identity values were replaced for publication.
+
+Command:
+<WINDOWS_USER_PROFILE>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -m unittest discover -s validation/plm_4b_p_interior_k6/tests -v
+
+Observed result before verifier implementation:
+
+test_verify_exact_identities (unittest.loader._FailedTest.test_verify_exact_identities) ... ERROR
+
+ModuleNotFoundError: No module named 'verify_exact_identities'
+
+Ran 1 test; FAILED (errors=1).
+
+This is the expected RED state: the tests load the intended verifier API,
+which did not yet exist.
+

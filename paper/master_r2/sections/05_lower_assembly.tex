@@ -1,0 +1,19 @@
+\section{From separate mechanisms to the headline rate}
+\label{sec:assembly}
+
+Let \(S_0=ab+\TermM+\TermO+\TermP\).  A deterministic budget lemma gives
+\begin{equation}
+ S_0\le \RateX\le2S_0.
+ \label{eq:budget-equivalence}
+\end{equation}
+The right inequality is the direction needed for the lower bound.  Set
+\[
+c_{\min,\rho}=\min\{c_{q,\rho},c_{P,\rho},c_{O,\rho},c_{ab,\rho},c_{M,\rho}\}.
+\]
+Propositions~\ref{prop:qp}--\ref{prop:m} imply
+\begin{align*}
+ \risk&\ge c_{\min,\rho}\max\{\qrate,ab,\TermM,\TermO,\TermP\}\\
+ &\ge\frac{c_{\min,\rho}}5(\qrate+S_0)
+ \ge\frac{c_{\min,\rho}}{10}(\qrate+\RateX).
+\end{align*}
+No addition of Bayes risks occurs, and no common hard pair is assumed.  This maximum-to-sum step matches the paired minimax quantifiers exactly.

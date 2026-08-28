@@ -1,0 +1,685 @@
+\section{Complete proof of the global upper bound}
+\label{app:upper}
+
+This appendix defines the estimator and proves every stochastic and
+deterministic step used in Proposition~\ref{prop:upper}.  No result from an
+internal proof package is an assumption below.  Throughout, \(P_j\) denotes
+the empirical average on half \(\cD_j\), \(j=1,2\), and all unnamed constants
+depend only on \(\rho\).  Write
+\[
+ h_n=\sqrt{\frac{\log(en)}n},\quad
+ \bar s=C_{\rm rad}(s\vee h_n),\quad
+ \bar t=C_{\rm rad}(t\vee h_n),\quad
+ \rho_n=n^{-6},\quad \tau_n=n^{-12}.
+\]
+The letters \(K_1,K_2,\ldots\) below denote fixed finite functions of
+\(\rho\); taking their finite maximum once gives the constants in the
+statement.
+
+\subsection{Elementary concentration and countable optimization}
+
+\begin{lemma}[Bounded Bernstein inequality]
+\label{lem:bernstein}
+If \(W_1,\ldots,W_n\) are independent, conditionally centered given a
+sigma-field \(\mathcal F\), \(\abs{W_i}\le B\), and
+\(n^{-1}\sum_i\E(W_i^2\mid\mathcal F)\le\sigma^2\), then, conditionally on
+\(\mathcal F\), with probability at least \(1-2e^{-z}\),
+\[
+ \abs{P_nW}\le \sqrt{\frac{2\sigma^2z}{n}}+\frac{2Bz}{3n}.
+ \tag{B.1}
+\]
+\end{lemma}
+\begin{proof}
+For \(0<\lambda<3/B\), the power series and
+\(k!\ge2\,3^{k-2}\) for \(k\ge2\) give
+\[
+ \E(e^{\lambda W_i}\mid\mathcal F)
+ \le1+\frac{\lambda^2\E(W_i^2\mid\mathcal F)}
+ {2(1-\lambda B/3)}.
+\]
+Use \(1+x\le e^x\), multiply the conditional moment generating functions,
+apply Markov's inequality, and optimize in \(\lambda\).  This gives the
+upper tail in (B.1); apply the same argument to \(-W_i\) for the lower tail.
+\end{proof}
+
+We also use the following weighted form, which does not require a bound on
+the largest weight.  If \(c_1,\ldots,c_n\) are measurable under the
+conditioning sigma-field and the independent centered
+\(\abs{\xi_i}\le B\), then
+\[
+ \abs{P_n(\xi c)}
+ \le B\norm c_n\sqrt{\frac{2z}{n}}
+ \tag{B.1a}
+\]
+with conditional failure at most \(2e^{-z}\).  Indeed, Hoeffding's
+one-variable exponential bound gives
+\(\E[\exp\{\lambda\sum_i c_i\xi_i\}\mid c]
+\le\exp\{\lambda^2B^2\sum_i c_i^2/2\}\); optimize the two Chernoff tails.
+
+\begin{lemma}[Localized supremum concentration]
+\label{lem:supremum-bernstein}
+Let \(\mathcal W\) be a countable class of centered functions of an iid
+observation, with \(\abs{W(w)}\le B\) and
+\(\E W(w)^2\le\sigma^2\), uniformly in \(w\).  Put
+\[
+ \mathcal R_n(\mathcal W)
+ =\E_{\mathrm{data},\epsilon}\sup_{w\in\mathcal W}
+   \abs{\frac1n\sum_{i=1}^n\epsilon_iW_i(w)}.
+\]
+If \(Z=\sup_{w\in\mathcal W}\abs{P_nW(w)}\), then
+\[
+ \Pp\!\left\{Z>4\mathcal R_n(\mathcal W)
+            +\sqrt{\frac{2\sigma^2z}{n}}
+            +\frac{8Bz}{3n}\right\}\le2e^{-z}.
+ \tag{B.2}
+\]
+\end{lemma}
+\begin{proof}
+This is an exact transfer of Theorem 2.1 of
+\citet[pp. 1503--1504]{bartlett2005local}.  Enlarge \(\mathcal W\) by its
+negatives and map the source theorem's \([a,b]\), variance parameter \(r\),
+confidence \(x\), and tuning \(\alpha\) to
+\([-B,B]\), \(\sigma^2\), \(z\), and \(1\), respectively.  Its one-sided
+supremum is then exactly \(Z\); its Rademacher term is
+\(\mathcal R_n(\mathcal W)\); and its range term is
+\(2B(1/3+1)z/n=8Bz/(3n)\).  The source probability is \(1-e^{-z}\), so
+the displayed \(2e^{-z}\) is conservative.  The source assumes measurable
+suprema; countability supplies this here.  Thus every source assumption
+has been mapped, and no project-internal concentration certificate is used.
+\end{proof}
+
+\begin{lemma}[Localized multiplier and square processes]
+\label{lem:localized-process}
+Let \(\mathcal H\) be a countable class with envelope \(B\), containing zero,
+and suppose
+\[
+ \mathfrak R_{n,P_X}(r;\mathcal H)\le c_{\rm rad}r_0r,
+ \qquad r\ge r_0.
+ \tag{B.2a}
+\]
+Let \(\xi\) be bounded and satisfy \(\E(\xi\mid X)=0\).  For
+\(\delta_z=K_1(r_0\vee h_n)+\sqrt{z/n}\) and \(1\le z\le c_1n\), an event
+of probability at least \(1-K_2e^{-z}\) satisfies, simultaneously for every
+\(f\in\mathcal H\),
+\begin{align}
+ \abs{(P_n-P)(\xi f)}
+ &\le K_3\{\delta_z\norm f_2+\delta_z^2\},\tag{B.3}\\
+ \abs{(P_n-P)f^2}
+ &\le K_3\{\delta_z\norm f_2+\delta_z^2\}.\tag{B.4}
+\end{align}
+The same conclusion holds when \(\xi\) is a fixed bounded multiplier, with
+the centered process in (B.3).
+\end{lemma}
+\begin{proof}
+Introduce a ghost sample and Rademacher signs.  Jensen's inequality gives the
+factor-two symmetrization bound.  Conditional on the sample,
+\(u\mapsto\xi_i u\) is \(\norm\xi_\infty\)-Lipschitz and
+\(u\mapsto u^2\) is \(2B\)-Lipschitz.  Replacing one Rademacher coordinate
+at a time proves the contraction inequality, so the expected suprema on the
+radius-\(r\) ball are bounded by a fixed multiple of
+\(c_{\rm rad}r_0r\).
+
+Peel the deterministic sets
+\(2^{j-1}\delta_z<\norm f_2\le2^j\delta_z\), \(j\ge1\), and the inner ball
+\(\norm f_2\le\delta_z\).  Apply
+Lemma~\ref{lem:supremum-bernstein} to each centered shell process after
+the preceding symmetrization/contraction estimate of its expectation,
+allocating confidence \(z+2j+\log8\) to shell \(j\).
+On that shell the variance term is at most
+\(K2^j\delta_z\sqrt{(z+2j)/n}\), while the preceding
+symmetrization/contraction bound controls the mean by
+\(Kr_02^j\delta_z\) through (B.2a).  Since
+\(\delta_z\ge r_0,h_n,\sqrt{z/n}\), Young's inequality produces the
+right-hand sides in (B.3)--(B.4).  The shell failures form a geometric
+series.  The sub-\(r_0\) set is included in the \(r_0\)-ball; no function is
+rescaled and no star-shapedness is used.  Countability makes the suprema
+measurable.
+\end{proof}
+
+Apply Lemma~\ref{lem:localized-process} on both halves and both difference
+classes before inserting fitted indices.  Let
+\[
+ \mathcal F_2=\sigma(\cD_2),\quad
+ \mathcal F_X=\mathcal F_2\vee\sigma(X_{1:n}),\quad
+\mathcal F_T=\mathcal F_X\vee\sigma(T_{1:n}).
+\]
+The calls to Lemma~\ref{lem:localized-process} are unconditional iid
+empirical-process calls.  The nested sigma-fields are used later only for
+the fitted weighted inequality (B.1a): given \(\mathcal F_X\), the
+\(u_i\)'s remain independent and centered, and given \(\mathcal F_T\), the
+\(\varepsilon_i\)'s do.  A finite union bound, with
+\(z+\log64\) assigned to each family, gives one event
+\(\mathcal E_z\) with
+\begin{equation}
+ \Pp(\mathcal E_z^c)\le K_4e^{-z}.
+ \tag{B.5}
+\end{equation}
+This event is constructed separately for each \(z\); simultaneity in \(z\)
+is not used.
+
+For every empirical infimum over a public class, use its supplied countable
+representation and select the first index within \(\tau_n\).  A countable
+infimum of Borel functions and its first qualifying index are Borel.  The
+set is nonempty by the definition of infimum, even without attainment.
+Dominated convergence transfers population approximation infima from the
+represented sequence to the represented class.
+
+\subsection{Initial fits}
+\label{app:upper-initial}
+
+On \(\cD_2\), let \(\widehat\pi\) be the first
+\(\tau_n\)-minimizer of \(P_2(T-g)^2\) over \(\cG_\pi\), and let
+\((\widehat\beta_0,\widehat\mu)\) be the first \(\tau_n\)-minimizer of
+\(P_2(Y-\beta T-g)^2\) over the rational representation of
+\([-3,3]\times\cG_\mu\).  For a deterministic represented
+\(\epsilon\)-best comparator \(g_\pi\) and
+\(h=\widehat\pi-g_\pi\), the basic inequality is
+\[
+ P_2h^2\le2P_2(uh)-2P_2\{(g_\pi-\pi_0)h\}+\tau_n.
+ \tag{B.6}
+\]
+Equations (B.3)--(B.4), population Cauchy--Schwarz, and
+\(2xy\le x^2/8+8y^2\) absorb the quadratic terms.  Sending the comparator
+slack to zero gives, on \(\mathcal E_z\),
+\begin{equation}
+ \norm{\widehat\pi-\pi_0}_2
+ \le K_5\{b+t+\bar t+\sqrt{z/n}+\rho_n\}.
+ \tag{B.7}
+\end{equation}
+
+For the joint fit put \(\gamma=\widehat\beta_0-\beta_0\) and
+\(f=\widehat\mu-g_\mu\).  Conditional centering gives the exact curvature
+\[
+ P(\gamma T+f)^2=v\gamma^2+\norm{\gamma\pi_0+f}_2^2
+ \ge \frac{v_-}{2(1+B_0)^2}\{\gamma^2+\norm f_2^2\}.
+\tag{B.8}
+\]
+Indeed, \(\norm f_2\le\norm{\gamma\pi_0+f}_2+B_0\abs\gamma\).
+The transfer to a joint class requires a separate localization argument.
+Let \(\Delta\cG_\mu^{\rm rep}\) be the supplied countable difference core and
+define
+\[
+ \mathcal J_\mu=\{\gamma T+f(X):
+ \gamma\in\mathbb Q\cap[-6,6],\ f\in\Delta\cG_\mu^{\rm rep}\}.
+\]
+This class is countable, contains zero, and has envelope \(8B_0\).  If
+\(j=\gamma T+f(X)\) and \(\norm j_2\le R\), then the orthogonal identity
+\[
+ \norm j_2^2=v\gamma^2+\norm{\gamma\pi_0+f}_2^2
+\]
+implies
+\(\abs\gamma\le R/\sqrt{v_-}\) and \(\norm f_2\le C_\rho R\).  Hence, for
+\(R\ge r_{0,\mu}=C_\rho(s\vee h_n)\),
+\[
+ \mathfrak R_{n,P}(R;\mathcal J_\mu)
+ \le \frac{R}{\sqrt{v_-}}\E\left|\frac{1}{n}
+       \sum_{i=1}^n\epsilon_iT_i\right|
+      +\mathfrak R_{n,P_X}(C_\rho R;\Delta\cG_\mu^{\rm rep})
+ \le c_{\rm rad}r_{0,\mu}R,
+\]
+after enlarging the fixed \(C_\rho\).  This uses the public outcome-class
+budget only at admissible positive radii; when \(s=0\), the floor
+\(C_\rho h_n\) remains positive.  Lemma~\ref{lem:localized-process}, with
+base observation \((X,T)\) and conditionally centered multiplier
+\(\varepsilon\), therefore supplies both the multiplier and square-process
+bounds uniformly over \(\mathcal J_\mu\).
+
+For completeness, here is the full basic-inequality step.  For arbitrary
+\(\eta>0\), choose deterministic represented comparators
+\(\beta^\circ\in\mathbb Q\cap[-3,3]\), \(g^\circ\in\cG_\mu\) with
+\(\abs{\beta^\circ-\beta_0}\le\eta\) and
+\(\norm{g^\circ-\mu_0}_2\le a+\eta\), and put
+\[
+ e^\circ=(\beta^\circ-\beta_0)T+(g^\circ-\mu_0),\qquad
+ j=(\widehat\beta_0-\beta^\circ)T+(\widehat\mu-g^\circ).
+\]
+The approximate empirical minimization gives exactly
+\[
+ P_2j^2\le2P_2(\varepsilon j)-2P_2(e^\circ j)+\tau_n.
+\]
+With \(\delta_z=C_\rho(s\vee h_n)+\sqrt{z/n}\), the preceding uniform event
+gives
+\[
+ \abs{P_2(\varepsilon j)}+\abs{(P_2-P)j^2}
+ \le C_\rho\{\delta_z\norm j_2+\delta_z^2\},\qquad
+ \norm j_{2,n}\le C_\rho(\norm j_2+\delta_z).
+\]
+Fixed-comparator Bernstein gives
+\(\norm{e^\circ}_{2,n}\le C_\rho(a+\eta+\sqrt{z/n})\).  Empirical
+Cauchy--Schwarz, the preceding norm conversion, absorption, and the curvature
+(B.8) yield
+\begin{equation}
+ \abs{\widehat\beta_0-\beta_0}+\norm{\widehat\mu-\mu_0}_2
+ \le K_6\{a+s+\bar s+\sqrt{z/n}+\rho_n\}.
+ \tag{B.9}
+\end{equation}
+Here \(\eta\downarrow0\) is taken only after the uniform bound.  Thus the
+proof uses neither an uncountable fitted-index insertion nor a new joint
+complexity assumption.
+No exact minimizer, convexity, or population oracle is used by the learner.
+
+\subsection{The O edit: definition, normalization, and calibration}
+\label{app:upper-o-calibration}
+
+Put \(x=a+s\), \(y=b+t\), \(B_\pi=2B_0\), and
+\[
+ d_\pi=\min\{B_\pi,K_d(y+\bar s+\rho_n)\},\qquad
+ \lambda_O=K_\lambda(\bar s/d_\pi)^2.
+\]
+On the O-safe cell \(x\le y\), \(\bar s\le\eta\), fixed constant choices
+ensure \(d_\pi\ge K_d\bar s\) and \(0<\lambda_O\le1/16\).  Define
+\[
+ \widetilde D_O=(v_-/2)\vee P_1\{T(T-\widehat\pi)\},\qquad
+ \widetilde a_i=\frac{T_i-\widehat\pi(X_i)}{\widetilde D_O}.
+\]
+For \(f\in\Delta\cG_\mu\), \(\gamma\in\R\), and \(a\in\R^n\), let
+\begin{align*}
+ \Phi_\mu(f,\gamma,a)
+ &=\abs{P_1\{(\gamma T+f)a\}-\gamma}-P_1f^2,\\
+ H_\mu(a)&=\sup_{\gamma\in\R,\,f\in\Delta\cG_\mu}
+ \Phi_\mu(f,\gamma,a),\\
+ F_O(a)&=\lambda_O\norm{a-\widetilde a}_n^2+H_\mu(a).
+\end{align*}
+Because \(0\in\Delta\cG_\mu\), \(H_\mu(a)<\infty\) if and only if
+\(P_1(Ta)=1\).  On this hyperplane,
+\[
+ H_\mu(a)=\sup_f\{\abs{P_1(fa)}-P_1f^2\}.
+ \tag{B.10}
+\]
+If \(T_{1:n}\ne0\), choose the first largest-magnitude coordinate \(j\),
+enumerate rational values of the other coordinates, and set
+\[
+ a_j=\frac{n-\sum_{i\ne j}T_ia_i}{T_j}.
+ \tag{B.11}
+\]
+This is a Borel dense chart of the exact hyperplane, even for irrational
+\(T_j\).  The objective is continuous and coercive there.  The first point
+within \(\tau_n\) of its countable infimum is a Borel
+\(\tau_n\)-minimizer \(\widehat a\) satisfying \(P_1(T\widehat a)=1\).
+If \(T_{1:n}=0\), the branch returns zero; since
+\(\Pp(T\ne0)\ge v_-/B_0^2\), this event has probability at most
+\(\exp\{-nv_-/B_0^2\}\).
+
+For the proof-only comparator let \(D_0=P_1(Tu)\) and \(a_0=u/D_0\).
+Lemma~\ref{lem:bernstein} and \(\E(Tu)=v\ge v_-\) give \(D_0\ge v_-/2\)
+on \(\mathcal E_z\), and \(P_1(Ta_0)=1\).  Apply the localized multiplier
+and square bounds to (B.10).  Because \(\E\{f(X)u\}=0\), with
+\(w_z=\sqrt{z/n}\) they give
+\[
+ \abs{P_1(fa_0)}\le C_\rho\{(\bar s+w_z)\norm f_2
+                  +(\bar s+w_z)^2\},
+ \quad
+ P_1f^2\ge\norm f_2^2-C_\rho\{(\bar s+w_z)\norm f_2
+                  +(\bar s+w_z)^2\}.
+\]
+Maximizing the resulting concave quadratic gives the all-\(z\) benchmark
+\begin{equation}
+ H_\mu(a_0)\le K_7\{\bar s^2+z/n\}.
+ \tag{B.12}
+\end{equation}
+Projection of the fitted denominator onto \([v_-/2,\infty)\) is
+one-Lipschitz and leaves \(D_0\) fixed.  With
+\(e_\pi=\widehat\pi-\pi_0\),
+\[
+ \abs{\widetilde D_O-D_0}\le\abs{P_1(Te_\pi)}
+ \le B_0\norm{e_\pi}_n.
+\]
+Together with (B.7), this yields
+\begin{equation}
+ \norm{\widetilde a-a_0}_n
+ \le K_8\{d_\pi+\sqrt{z/n}\}.
+ \tag{B.13}
+\end{equation}
+This covers active and inactive floors.
+
+Compare the approximate objective at \(\widehat a\) and \(a_0\).  Since
+\(H_\mu\ge0\),
+\begin{align}
+ \norm{\widehat a-\widetilde a}_n
+ &\le K_9\{d_\pi+\sqrt{z/n}
+      +(d_\pi/\bar s)\sqrt{z/n}
+      +\sqrt{\tau_n/\lambda_O}\},\tag{B.14}\\
+ H_\mu(\widehat a)
+ &\le K_9\{\bar s^2+z/n
+       +\lambda_O(d_\pi+\sqrt{z/n})^2+\tau_n\}.
+ \tag{B.15}
+\end{align}
+Indeed, approximate optimality first bounds
+\(\lambda_O\norm{\widehat a-\widetilde a}_n^2+H_\mu(\widehat a)\) by
+\(K_\rho\{\lambda_O(d_\pi+w_z)^2+\bar s^2+w_z^2+\tau_n\}\);
+only the norm bound divides by \(\lambda_O\), and
+\(\sqrt{\lambda_O}\asymp_\rho\bar s/d_\pi\).  This is the source of the
+amplified term in (B.14).
+Exact normalization and (B.10) now give, for every represented \(f\),
+\begin{equation}
+ \abs{P_1(f\widehat a)}
+ \le P_1f^2+H_\mu(\widehat a).
+ \tag{B.16}
+\end{equation}
+Thus the one-sided O calibration inequality has been proved rather than
+assumed.
+
+\subsection{The O all-z oracle inequality and expectation}
+\label{app:upper-o-oracle}
+
+The raw O output is
+\(\widehat\beta_O^{\rm raw}=P_1\{(Y-\widehat\mu)\widehat a\}\).
+For a deterministic represented near-best \(g_\mu\), put \(w=u/v\).
+Exact normalization gives the exhaustive identity
+\begin{align}
+ \widehat\beta_O^{\rm raw}-\beta_0
+={}&P_1(\varepsilon w)+P_1\{\varepsilon(\widehat a-w)\}
+ +P_1\{(\mu_0-g_\mu)w\}\nonumber\\
+ &+P_1\{(\mu_0-g_\mu)(\widehat a-w)\}
+ +P_1\{(g_\mu-\widehat\mu)\widehat a\}.
+ \tag{B.17}
+\end{align}
+Let \(r=\bar s\), \(d=d_\pi\), \(w_z=\sqrt{z/n}\), and
+\(\ell=\sqrt{\tau_n/\lambda_O}\).  Bernstein's inequality gives
+\(\norm{a_0-w}_n\le Kw_z\), hence (B.13)--(B.14) imply
+\[
+ \norm{\widehat a-w}_n\le K\{d+w_z+(d/r)w_z+\ell\}.
+\]
+For the fixed near-best \(g_\mu\), square concentration gives
+\(\norm{\mu_0-g_\mu}_n\le K(a+w_z)\).  Conditional on
+\(\mathcal F_T\), the second term below has centered independent outcome
+noise; conditional on \(X_{1:n}\), the third uses \(\E(u\mid X)=0\).
+Equation (B.1a), Bernstein, (B.9), and (B.15)--(B.16) now give the five
+separate bounds
+\begin{align*}
+ \abs{P_1(\varepsilon w)}&\le Kw_z,\\
+ \abs{P_1\{\varepsilon(\widehat a-w)\}}
+   &\le K\{d+w_z+(d/r)w_z+\ell\}w_z,\\
+ \abs{P_1\{(\mu_0-g_\mu)w\}}
+   &\le K(aw_z+w_z^2),\\
+ \abs{P_1\{(\mu_0-g_\mu)(\widehat a-w)\}}
+   &\le K(a+w_z)\{d+w_z+(d/r)w_z+\ell\},\\
+ \abs{P_1\{(g_\mu-\widehat\mu)\widehat a\}}
+   &\le K\{(x+r+w_z)^2+r^2+w_z^2
+             +\lambda_O(d+w_z)^2+\tau_n\}.
+\end{align*}
+Adding these inequalities, and retaining a common nonnegative amplification
+envelope for the subsequent layer-cake calculation, gives
+\begin{align}
+ \abs{\widehat\beta_O-\beta_0}
+ \le K_{10}\bigg[&ad+x^2+r^2+\lambda_Od^2+\tau_n+\ell(a+r)\nonumber\\
+ &+(1+a+d+x+r)w_z+\frac{ad}{r}w_z
+  +\left(1+\frac d r\right)w_z^2+w_z^3+\ell w_z\bigg]
+ \tag{B.18}
+\end{align}
+with failure at most \(K_{11}e^{-z}\), \(1\le z\le c_2n\).
+The displayed \(d w_z\) is the edited-noise contribution.  The amplified
+terms \((ad/r)w_z\) and \((d/r)w_z^2\) are required by the corrected
+intermediate norm bound (B.14), rather than decorative padding: respectively,
+they arise when \((d/r)w_z\) is multiplied by \(a\) and by \(w_z\) in the
+five-term identity.  There is no standalone \((d/r)w_z\), no
+\((d/r)w_z^3\), and no \(\lambda_O^{-1}w_z^2\).  The denominator perturbation
+is in (B.13) and is not counted twice.
+
+The deterministic inequalities
+\[
+ h_n^2\le2q,\quad r\ge C_{\rm rad}h_n,\quad
+ d\le B_\pi,\quad d\le K_d(y+r+\rho_n),\quad
+ \lambda_Od^2=K_\lambda r^2
+ \tag{B.19}
+\]
+imply every base term in (B.18) is at most \(K(q+ay+x^2)\).  In particular,
+\(r^2\le K(x^2+q)\), \(\rho_n\le q\le Kr\), and
+\(ad\le K(ay+x^2+q)\).  For the latter, if \(h_n\le y\), then
+\(ah_n\le ay\); if \(y<h_n\), the O-safe order
+\(a\le x\le y<h_n\) gives \(ah_n\le h_n^2\le2q\).  Since \(q/r\le K\),
+the same split proves \((ad/r)q\le K(q+ay+x^2)\), while
+\[
+ \frac{d}{r}q^2=\frac d{nr}\le
+ \frac{B_\pi}{C_{\rm rad}\sqrt{n\log(en)}}\le Kq,\qquad
+ \ell=\frac{\rho_n}{\sqrt{\lambda_O}}
+ \le K\frac{\rho_nd}{r}.
+\]
+The last display and the same split control
+\(\ell(a+r)+\ell q\) by \(K(q+ay+x^2)\).
+
+Integrate (B.18) term by term by layer cake.  The deterministic terms remain
+unchanged; the linear term integrates at scale \(q\);
+\((ad/r)w_z\) at \((ad/r)q\); \(w_z^2\) at \(q^2\);
+\((d/r)w_z^2\) at \(d/(nr)\); \(w_z^3\) at \(q^3\); and
+\(\ell w_z\) at \(\ell q\).  The preceding absorptions control each of
+these separately by \(K(q+ay+x^2)\).  Formally, the integrals of
+\(z^{p/2}e^{-z}\) are bounded by \(\Gamma(1+p/2)\).  The interval below
+\(z=1\) is covered by the \(z=1\) threshold, and clipping bounds the part
+beyond \(c_2n\) by \(6K_{11}e^{-c_2n}\).  If \(c_2n<1\), clipping and
+\(q\ge\sqrt{c_2}\) give the same conclusion after a fixed enlargement.
+Pointwise tail probabilities suffice; the events need not be nested in
+\(z\).  Thus
+\begin{equation}
+ \sup_{P\in\cP(\Gamma)}
+ \E_P\abs{\widehat\beta_O-\beta(P)}
+ \le C_O\{q+ay+x^2\}.
+ \tag{B.20}
+\end{equation}
+
+\subsection{The R edit and two-sample calibration}
+\label{app:upper-r-calibration}
+
+This R proof is an independent replay, not by symmetry with O.  It uses only
+the generic public-class process lemma and the corrected initial-fit bounds;
+the O instrument, normalization, and functional \(H_\mu\) do not enter.
+Let \(m_0(X)=\E(Y\mid X)=\beta_0\pi_0(X)+\mu_0(X)\),
+\(B_{\rm all}=6B_0\), and
+\[
+ d_{\rm all}=\min\{B_{\rm all},K_d(x+y+\bar t+\rho_n)\},\qquad
+ \lambda_R=K_\lambda(\bar t/d_{\rm all})^2.
+\]
+On the R-safe cell \(y<x\), \(\bar t\le\eta\), these are positive and
+\(\lambda_R\le1/16\).  On D1 covariates set
+\(\widetilde m_i=\widehat\beta_0\widehat\pi(X_i)+\widehat\mu(X_i)\).
+For \(f\in\Delta\cG_\pi\), define
+\[
+ H_\pi(m)=\sup_f\{\abs{P_2(Yf)-P_1(mf)}-P_1f^2\}.
+\]
+Over the rational enumeration of \(\R^n\), select the first
+\(\tau_n\)-minimizer \(\widehat m\) of
+\(\lambda_R\norm{m-\widetilde m}_n^2+H_\pi(m)\).  The positive quadratic is
+coercive, so this Borel selection is well defined.
+
+Put \(\xi=Y-m_0(X)\) and
+\(\delta_z=K(\bar t+\sqrt{z/n})\).  On the nested event (B.5), uniformly in
+\(f\in\Delta\cG_\pi\), (B.3)--(B.4) give
+\begin{align}
+ &\abs{P_2(\xi f)}+\abs{(P_2-P)(m_0f)}
+ +\abs{(P_1-P)(m_0f)}+\abs{(P_1-P)f^2}\nonumber\\
+ &\hspace{35mm}\le K\{\delta_z\norm f_2+\delta_z^2\}.
+ \tag{B.21}
+\end{align}
+Inserting \(m=m_0(X_{1:n})\) and maximizing
+\(K\delta_zr-r^2/2\) proves
+\begin{equation}
+ H_\pi(m_0(X_{1:n}))\le K\delta_z^2.
+ \tag{B.22}
+\end{equation}
+The corrected (B.9), (B.7), and conditional square concentration give
+\(\norm{\widetilde m-m_0}_n\le K(d_{\rm all}+\delta_z)\).  Objective
+comparison therefore yields
+\begin{align}
+ H_\pi(\widehat m)&\le K\{\delta_z^2+
+ \lambda_R(d_{\rm all}+\delta_z)^2+\tau_n\},\tag{B.23}\\
+ \norm{\widehat m-m_0}_n&\le K\{d_{\rm all}+\delta_z+
+ \delta_z/\sqrt{\lambda_R}+\sqrt{\tau_n/\lambda_R}\}.
+ \tag{B.24}
+\end{align}
+For every represented \(f\), the identity
+\[
+ P_1\{(m_0-\widehat m)f\}
+ =[P_2(Yf)-P_1(\widehat mf)]-[P_2(Yf)-P_1(m_0f)]
+\]
+and (B.21)--(B.23) imply
+\begin{equation}
+ \abs{P_1\{(m_0-\widehat m)f\}}
+ \le K\{\norm f_2^2+\delta_z^2+
+ \lambda_R(d_{\rm all}+\delta_z)^2+\tau_n\}.
+ \tag{B.25}
+\end{equation}
+The event is uniform before substitution, so (B.25) applies legally to
+\(f=\widehat\pi-g_\pi\).  The edit uses D2 outcomes and D1 covariates only;
+conditioning has not frozen the D1 treatments.
+
+\subsection{The R denominator, oracle inequality, and expectation}
+\label{app:upper-r-oracle}
+
+Let \(e_\pi=\widehat\pi-\pi_0\), \(r_m=\widehat m-m_0\), and
+\(D=P_1(T-\widehat\pi)^2=P_1(u-e_\pi)^2\).  Conditional on
+\(\mathcal F_2\),
+\[
+ D=v+\norm{e_\pi}_2^2+(P_1-P)u^2-2P_1(ue_\pi)
+ +(P_1-P)e_\pi^2.
+ \tag{B.26}
+\]
+Lemma~\ref{lem:bernstein} and (B.3)--(B.4), applied before the fitted index
+is substituted, bound the last three terms by
+\(K\{\sqrt{z/n}+z/n\}\).  Reducing the fixed endpoint \(c_3\) gives
+\begin{equation}
+ v_-/2\le D\le K_{\rm den},\qquad 1\le z\le c_3n.
+ \tag{B.27}
+\end{equation}
+Thus the floor \((v_-/2)\vee D\) is inactive on this event and defines the
+estimator on its complement.
+
+The raw R estimator is
+\[
+ \widehat\beta_R^{\rm raw}
+ =\frac{P_1\{(Y-\widehat m)(T-\widehat\pi)\}}
+ {(v_-/2)\vee P_1(T-\widehat\pi)^2}.
+\]
+On (B.27), direct substitution gives the exact signed identity
+\begin{align}
+ D(\widehat\beta_R^{\rm raw}-\beta_0)
+ ={}&P_1\{\varepsilon(u-e_\pi)\}-P_1\{r_m(u-e_\pi)\}\nonumber\\
+ &+\beta_0\{P_1(ue_\pi)-P_1e_\pi^2\}.
+\tag{B.28}
+\end{align}
+This R identity is derived independently, not by symmetry: it follows from
+direct substitution into the R ratio after the denominator event, and it
+contains no O-specific object.
+With \(r=\bar t\), \(d=d_{\rm all}\), \(w_z=\sqrt{z/n}\), and
+\(\ell=\sqrt{\tau_n/\lambda_R}\), (B.7), (B.24), and
+\(\delta_z=K(r+w_z)\) give
+\[
+ \norm{e_\pi}_n\le K(y+r+w_z),\qquad
+ \norm{r_m}_n\le
+ K\{d+r+w_z+(d/r)w_z+\ell\}.
+\]
+The terms in (B.28) are bounded under the correct sigma-fields:
+outcome noise given \(\mathcal F_T\), \(P_1(r_mu)\) given
+\(\mathcal F_X\), and fitted propensity calibration by (B.25).  For a
+fixed near-best \(g_\pi\), square concentration also gives
+\(\norm{g_\pi-\pi_0}_n\le K(b+w_z)\).  Decomposing
+\(e_\pi=(\widehat\pi-g_\pi)+(g_\pi-\pi_0)\), (B.1a), (B.25), and empirical
+Cauchy--Schwarz yield
+\begin{align*}
+ \abs{P_1\{\varepsilon(u-e_\pi)\}}
+  &\le K(1+y+r+w_z)w_z,\\
+ \abs{P_1(r_mu)}
+  &\le K\{d+r+w_z+(d/r)w_z+\ell\}w_z,\\
+ \abs{P_1(r_me_\pi)}
+  &\le K\{(y+r+w_z)^2+(r+w_z)^2
+       +\lambda_R(d+r+w_z)^2+\tau_n\\
+  &\hspace{22mm} +(b+w_z)[d+r+w_z+(d/r)w_z+\ell]\},\\
+ \abs{P_1(ue_\pi)}+P_1e_\pi^2
+  &\le K\{(y+r+w_z)w_z+(y+r+w_z)^2\}.
+\end{align*}
+The uniform event precedes every fitted substitution, so no random D1
+index enters a pointwise event.  Adding the four displays and dividing by
+the floor \(D\ge v_-/2\) gives the complete tail
+\begin{align}
+ \abs{\widehat\beta_R-\beta_0}
+ \le K_{12}\bigg[&bd+y^2+r^2+\lambda_Rd^2+\tau_n+\ell(b+r)\nonumber\\
+ &+(1+b+d+y+r)w_z+\frac{bd}{r}w_z
+ +\left(1+\frac d r\right)w_z^2+w_z^3+\ell w_z\bigg],
+ \tag{B.29}
+\end{align}
+with failure \(K_{13}e^{-z}\).  The possible amplification is explicit.
+Using
+\[
+ r\ge C_{\rm rad}h_n,\quad d\le B_{\rm all},\quad
+ d\le K_d(x+y+r+\rho_n),\quad \lambda_Rd^2=K_\lambda r^2,
+\]
+one obtains
+\begin{align*}
+ bd&\le K(bx+y^2+q),\\
+ \frac{bd}{r\sqrt n}&\le K(bx+y^2+q),\\
+ \frac d{nr}&\le\frac{B_{\rm all}}
+ {C_{\rm rad}\sqrt{n\log(en)}}\le Kq.
+\end{align*}
+Here \(h_n\le x\) sends \(bh_n\) to \(bx\), while \(x<h_n\), together with
+\(b\le y<x\), sends it to \(h_n^2\le2q\).  Also
+\(\ell=K\rho_nd/r\), and the same split controls its products.
+Termwise layer-cake integration is carried out independently for R:
+the linear term integrates at scale \(q\); \((bd/r)w_z\) at
+\((bd/r)q\); \(w_z^2\) at \(q^2\); \((d/r)w_z^2\) at \(d/(nr)\);
+\(w_z^3\) at \(q^3\); and \(\ell w_z\) at \(\ell q\).  Equations
+(B.29) and the three preceding absorptions bound each term by
+\(K(q+bx+y^2)\).  The interval below \(z=1\) uses the \(z=1\) threshold;
+clipping controls \(z>c_3n\); and if \(c_3n<1\), the deterministic bound
+six is absorbed because \(q>\sqrt{c_3}\).  No event simultaneous in \(z\)
+is used.  This proves
+\begin{equation}
+ \sup_{P\in\cP(\Gamma)}
+ \E_P\abs{\widehat\beta_R-\beta(P)}
+ \le C_R\{q+bx+y^2\}.
+ \tag{B.30}
+\end{equation}
+
+\subsection{Public four-cell selector and Q1 lift}
+\label{app:upper-selector}
+
+Define \(T_\mu=ay+x^2\), \(T_\pi=bx+y^2\), and
+\[
+ I_O=\ind\{x\le y,\ \bar s\le\eta\},\qquad
+ I_R=\ind\{y<x,\ \bar t\le\eta\}.
+\]
+The pre-clipped rule is \(I_O\widehat\beta_O+I_R\widehat\beta_R\), with
+zero when both indicators vanish; projection to \([-3,3]\) follows.  Ties
+go to O and safe equalities remain safe, so the four safe/unsafe cells are
+disjoint and exhaustive.
+
+Let \(W=T_\mu\wedge T_\pi\).  If \(x\le y\), then
+\(T_\mu\le2xy\le2T_\pi\); the mirror holds when \(y<x\).  Put
+\(V=\min\{a+s^2,xy,T_\mu,T_\pi\}\).  Directly,
+\[
+ V\le W\le4V,\qquad X/5\le V\le6X.
+ \tag{B.31}
+\]
+For the last inequality, the six exhaustive weak-order cells
+\((a\ge t,b\le s)\), \((a\le t,b\ge s)\), the two cells with
+\(a,b\ge t,s\) split by \(a\ge b\), and the two cells with
+\(a\le t,b\le s\) split by \(s\le t\), exhibit respectively
+\(T_\pi,T_\mu,T_\pi,T_\mu,T_\mu,T_\pi\le6X\).  This proves, including all
+zeros and ties,
+\begin{equation}
+ T_{\rm selected}\le2W\le48X.
+ \tag{B.32}
+\end{equation}
+
+For the zero fallback put \(\delta=\eta/C_{\rm rad}\).  If
+\(h_n>\delta\), then \(\delta^2<h_n^2\le2q\).  On an O-unsafe cell with
+\(h_n\le\delta\), one has \(s>\delta\).  If \(t\ge s/2\), then
+\(M\ge s^2/4\); otherwise \(x\le y\) implies \(b>s/2\), and
+\(P=s(b\wedge s)>s^2/2\).  Thus \(X>\delta^2/4\).  The R case is the
+displayed mirror with \(t,a,O\).  Since clipped zero loses at most three,
+\begin{equation}
+ \abs{0-\beta(P)}\le12\delta^{-2}(q+X)
+ \tag{B.33}
+\end{equation}
+on every unsafe cell.
+
+Equations (B.20), (B.30), (B.32), and (B.33) prove, uniformly for every
+fixed legal \(\Gamma\),
+\[
+ \sup_{P\in\cP(\Gamma)}
+ \E_P\abs{\widehat\beta_\Gamma-\beta(P)}\le C_\rho(q+X).
+\]
+Every fit, edit, indicator, fallback, and clipping operation is Borel by the
+countable and finite-dimensional constructions above.  Therefore this rule
+is a legal competitor inside the fixed-\(\Gamma\) infimum.  Taking the outer
+supremum only after the uniform fixed-pair inequality proves the upper half
+of Theorem~\ref{thm:main}; no \(\sup/\inf\) exchange and no cross-pair
+estimator is used.

@@ -1,0 +1,25 @@
+\section{Budget algebra and lower-bound constants}
+\label{app:assembly}
+
+Expanding \(AB\) gives
+\[
+AB=ab+at^2+bs^2+s^2t^2.
+\]
+For budgets in \([0,1]\), \(at^2\le t(a\wedge t)+ab\) after splitting \(a\le t\) and \(a>t\) and using the complementary terms; the mirror inequality treats \(bs^2\), while \(s^2t^2\le M\).  The exhaustive four-order check yields
+\[
+ab+M+O+P\le X\le2(ab+M+O+P).
+\]
+This lemma includes zeros and ties and uses no ratios.
+
+For reference, one compatible choice of strict-interior constants is
+\begin{align*}
+d_\rho&=\min\{B_0/16,B_0/(16\sqrt{v_-})\},\\
+m_\rho&=\min\{1/64,v_-/(4B_0),(B_0-\sqrt{v_-})/4\},\\
+c_{q,\rho}&=3d_\rho/8,\\
+c_{P,\rho}&=\min\{m_\rho/(4096v_-),3d_\rho/32\},\\
+c_{O,\rho}&=\min\{m_\rho/[8192(v_-+m_\rho^2/16)],3d_\rho/32\},\\
+c_{ab,\rho}&=\min\{3m_\rho/(8192v_-),3d_\rho/32\},\\
+c_{M,\rho}&=\min\{m_\rho/[8192(v_-+m_\rho^2/16)],c_{q,\rho}/4\}.
+\end{align*}
+They are positive exactly when \(0<v_-<B_0^2\).  Applying the maximum-to-sum calculation in Section~\ref{sec:assembly} proves the lower half of \eqref{eq:mainrate} with \(c_\rho=c_{\min,\rho}/10\).
+

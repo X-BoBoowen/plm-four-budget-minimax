@@ -1,0 +1,10 @@
+arithmetic=fractions.Fraction
+b1_identity_residual=0
+f_b_cross_covariance=-23/400
+moments_A=(Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))
+moments_B=(Fraction(0, 1), Fraction(0, 1), Fraction(1, 1), Fraction(1, 1))
+A_minimizer_t2=1/2 location=interior
+B_minimizer_t2=1/4 location=boundary
+critical_lambda_A=2
+critical_lambda_B=2
+all_declared_residuals=0

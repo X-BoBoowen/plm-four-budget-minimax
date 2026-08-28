@@ -1,0 +1,4 @@
+artifact	definition	file_count	total_bytes	sha256
+paper/master_r6	SHA256 of UTF-8 JSON-lines manifest sorted by POSIX relative path; each compact JSON row contains path, bytes, sha256	38	1411714	E158149BB38A7B3EEC2FDC9A8D974D0B425455D7A1726D507B415B1A9C2E1845
+paper/iclr2027_candidate_c4	SHA256 of UTF-8 JSON-lines manifest sorted by POSIX relative path; each compact JSON row contains path, bytes, sha256	38	1411632	E4C5608EAE21418BF4E83957B440393E100ADCFD898080169A1FCE82BF5BF17A
+literature/references.bib	file SHA-256	1	55475	B2E428B79BC5E8C6F2984BFE747E7583DE0DDAA787A3C3C7B865097DF8CC0B37

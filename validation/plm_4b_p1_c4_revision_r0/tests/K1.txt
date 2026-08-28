@@ -1,0 +1,14 @@
+test_each_cap_branch_can_be_strictly_active (__main__.ScalarQK1Tests.test_each_cap_branch_can_be_strictly_active) ... ok
+test_exact_n_boundary_grid (__main__.ScalarQK1Tests.test_exact_n_boundary_grid) ... ok
+test_exact_rational_boundary_falsifier_sweep (__main__.ScalarQK1Tests.test_exact_rational_boundary_falsifier_sweep) ... ok
+test_fixed_rho_constant_is_positive_and_budget_free (__main__.ScalarQK1Tests.test_fixed_rho_constant_is_positive_and_budget_free) ... ok
+test_invalid_domain_is_rejected (__main__.ScalarQK1Tests.test_invalid_domain_is_rejected) ... ok
+test_original_registered_counterexample (__main__.ScalarQK1Tests.test_original_registered_counterexample) ... ok
+test_splice_partition_is_exhaustive_and_equality_is_unique (__main__.ScalarQK1Tests.test_splice_partition_is_exhaustive_and_equality_is_unique) ... ok
+test_target_and_atom_equality_are_legal (__main__.ScalarQK1Tests.test_target_and_atom_equality_are_legal) ... ok
+test_target_cap_repairs_registered_counterexample (__main__.ScalarQK1Tests.test_target_cap_repairs_registered_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK

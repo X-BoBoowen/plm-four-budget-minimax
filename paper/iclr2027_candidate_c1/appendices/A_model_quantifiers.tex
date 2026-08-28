@@ -1,0 +1,18 @@
+\section{Complete model and quantifiers}
+\label{app:model}
+
+For a fixed regularity tuple \(\rho=(B_0,v_-,v_+,c_{\rm rad})\), a law in \(\cP(\Gamma)\) satisfies \eqref{eq:plm}, the conditional-centering restrictions in Section~\ref{sec:setup}, and \(\E[u^2\mid X]=v\) almost surely for some constant \(v\in[v_-,v_+]\).  The authoritative rescaling imposes \(\abs Y,\abs T,\abs{\beta_0},\abs{\mu_0(X)},\abs{\pi_0(X)},\abs u,\abs\varepsilon\le B_0\) where the corresponding quantity appears in the proof.  The target is clipped to \([-3,3]\).
+
+For \(\cG\), let \(\Delta\cG=\{g-g':g,g'\in\cG\}\), and write \(\mathfrak R_{n,P_X}(r;\Delta\cG)\) for its localized Rademacher complexity over the population \(L_2(P_X)\)-ball of radius \(r\).  The stochastic constraints are
+\[
+ \sup_{r\ge s}\frac{\mathfrak R_{n,P_X}(r;\Delta\cG_\mu)}{3r}\le c_{\rm rad}s,
+ \qquad
+ \sup_{r\ge t}\frac{\mathfrak R_{n,P_X}(r;\Delta\cG_\pi)}{3r}\le c_{\rm rad}t.
+\]
+Changing the fixed normalization only changes \(c_{\rm rad}\).
+
+Every public class is supplied with a pointwise-dense sequence.  Evaluation of \((g_j)_{j\ge1}\) is measurable.  The bounded envelope permits dominated convergence, so population approximation infima agree with those of the represented sequence.  Empirical approximate minimizers choose the first index within \(n^{-12}\) of the countable infimum.  Scalar coefficients are enumerated over \(\mathbb Q\cap[-3,3]\), and finite-dimensional convex objectives use objective-dense rational parameterizations.  Thus all fits, branch rules, selectors, fallbacks, and clipping operations are Borel.
+
+The outer set \(\GammaSet_\rho(a,s,b,t)\) contains only nonempty pairs.  For each fixed \(\Gamma\), the infimum in \eqref{eq:risk} ranges over Borel maps that may depend on \(\Gamma,\rho,a,s,b,t\).  It cannot depend on \(P\), population best approximants, or realized errors.  This convention includes finite dictionaries and standard countably encoded separable classes, but not an uncoded arbitrary set of functions.  No common estimator across distinct public pairs is required.
+
+The total sample size is \(N=2n\), while \(q=n^{-1/2}\); replacing \(q\) by \(N^{-1/2}\) changes only a fixed factor.  Risk is expected absolute error.  All constants in the upper and headline lower may depend on \(\rho\), but not on \(n\), the budgets, \(\Gamma\), or \(P\).

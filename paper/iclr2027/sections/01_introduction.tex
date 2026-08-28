@@ -1,0 +1,79 @@
+\section{Introduction}
+\label{sec:intro}
+
+Modern semiparametric estimators often use orthogonal or debiased scores with
+nuisance predictions supplied by flexible learning methods
+\citep{chernozhukov2018doubledebiased,foster2023orthogonal}.  Their statistical quality has
+two different sources: the class may fail to approximate the true nuisance,
+and even a well-specified class may be difficult to learn from the available
+sample.  Collapsing these effects into a single error radius is convenient,
+but it loses the direction in which one nuisance exposes misspecification of
+the other.
+
+We study this distinction in the partially linear model, whose classical
+root-\(n\) semiparametric formulation goes back to
+\citet{robinson1988root}:
+\(Y=\bet_0T+\mu_0(X)+\eps\),
+\(T=\pi_0(X)+u\).  The learner is given an outcome class with approximation
+and stochastic budgets \((a,s)\), and a propensity class with budgets
+\((b,t)\).  This public four-budget experiment was introduced by
+\citet{gu2026tamingbiases}.  Its existing lower and upper bounds leave a
+nonmatching bracket precisely where approximation on one side interacts with
+statistical capacity on the other.
+
+The answer is not the untruncated product suggested by a generic nuisance
+error calculation.  We prove the matching minimax law
+\begin{equation}
+ \mM\asymp
+ n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2
+ +t(a\wedge t)+s(b\wedge s).
+ \label{eq:intro-rate}
+\end{equation}
+The two final terms exhibit \emph{opposing stochastic capacity}.  Outcome
+approximation contributes \(at\) while \(a\le t\), then saturates at
+\(t^2\).  Propensity approximation contributes \(bs\) while \(b\le s\),
+then saturates at \(s^2\).  Figure~\ref{fig:capacity} visualizes these two
+cutoffs.
+
+The lower-bound mechanism is information-theoretic.  For the first
+orientation, a hidden Walsh direction carries outcome approximation while a
+propensity dictionary of log-cardinality \(\Theta(nt^2)\) conceals its
+index.  Matching the observed treatment--outcome interaction across two
+fuzzy labels forces the hidden amplitude to be \(a\wedge t\), producing
+target separation \(t(a\wedge t)\).  The reverse orientation requires a new
+family: the high-cardinality dictionary moves to the outcome class, while a
+contracted propensity perturbation preserves binary-treatment residual
+variance.  This yields \(s(b\wedge s)\) without appealing to symmetry.
+
+For the supporting upper closure, we instantiate the O/R editing architecture
+of \citet{gu2026optimalblackbox}; the generic editing principle is not claimed
+as a contribution here.  A deterministic
+comparison of the declared total budgets selects the route; localized
+process control, route-specific calibration, and an explicit finite
+fallback give a global finite-sample bound.  We also construct Borel
+approximate optimizers under a stated separable representation, rather than
+hiding an optimizer oracle in the minimax quantifier.
+
+The contribution hierarchy is:
+\begin{itemize}
+ \item \textbf{Primary:} a matching four-budget characterization under the
+ explicit M1 measurable-class convention;
+ \item \textbf{Primary:} two independent finite fuzzy families establishing
+ the necessity and
+ saturation of the oriented O and P terms, including positive-thickness
+ boundary certificates;
+ \item \textbf{Primary:} a regime interpretation showing when approximation
+ improvement is product-limited and when it is capped by opposing class
+ capacity; and
+ \item \textbf{Supporting closure:} an attributed finite-sample O/R upper
+ implementation with public routing, fallback, constant dependency, and
+ measurability audits.
+\end{itemize}
+
+We do not claim novelty for the four-budget experiment, the anchored terms
+\(n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2\), the generic fuzzy-hypothesis
+method, or the O/R editing architecture.  Section~\ref{sec:related} states
+the attribution boundary and compares the native interfaces theorem by
+theorem.  Sections~\ref{sec:setup}--\ref{sec:upper} present the result and
+its mechanisms; the appendices contain all new proofs and the complete
+implementation audit.

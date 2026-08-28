@@ -1,0 +1,18 @@
+{
+  "arithmetic": "EXACT_RATIONAL",
+  "continuum_proof_location": "theory/dimsel_k0/FOUR_CATEGORY_CERTIFICATE.md",
+  "charts": {
+    "dominant": {"representative_p": ["11/20", "3/20", "3/20", "3/20"], "support_size": 4, "weight_sum": "1", "moment_residual": "zero_3_by_3"},
+    "balanced": {"representative_p": ["3/10", "7/25", "23/100", "19/100"], "support_size": 7, "weight_sum": "1", "moment_residual": "zero_3_by_3"},
+    "split": {"representative_p": ["2/5", "8/25", "3/20", "13/100"], "support_size": 5, "weight_sum": "1", "moment_residual": "zero_3_by_3"}
+  },
+  "affine_dimension_at_uniform_mass": 6,
+  "lower_witnesses": {
+    "embedded": {"numerator": "1/36", "variance": "5/36", "ratio": "1/5", "full_dimensional": false},
+    "dominant_tetrahedron": {"numerator": "3/40", "variance": "3/8", "ratio": "1/5", "gram_positive_definite": true},
+    "two_level": {"numerator": "1/5", "variance": "1", "ratio": "1/5", "gram_rank": 2},
+    "asymmetric": {"numerator": "17783/88000", "variance": "17783/17600", "ratio": "1/5", "gram_positive_definite": true}
+  },
+  "full_loss_tables": "theory/dimsel_k0/LOWER_CONSTRUCTIONS.md and run_exact_audit.py"
+}
+

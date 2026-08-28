@@ -1,0 +1,126 @@
+{
+  "evidence": "EXACT",
+  "tuples_checked": 6,
+  "phase_states_checked": 48,
+  "period_cases": [
+    {
+      "frequencies": [
+        [
+          0,
+          5
+        ]
+      ],
+      "component_periods": [
+        1
+      ],
+      "predicted_Q": 1,
+      "phase_states_checked": 1,
+      "minimal": true
+    },
+    {
+      "frequencies": [
+        [
+          1,
+          2
+        ]
+      ],
+      "component_periods": [
+        2
+      ],
+      "predicted_Q": 2,
+      "phase_states_checked": 2,
+      "minimal": true
+    },
+    {
+      "frequencies": [
+        [
+          2,
+          6
+        ]
+      ],
+      "component_periods": [
+        3
+      ],
+      "predicted_Q": 3,
+      "phase_states_checked": 3,
+      "minimal": true
+    },
+    {
+      "frequencies": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "component_periods": [
+        2,
+        3
+      ],
+      "predicted_Q": 6,
+      "phase_states_checked": 6,
+      "minimal": true
+    },
+    {
+      "frequencies": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "component_periods": [
+        2,
+        3,
+        4
+      ],
+      "predicted_Q": 12,
+      "phase_states_checked": 12,
+      "minimal": true
+    },
+    {
+      "frequencies": [
+        [
+          3,
+          8
+        ],
+        [
+          -2,
+          6
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "component_periods": [
+        8,
+        3,
+        1
+      ],
+      "predicted_Q": 24,
+      "phase_states_checked": 24,
+      "minimal": true
+    }
+  ],
+  "swap_output_before": "1/2",
+  "swap_output_after": "1/2",
+  "swap_output_residual": "0",
+  "paired_error_lower_bound": "1/2",
+  "zero_margin_mass_checks": {
+    "2": "1/2",
+    "3": "1/3",
+    "7": "1/7"
+  },
+  "counterexamples": []
+}

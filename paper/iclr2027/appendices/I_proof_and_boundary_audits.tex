@@ -1,0 +1,105 @@
+\section{Proof, boundary, and reproducibility audits}
+\label{app:constants}
+\label{app:measurability}
+\label{app:reproducibility}
+
+\subsection{Acyclic symbolic constants}
+
+For \(z>0\), let
+\(\up(z)=2^{\lceil\log_2(1\vee z)\rceil}\).  Starting from
+\((B_0,v_-,v_+,c_{\rm rad})\), define in order
+\begin{align*}
+ C_{\rm rad}&=\up(8c_{\rm rad}+8),\\
+ K_0&=\up(2^{14}B_0^8(1+v_-^{-2}+v_+^2)C_{\rm rad}^2),\\
+ K_H&=\up(64K_0),\\
+ K_{\rm fit}&=\up(64K_HB_0^2(1+v_-^{-1})),\\
+ K_{\rm cmp}&=\up(64(K_H+K_{\rm fit})B_0^2(1+v_-^{-2})),\\
+ K_{\rm obj}&=\up(32(K_{\rm cmp}+1)),\\
+ K_{\rm den}&=\up(64(K_H+K_{\rm fit}+K_{\rm cmp})B_0^4(1+v_-^{-2})),\\
+ K_{\rm cal}&=\up(64(K_H+K_{\rm cmp}+K_{\rm obj}+K_{\rm den})B_0^4),\\
+ K_{\rm noise}&=\up(32(K_H+K_{\rm obj})B_0^4),\\
+ K_\lambda&=\up(16(K_{\rm cmp}+K_{\rm cal}+K_{\rm obj}+1)),\\
+ K_d&=\up(64(K_{\rm fit}+K_{\rm cmp}+K_{\rm cal}+K_{\rm den}
+ +K_{\rm noise}+1)\sqrt{K_\lambda}),\\
+ K_{\rm tol}&=\up(16B_0^2K_d/\sqrt{K_\lambda}),\\
+ K_{\rm rate}&=\up(128(K_d+K_{\rm cal}+K_{\rm noise}+K_{\rm tol}
+ +K_\lambda+1)B_0^4),\\
+ K_{\rm fail}&=\up(64(K_H+K_{\rm fit}+K_{\rm den}+1)),\\
+ K_{\rm exp}&=\up(16(K_{\rm rate}+K_{\rm fail}+1)).
+\end{align*}
+Finally set
+\begin{equation}
+ K_\eta=\up\!\left(1+\max\left\{64,\frac{64K_{\rm den}}{v_-},
+ \frac{K_d}{2B_0},\frac{K_d}{6B_0},8\sqrt{K_\lambda}\right\}\right),
+ \qquad \eta=K_\eta^{-1}.
+\end{equation}
+Every dependency points forward.  In particular, \(\eta\) cannot be used
+to enlarge a preceding concentration or calibration constant.
+
+\subsection{Borel implementation}
+
+For an enumerated empirical objective \(L_j(Z_{1:n})\), the countable
+infimum \(L_*=\inf_jL_j\) is Borel, and
+\begin{equation}
+ j_*=\min\{j:L_j\le L_*+\tau_n\}
+\end{equation}
+is a measurable integer-valued map.  This constructs the two initial fits.
+
+For O, if the treatment vector is nonzero, select the first coordinate of
+maximal absolute value and solve that coordinate from
+\(\Pone(Ta)=1\).  Enumerate rational values of the remaining coordinates.
+The bounded supremum \(H_\mu\) is finite and convex on this
+finite-dimensional hyperplane, hence continuous; adding the positive
+quadratic makes the objective coercive.  The rational parameterization is
+objective-dense, so first-within-\(\tau_n\) selection is Borel.  If the
+treatment vector is zero, output zero.
+
+For R, \(H_\pi\) is finite and convex on \(\bR^n\).  The positive
+quadratic term is coercive.  Enumeration of \(\bQ^n\) and
+first-within-\(\tau_n\) selection gives a Borel approximate minimizer.  The
+selector, denominators, clipping, and fallback are compositions of Borel
+maps.  Thus the estimator in Theorem~\ref{thm:upper} is an ordinary sample
+function.
+
+\subsection{Reproduction checklist}
+
+The theoretical result can be independently checked without private data or
+accelerators.  Required ingredients are: (i) the complete assumptions in
+Appendix~\ref{app:setup}; (ii) the raw binary mass tables
+\eqref{eq:o-raw-mass} and \eqref{eq:p-raw-masses}; (iii) the exact kernel
+\eqref{eq:kernel}; (iv) the public estimator
+\eqref{eq:selector}--\eqref{eq:r-output}; and (v) the symbolic constant order
+above.  The figure-generation source plots only the analytic function
+\(\min\{z,1\}\).  No empirical dataset, trained model, random numerical
+experiment, or unpublished oracle is part of the evidence.
+
+\subsection{Boundary audit}
+
+The theorem quantifies over every \(n\ge1\) and every budget tuple in
+\([0,1]^4\).  The following cases are therefore part of the statement rather
+than asymptotic extrapolations.
+
+\paragraph{Small samples.}
+The finite hard families in Appendices~\ref{app:lower-o} and
+\ref{app:lower-p} use their explicit parametric branches below the displayed
+Walsh thresholds.  On the upper side, if a localized safe-cell condition
+fails because \(q_n\) is large, Lemma~\ref{lem:fallback} bounds the clipped
+zero estimator by a fixed multiple of \(q_n+\RateX\).  No oracle theorem is
+invoked outside its registered event.
+
+\paragraph{Zero budgets.}
+If \(a=0\) or \(t=0\), then \(\TermO=0\); the O lower is vacuous and no
+division by that term occurs.  If \(b=0\) or \(s=0\), the same statement
+holds for \(\TermP\).  Singleton public classes have localized complexity
+zero and hence satisfy every positive declared stochastic upper bound.
+The positive-thickness witnesses in Appendix~\ref{app:regimes} separately
+show that the two cutoffs do not depend on setting an unused budget exactly
+to zero.
+
+\paragraph{Denominators and selectors.}
+The R route is used only on its safe cell, where
+Lemma~\ref{lem:r-calibration} gives a population denominator at least
+\(v_-/2\); outside that cell the fallback applies.  First-within-tolerance
+selection remains defined when an empirical objective has several minimizers
+or no attained infimum.  Thus ties, degenerate empirical treatment vectors,
+and nonattainment do not create an undefined sample map.

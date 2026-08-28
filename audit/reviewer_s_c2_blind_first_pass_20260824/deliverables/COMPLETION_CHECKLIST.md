@@ -1,0 +1,25 @@
+# Reviewer S completion checklist
+
+- [x] ZIP structure and manifest checked before content review.
+- [x] README, audit guide, source locator, blank templates, manuscript, appendices, references and all supplied source PDFs read.
+- [x] Prohibited/reference-stage/internal/M-review materials not read.
+- [x] M1 and Q1 independently reconstructed.
+- [x] Key `sup`/`inf`/existence/universality quantifiers expanded.
+- [x] M1/Q1 relationship classified without claiming false equivalence.
+- [x] Fixed variance audited as a real restriction; scaling effects displayed.
+- [x] Public-class information timeline and alternate interpretation risk recorded.
+- [x] BBM, Gu et al. and TAME checked against primary texts and exact versions.
+- [x] `ab` and `M` proof/rate ownership classified with evidence chain.
+- [x] Atomic contribution claims extracted and compared to closest prior art.
+- [x] Multi-route direct-collision search recorded with candidates and exclusions.
+- [x] Prior/concurrent/later timing handled conditionally where manuscript provenance is missing.
+- [x] Mathematical/model correctness separated from novelty and conference significance.
+- [x] Independent ICLR 2027 significance judgment supplied.
+- [x] Open issues outside the minimum checklist added.
+- [x] Each issue contains page/locator and earliest unsupported/failure point.
+- [x] Original blank forms filled without changing names/field order or overwriting inputs.
+- [x] Input manuscript, appendices and references not modified.
+- [x] Actual local read files and external sources logged.
+- [x] Qualification scope, conflict, independence, search limit and honest AI signature included.
+- [x] Human-only package gate explicitly distinguished from this simulated output.
+- [x] Final files re-opened; UTF-8 and Markdown-table checks passed; all cited web links returned HTTP 200; input manifest/hash checks passed; a 24-file pre-release ZIP round trip produced zero missing/hash mismatches. The released ZIP and sidecar are independently rechecked after build.

@@ -1,0 +1,9 @@
+test_analytic_action_matches_central_finite_difference ... ok
+test_complete_spectrum_counts_and_semisimplicity ... ok
+test_linearized_sweep_is_idempotent_on_arbitrary_directions ... ok
+test_missing_and_cross_block_single_mode_directions_are_killed ... ok
+test_scaling_gauge_direction_is_fixed_by_jacobian ... ok
+
+Ran 5 tests in 0.065s
+
+OK

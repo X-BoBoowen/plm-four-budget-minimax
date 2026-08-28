@@ -1,0 +1,15 @@
+\section{Approximation-product lower bound}
+\label{app:ab}
+
+Let \(N=2n\) and \(p=\lceil\exp(64N(a^2+b^2))\rceil\).  Use public singleton classes \(\cG_\mu=\cG_\pi=\{0\}\), so their stochastic budgets are zero and hence admissible for any declared \(s,t\).  Set \(\gamma=(m_\rho/4)a\), \(\eta=b/256\), and
+\[
+\Delta=\frac{2\eta\gamma}{v_-}=\frac{m_\rho}{512v_-}ab,qquad
+\kappa=\gamma+\Delta\eta.
+\]
+With a latent Walsh sign \(z\), label zero uses \(\beta_0=0\), \(\pi=z\eta\), \(\mu=z\gamma\); label one uses \(\beta_1=\Delta\), \(\pi=-z\eta\), \(\mu=z\kappa\).  The truths are within \(b\) and \(a\) of the public zero functions, respectively.  Exact residual variance and the bounded channel are common to the labels.  The Walsh average cancels first-order distinguishability and the finite Gram calculation bounds total variation by \(1/4\).  Le Cam's inequality then yields
+\[
+\risk\ge \min\left\{\frac{3m_\rho}{8192v_-},\frac{3d_\rho}{32}\right\}ab
+=c_{ab,\rho}ab.
+\]
+The dimension is part of the adversarial public pair; it is disclosed to the learner and is not a hidden oracle.
+

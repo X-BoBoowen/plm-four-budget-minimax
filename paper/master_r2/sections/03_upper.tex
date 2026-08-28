@@ -1,0 +1,26 @@
+\section{Upper bound: a public oriented selector}
+\label{sec:upper}
+
+The upper bound uses two one-sided branches.  The outcome-oriented branch controls \(q+T_\mu\), the propensity-oriented branch controls \(q+T_\pi\), where, with \(x=a+s\) and \(y=b+t\),
+\[
+ T_\mu=ay+x^2,qquad T_\pi=bx+y^2,qquad W=T_\mu\wedge T_\pi.
+\]
+Each branch is invoked only on its certified small-radius cell; otherwise the bounded zero estimator is used.  The public rule selects the outcome branch when \(x\le y\), the propensity branch when \(y<x\), and clips the output to the target interval.  It uses no truth, realized nuisance error, risk estimate, or unknown law.
+
+\begin{proposition}[Global class-pair upper bound]
+\label{prop:upper}
+For every legal public pair \(\Gamma\), there is a Borel rule \(\widehat\beta_\Gamma\) such that
+\[
+ \sup_{P\in\cP(\Gamma)}\E_P\abs{\widehat\beta_\Gamma-\beta(P)}
+ \le C_\rho(\qrate+\RateX).
+\]
+Consequently the same bound holds for \eqref{eq:risk}.
+\end{proposition}
+
+The deterministic core is
+\begin{equation}
+ T_{\rm selected}\le2W\le48\RateX.
+ \label{eq:selector-algebra}
+\end{equation}
+On safe cells, this combines with the branch oracle inequalities.  On unsafe cells, failure of the public radius test forces \(\RateX\) above a fixed positive threshold, so bounded target clipping pays at most a constant multiple of \(\RateX\).  Appendix~\ref{app:upper} gives the four-cell proof, Borel construction, and quantifier lift.
+

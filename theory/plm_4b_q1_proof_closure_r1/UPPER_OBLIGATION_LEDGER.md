@@ -1,0 +1,37 @@
+# R1 Upper Proof Obligation Ledger
+
+Common notation: `D2` trains the initial fits; conditional on
+`F2=sigma(D2)` those fits are fixed.  For R, conditioning may additionally
+include `X_1:n`; no `T_1:n` or `Y_1:n` is then frozen unless explicitly
+stated.  Constants below may depend only on the frozen regularity tuple.
+
+| ID | Exact statement / assumptions | Proof location; sigma-field; random-index audit | Rate role | Status | Hostile attack and audit conclusion |
+|---|---|---|---|---|---|
+| U01 | Approximate treatment LS obeys `||hat pi-pi0||2 <= C(b+t+sqrt(z/n)+sqrt(tau))`; bounded M1 difference class. | `INITIAL_FIT_PROOF.md`; unconditional on D2; the empirical minimizer is a random index requiring U05--U06 uniformly. | O/R fit radius. | **UNRESOLVED** | The basic inequality is valid, but the phase did not close the complete multiplier/quadratic shell event with all constants and all `z`. |
+| U02 | Joint LS obeys `|hat beta-beta|+||hat mu-mu0||2 <= C(a+s+sqrt(z/n)+sqrt(tau))`. | `INITIAL_FIT_PROOF.md`; joint rational scalar/countable function index; depends on U03--U06. | Both branch radii. | **UNRESOLVED** | Curvature is proved, but the full joint empirical event is not line-complete. |
+| U03 | `P(gamma T+f)^2 >= c(gamma^2+||f||2^2)`. | `INITIAL_FIT_PROOF.md`; population identity, no random index. | Joint fit. | **PROVED** | Cancellation cannot remove `v gamma^2`; triangle inequality controls `f`. |
+| U04 | Local joint complexity is controlled by scalar complexity plus the M1 difference-class all-radii bound, without shape assumptions. | `MASTER_CONCENTRATION_PROOF.md`; deterministic class. | Joint fit event. | **PROVED** | Curvature localizes `gamma` and `f`; sub-radius classes are embedded in the `s`-ball, not rescaled. |
+| U05 | Every centered multiplier needed by initial/O/R fits has one explicit level-`z` uniform bound. | `MASTER_CONCENTRATION_PROOF.md`; conditional form required before fitted substitution. | All stochastic remainders. | **UNRESOLVED** | A generic bounded-multiplier template exists, but the R two-sample and edited-weight multiplier list was not closed term by term. |
+| U06 | Every quadratic process has a relative-plus-radius bound. | Same file; countable uniform suprema. | Curvature/denominators. | **UNRESOLVED** | Contraction supplies a template, not a verified common event for every joint and branch-specific class. |
+| U07 | Fixed near-best comparator errors and their bounded cross-products satisfy Bernstein bounds. | `MASTER_CONCENTRATION_PROOF.md`; comparator is deterministic for fixed `P`, never learner input. | Approximation terms. | **PROVED** | M1 enumeration supplies deterministic epsilon-minimizers; finite error is sent to zero after the probability bound. |
+| U08 | Conditional inequalities remain valid after freezing exactly the training sigma-field; random fitted functions enter only a uniform event. | `MASTER_CONCENTRATION_PROOF.md`; `F2` or `F2 vee sigma(X_1:n)`. | Legal substitution. | **PROVED** | Conditioning never includes the inference response used in the same centered bound. |
+| U09 | `D_O=P_1(Tu)` satisfies `D_O>=v_-/2` on a level event and `a0=u/D_O` is defined. | `O_LEARNER_FULL_PROOF.md`; proof-only `u`; D1 concentration. | O comparator. | **PROVED** | `E(Tu)=E u^2=v`; no fitted propensity enters this oracle denominator. |
+| U10 | `a0` is exactly normalized and `H_mu(a0)<=C bar s^2`. | `O_LEARNER_FULL_PROOF.md`; uniform difference-class event. | O calibration. | **UNRESOLVED** | Normalization is exact, but the objective bound relies on the unclosed full multiplier event U05. |
+| U11 | O approximate objective comparison gives the displayed empirical distance including `tau/lambda`. | Same file; conditional on D2. | O edit error. | **UNRESOLVED** | Algebra is valid conditionally; existence of the common event and zero/small tuning cells is not fully certified. |
+| U12 | O calibration holds at `f=g_mu-hat mu` with every remainder explicit. | Same file; `hat mu` fixed under `F2`, then use uniform D1 event. | `x^2+s^2`. | **UNRESOLVED** | Representability is valid under M1, but U05/U10/U11 do not close. |
+| U13 | O error identity splits influence noise, approximation, calibration and edit terms, each bounded. | Same file; condition on `F2 vee sigma(X_1:n,T_1:n)` only for outcome noise. | `ay+x^2`. | **UNRESOLVED** | The identity is recorded, but its random-weight noise and comparator remainder bounds inherit U10--U12. |
+| U14 | For all allowed `z`, O has an integrable tail yielding `E error<=C(q+ay+x^2)`. | `O_LEARNER_FULL_PROOF.md`, `EXPECTED_RISK_INTEGRATION.md`. | `T_mu`. | **UNRESOLVED** | No complete O tail family exists because U10--U13 remain open. |
+| U15 | The R comparator `m0(X_1:n)` satisfies `H_pi<=C bar t^2`. | `R_LEARNER_FULL_PROOF.md`; condition on `X_1:n`, average over D2 outcomes separately. | R edit. | **UNRESOLVED** | Old proof compresses two distinct reference samples into one generic multiplier event. |
+| U16 | R objective comparison yields distance and two-sample calibration term by term. | Same file; `hat m` depends on D2 and X1:n. | R calibration. | **UNRESOLVED** | The first non-skippable implication is a common uniform event for the D2 outcome moment and D1 treatment moment. |
+| U17 | Uniform calibration legally admits `f=hat pi-g_pi` after D2 fitting. | Same file; conditional on D2. | `b x`/`y^2`. | **UNRESOLVED** | Random-index legality follows from U08, but the requisite U16 inequality is not proved. |
+| U18 | `P_1(T-hat pi)^2` is at least `v_-/2` on its good event, with truncation explicit. | Same file; conditional on D2. | R denominator. | **PROVED** | Conditional mean is `v+||hat pi-pi0||2^2`; Bernstein controls the bounded nonnegative average for `z<=c n`, clipping handles the complement. |
+| U19 | Exact R numerator expansion lists influence noise, `m0-hat m`, `u e_pi`, `e_pi^2`, approximation and calibrated terms. | Same file; nested conditioning stated there. | R remainder inventory. | **PROVED** | Direct substitution verifies signs; no bound is inferred from the identity. |
+| U20 | The R remainder inventory is absorbed into `q+bx+y^2` with an integrable tail. | Same file and integration file. | `T_pi`. | **UNRESOLVED** | U15--U17 leave potential first-order/two-sample terms uncertified. |
+| U21 | A separate event exists for every `1<=z<=c n`, and the actual tail is integrated. | `EXPECTED_RISK_INTEGRATION.md`; events may vary with z. | Expected L1. | **UNRESOLVED** | The analytic integration lemma is proved, but no complete branch tail satisfies its antecedent. |
+| U22 | Clipping bounds every failure-event contribution and the large-`z` tail. | `EXPECTED_RISK_INTEGRATION.md`; unconditional. | `q`/constant cap. | **PROVED** | Clipping to `[-B0,B0]` makes loss at most `2B0`; it does not repair a missing good-event inequality. |
+| U23 | Public selector/fallback gives a uniform per-pair upper and envelope algebra. | `SELECTOR_AND_FALLBACK_PROOF.md`; public budgets only. | Global upper. | **UNRESOLVED** | Selection algebra is valid conditional on O/R oracle bounds, whose antecedents remain open. |
+| U24 | Every fit/edit is a Borel map on each fixed M1 pair. | `SELECTOR_AND_FALLBACK_PROOF.md`; countable infima and first-within-tolerance rational selections. | Q1 legality. | **PROVED** | This is per-pair Borelness only; no cross-pair code space is invoked. |
+
+Summary: `9 PROVED`, `0 REFUTED`, `15 UNRESOLVED`.  Consequently the upper
+theorem is not certified.
+

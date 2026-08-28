@@ -1,0 +1,19 @@
+\section{Proof of the boundary theorem}
+\label{app:boundary}
+
+Since \(u^2\le B_0^2\), \(\E[u^2\mid X]\le B_0^2\).  This proves E.  In S, equality of a bounded random variable with its upper expectation forces \(u^2=B_0^2\) almost surely.  Conditional centering then gives
+\[
+\Pp(u=B_0\mid X)=\Pp(u=-B_0\mid X)=1/2.
+\]
+Both support points must satisfy \(\abs{\pi_0(X)+u}\le B_0\); their intersection forces \(\pi_0(X)=0\).  Hence \(T=u\), \(\E[T^2]=B_0^2\), and, using \(\E[T\varepsilon]=\E[T\mu_0(X)]=0\),
+\[
+\beta_0=\E[TY]/B_0^2.
+\]
+The projected estimator
+\[
+\widehat\beta=\Pi_{[-3,3]}\left\{\frac1{2nB_0^2}\sum_{i=1}^{2n}T_iY_i\right\}
+\]
+is Borel and public.  The bounded second moment gives \(\E\abs{\widehat\beta-\beta_0}\le1/\sqrt{2n}\) under the experiment normalization.
+
+For the lower bound, take a legal singleton public pair with zero nuisances and a binary treatment \(T=\pm B_0\).  Perturb a bounded conditional outcome channel so the two targets differ by \(3/(16\sqrt n)\) while the \(2n\)-sample total variation is at most \(1/2\).  The expected-loss testing inequality yields \(3/(128\sqrt n)\).  The upper is for every nonempty pair; the lower needs only this one pair under the outer supremum.
+

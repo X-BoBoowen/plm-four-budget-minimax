@@ -1,0 +1,21 @@
+PLM-4B-AB-NATIVE-K9 test-first RED
+Time: 2026-08-23T21:07+08:00
+Command: bundled-python -m unittest discover -s validation/plm_4b_ab_native_k9/tests -v
+Exit code: 1
+
+The test module failed at import with:
+
+ModuleNotFoundError: No module named 'verify_exact_identities'
+
+This is the intended behavioral RED: the frozen tests existed before the
+certificate verifier.  The earlier Windows app-alias message from the bare
+`python` command is excluded because it did not exercise the test suite.
+
+Second TDD cycle: after the main verifier reached GREEN, five independent
+falsifier tests were added.  The full suite then failed with exit code 1 at
+import with:
+
+ModuleNotFoundError: No module named 'falsifier_raw_laws'
+
+The already implemented 11 verifier tests remained GREEN.  This is the
+intended RED before implementing the separately coded raw-law falsifier.

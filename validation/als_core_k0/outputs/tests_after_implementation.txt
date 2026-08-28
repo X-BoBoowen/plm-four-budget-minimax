@@ -1,0 +1,12 @@
+test_analytic_loss_matches_explicit_reconstruction (test_als_core.ALSCoreTests.test_analytic_loss_matches_explicit_reconstruction) ... ok
+test_factorized_update_matches_explicit_unfolding (test_als_core.ALSCoreTests.test_factorized_update_matches_explicit_unfolding) ... ok
+test_metrics_have_all_preregistered_fields (test_als_core.ALSCoreTests.test_metrics_have_all_preregistered_fields) ... ok
+test_rank_one_reaches_exact_fit_in_one_sweep (test_als_core.ALSCoreTests.test_rank_one_reaches_exact_fit_in_one_sweep) ... ok
+test_seed_determinism_and_separation (test_als_core.ALSCoreTests.test_seed_determinism_and_separation) ... ok
+test_singular_gram_is_not_pseudoinverse_repaired (test_als_core.ALSCoreTests.test_singular_gram_is_not_pseudoinverse_repaired) ... ok
+test_source_stagnation_is_reported_but_not_used_as_stop (test_als_core.ALSCoreTests.test_source_stagnation_is_reported_but_not_used_as_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.205s
+
+OK

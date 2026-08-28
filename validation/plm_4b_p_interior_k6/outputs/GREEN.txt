@@ -1,0 +1,41 @@
+Fresh command sequence:
+
+1. Python byte-compilation of verifier and tests.
+2. `python -m unittest discover -s validation/plm_4b_p_interior_k6/tests -v`.
+3. `python validation/plm_4b_p_interior_k6/verify_exact_identities.py`.
+
+Observed result:
+
+```text
+Ran 7 tests in 0.005s
+OK
+```
+
+All five exact Laurent-polynomial checks returned `True`:
+
+```text
+Delta v0 = 2 eta gamma;
+-Delta eta+kappa = gamma;
+matching TY moment;
+matching common reference;
+nonzero polynomial unit sanity.
+```
+
+The 100-digit fixtures included:
+
+- `(B0,v0,n,s,b)=(3,1,16,0.5,1)`;
+- `v0=1e-8`;
+- `v0=8.999999` with `B0=3`;
+- `n=1`;
+- `s=0`;
+- `b=0`;
+- exact branch equality `s^2=n^-1/2`;
+- a log-domain dictionary-size check at `n=10000`.
+
+Every legal fixture passed positivity, normalization, reference equality,
+likelihood centering, G1/G2 agreement, kernel bounds, and outcome margin.
+Corrupted reference, mass, and Gram fixtures were all rejected.
+
+This output is diagnostic only; analytic Markdown certificates control the
+theorem.
+

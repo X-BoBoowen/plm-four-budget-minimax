@@ -1,0 +1,15 @@
+{
+  "arithmetic": "HEURISTIC_FLOAT_PLUS_EXACT_REPLAY",
+  "seed": 20260813,
+  "mass_instances": 341,
+  "valid_solver_records": 329,
+  "invalid_solver_records": 12,
+  "solver_above_exact_feasible_bound": 3,
+  "max_valid_solver_value": 0.2000000000186264,
+  "worst_valid_solver_mass": [0.1609707987014432, 0.27505074325764733, 0.5347368832624553, 0.029241574778454172],
+  "minimum_valid_psd_residual": -2.730328040045916e-9,
+  "strict_counterexamples_promoted": 0,
+  "exact_replay_slacks": {"embedded": "0", "dominant_tetrahedron": "0", "two_level": "0", "asymmetric": "0"},
+  "search_nonhit_is_proof": false
+}
+

@@ -1,0 +1,30 @@
+\section{Assembly of the main characterization}
+\label{app:main-assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Appendix~\ref{app:source-lower} imports only the anchored lower
+\(\qrate+\TermA\TermB+\TermM\).  Appendices~\ref{app:lower-o} and
+\ref{app:lower-p} separately prove the oriented lower bounds \(\TermO\) and
+\(\TermP\), including their boundary branches and the P-family
+residual-variance constraint.  The max-to-sum argument
+\eqref{eq:lower-combination-app} therefore gives
+\[
+ \mM(n,(a,s),(b,t))\ge c_L\{\qrate+\RateX\}
+\]
+for a constant depending only on the fixed regularity tuple.
+
+For the reverse inequality, Theorem~\ref{thm:upper} constructs one Borel
+estimator, fixed before the outer supremum, satisfying
+\[
+ \sup_{P\in\cP_{\rm M1}(a,s,b,t)}
+ \bE_P|\widehat\bet-\bet(P)|
+ \le C_U\{\qrate+\RateX\}.
+\]
+Its O and R branch proofs, public selector, unsafe-cell fallback, tail
+integration, and measurable implementation appear in
+Appendix~\ref{app:complete-upper}.  Taking the infimum over Borel estimators
+preserves this upper bound.  Choosing \(c=c_L\) and \(C=C_U\) proves
+\eqref{eq:main-rate}; substituting the definitions in
+\eqref{eq:base-terms}--\eqref{eq:oriented-terms} gives
+\eqref{eq:expanded-rate}.
+\end{proof}

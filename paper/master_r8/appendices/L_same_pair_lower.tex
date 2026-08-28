@@ -1,0 +1,300 @@
+\section{A single public pair for all five lower mechanisms}
+\label{app:same-pair}
+
+This appendix proves Proposition~\ref{prop:same-pair-lower}.  It reuses the
+raw finite laws proved in Appendices~\ref{app:qp}--\ref{app:m}, but not an
+external certificate: we define the enlarged pair, verify its complete
+sequential-M1 and budget interface, check that the component laws remain in
+the same compatible-law set, and apply testing directly to a rule that knows
+the enlarged pair.
+
+\subsection{Host, active branches, and public pair}
+
+Fix \(0<v_-<B_0^2\), \(n\ge1\), and
+\((a,s,b,t)\in[0,1]^4\).  Write \(N=2n\), \(v_0=v_-\), and
+\[
+ m_\rho=\min\left\{\frac1{64},\frac{v_0}{4B_0},
+                \frac{B_0-\sqrt{v_0}}4\right\},\qquad
+ \lambda_\rho=\min\left\{1,\frac{192c_{\rm rad}}{23},
+                128B_{\mathcal G}\right\}.
+\]
+Both constants are strictly positive and depend only on fixed \(\rho\).
+Declare a large P, O, \(ab\), or M branch, respectively, when
+\[
+\begin{array}{c|c|c}
+\text{branch}&\text{large-branch predicate}&\text{dictionary size}\\ \hline
+P&n\ge16,\ s^2\ge q,\ s(b\wedge s)>0&
+ p_P=\lceil\exp(64Ns^2)\rceil\\
+O&n\ge16,\ t^2\ge q,\ t(a\wedge t)>0&
+ p_O=\lceil\exp(64Nt^2)\rceil\\
+ab&n\ge16,\ a^2+b^2\ge q,\ ab>0&
+ p_{ab}=\lceil\exp(64N(a^2+b^2))\rceil\\
+M&n\ge16,\ (s\wedge t)^2\ge q,\ s\wedge t>0&
+ p_M=\lceil\exp(64N(s\wedge t)^2)\rceil .
+\end{array}
+\]
+An inactive branch has count zero.  Put
+\[
+ K=p_P+p_O+p_{ab}+p_M,\qquad
+ m_\star=\max\{1,\lceil\log_2(K+1)\rceil\}.
+\]
+The group \((\mathbb Z/2\mathbb Z)^{m_\star}\) has at least \(K\)
+distinct nonzero Walsh characters.  Partition \(K\) of them into four
+disjoint frequency sets
+\(\mathcal J_P,\mathcal J_O,\mathcal J_{ab},\mathcal J_M\) of the
+displayed sizes.  By the fixed-infinite-space convention of
+Appendix~\ref{app:model}, preselect a measurable injection of this finite
+group into \(\mathcal X\), extend every character by zero outside the
+image, and let \(P_X^\star\) be uniform on the whole image.  Thus every
+allocated character \(\phi_j\) is Rademacher-valued, mean zero, and
+unit-norm under \(P_X^\star\), and distinct frequencies are orthogonal.
+The support and \(P_X^\star\) are identical for every component, coordinate,
+sign, and label.  No component coordinate or disjoint-support event is
+observed.
+
+For an active P branch, let \(w_P=b\wedge s\) and set
+\[
+ \eta_P=\frac{m_\rho w_P}{4},\quad
+ \gamma_P=\frac{\lambda_\rho s}{256},\quad
+ \Delta_P=\frac{2\eta_P\gamma_P}{v_0},\quad
+ \kappa_P=\gamma_P+\Delta_P\eta_P.
+\]
+For active O and M branches, put
+\[
+\begin{aligned}
+ w_O&=a\wedge t,&
+ \gamma_O&=\frac{\lambda_\rho m_\rho t}{4},&
+ \eta_O&=\frac{w_O}{256},&
+ \Delta_O&=\frac{\gamma_O\eta_O}{v_0+\gamma_O^2},\\
+ w_M&=s\wedge t,&
+ \gamma_M&=\frac{\lambda_\rho m_\rho w_M}{4},&
+ \eta_M&=\frac{\lambda_\rho w_M}{256},&
+ \Delta_M&=\frac{\gamma_M\eta_M}{v_0+\gamma_M^2}.
+\end{aligned}
+\]
+For an active \(ab\) branch, retain
+\[
+ \eta_{ab}=\frac{m_\rho b}{4},\quad
+ \gamma_{ab}=\frac{a}{512},\quad
+ \Delta_{ab}=\frac{2\eta_{ab}\gamma_{ab}}{v_0},\quad
+ \kappa_{ab}=\gamma_{ab}+\Delta_{ab}\eta_{ab}.
+\]
+Terms from inactive branches are omitted from the following definitions.
+
+% C6-OUTCOME-CLASS-BEGIN
+\[
+\mathcal G_\mu^\star
+=\{0\}
+\cup\{\sigma\gamma_P\phi_j,\sigma\kappa_P\phi_j:
+          j\in\mathcal J_P,\ \sigma\in\{-1,1\}\}
+\cup\{\sigma\eta_M\phi_j:
+          j\in\mathcal J_M,\ \sigma\in\{-1,1\}\}.
+\]
+% C6-OUTCOME-CLASS-END
+% C6-PROPENSITY-CLASS-BEGIN
+\[
+\mathcal G_\pi^\star
+=\{0\}
+\cup\{\sigma\gamma_O\phi_j:
+          j\in\mathcal J_O,\ \sigma\in\{-1,1\}\}
+\cup\{\sigma\gamma_M\phi_j:
+          j\in\mathcal J_M,\ \sigma\in\{-1,1\}\}.
+\]
+% C6-PROPENSITY-CLASS-END
+Set \(\Gamma^\star=(\mathcal G_\mu^\star,\mathcal G_\pi^\star)\).
+Each class is a finite union, not a linear span.  Taking spans would permit
+additive combinations across bands, change the pointwise envelope, and make
+the following finite-cardinality complexity certificate inapplicable.
+The \(ab\) band is deliberately absent from both public classes because its
+size is controlled by \(a^2+b^2\), not by \(s^2\) or \(t^2\).
+
+\subsection{Sequential-M1, envelopes, and stochastic budgets}
+
+A deterministic enumeration of each finite class is a sequential M1
+representation; its measurable evaluation map is supplied by the embedded finite-block
+characters are measurable.  Pointwise convergence and the common candidate
+envelope are immediate.  The component bounds in Appendices~\ref{app:qp} and
+\ref{app:m} give
+\[
+ \kappa_P\le2\gamma_P\le\frac{\lambda_\rho s}{128}\le B_{\mathcal G},
+ \qquad
+ \eta_M,\gamma_O,\gamma_M\le\frac{\lambda_\rho}{256}\le B_{\mathcal G}.
+\]
+Because the classes are unions rather than sums, their envelopes are the
+largest displayed amplitudes.
+
+Suppose the outcome class is nontrivial and put
+\(p_s=\lceil\exp(64Ns^2)\rceil\).  Active M implies \(p_M\le p_s\), while
+active P gives \(p_P=p_s\).  Counting the full difference class, including
+cross-band differences, yields
+\[
+ |\mathcal G_\mu^\star|\le1+4p_P+2p_M\le7p_s,\qquad
+ |\Delta\mathcal G_\mu^\star|\le49p_s^2
+ \le196\exp(128Ns^2).
+\]
+Nontriviality implies \(Ns^2\ge8\); hence
+\(\log|\Delta\mathcal G_\mu^\star|<129Ns^2=258ns^2\).
+The difference-class envelope is at most twice
+\(H_\mu=\max\{\kappa_P,\eta_M\}\le\lambda_\rho s/128\).
+The finite-class Massart inequality from Lemma~\ref{lem:massart}, applied
+globally and hence to every localized subset, gives
+\[
+ \mathfrak R_n(r;\Delta\mathcal G_\mu^\star)
+ <46H_\mu s\le\frac{23\lambda_\rho}{64}s^2,
+ \qquad
+ \frac{\mathfrak R_n(r;\Delta\mathcal G_\mu^\star)}{3r}
+ \le\frac{23\lambda_\rho s}{192}\le c_{\rm rad}s
+\]
+for every \(r\ge s>0\).
+
+Similarly, with \(p_t=\lceil\exp(64Nt^2)\rceil\),
+\[
+ |\mathcal G_\pi^\star|\le1+2p_O+2p_M\le5p_t,\qquad
+ |\Delta\mathcal G_\pi^\star|\le25p_t^2
+ \le100\exp(128Nt^2).
+\]
+Nontriviality implies
+\(\log|\Delta\mathcal G_\pi^\star|<258nt^2\), and the difference envelope
+is twice \(H_\pi\le\lambda_\rho t/256\).  Therefore
+\[
+ \mathfrak R_n(r;\Delta\mathcal G_\pi^\star)
+ <46H_\pi t\le\frac{23\lambda_\rho}{128}t^2,
+ \qquad
+ \frac{\mathfrak R_n(r;\Delta\mathcal G_\pi^\star)}{3r}
+ \le\frac{23\lambda_\rho t}{384}\le c_{\rm rad}t
+\]
+for every \(r\ge t>0\).  If \(s=0\), neither P nor M is active, so
+\(\mathcal G_\mu^\star=\{0\}\) when \(s=0\); if \(t=0\), neither O nor
+M is active, so \(\mathcal G_\pi^\star=\{0\}\) when \(t=0\).  The
+corresponding difference class is then exactly zero at every positive
+radius, and no radius-zero quotient is used.
+
+\subsection{Approximation and raw-law membership}
+
+For an off-class truth \(c\phi_j\) and a nonzero public candidate
+\(d\phi_k\) from another band,
+\[
+ \|c\phi_j-d\phi_k\|_2^2=c^2+d^2>c^2
+ =\|c\phi_j\|_2^2.
+\]
+Consequently the added bands preserve the P/O/ab approximation distances
+exactly.  In detail, q has two zero truths; P has its outcome truth in
+\(\mathcal G_\mu^\star\) and propensity distance \(\eta_P\le b\);
+O has its propensity truth in \(\mathcal G_\pi^\star\) and outcome distance
+\(\eta_O\le a\); \(ab\) uses \(\mathcal J_{ab}\) off both public classes
+and has the original distances bounded by \(a,b\); M has both truths in
+the corresponding public classes.
+
+We now audit the q/P/O/ab/M raw laws.  For q, use \(X\sim P_X^\star\)
+independently of
+\[
+ T\in\{-L,0,L\},\qquad L=\sqrt{v_0}+2m_\rho,\qquad
+ \E[T]=0,\quad \E[T^2]=v_0,
+\]
+with target \(\theta=\pm d_\rho^\star/\sqrt n\), where
+\[
+ d_\rho^\star=\min\left\{3,\frac{B_0}{16},
+                  \frac{B_0}{16\sqrt{v_0}}\right\},
+\qquad
+ \Pr(R=r\mid X,T=t)=\frac12\left(1+\frac{2r\theta t}{B_0}\right),
+\quad Y=\frac{B_0R}{2}.
+\]
+This is the scalar law of Appendix~\ref{app:q-lower}: its nuisances are
+zero, its target and atoms obey the \(B_0\) envelope, its residuals are
+conditionally centered, and the treatment residual has constant variance
+\(v_0\).
+
+For P, O, \(ab\), and M, use respectively the raw conditional masses from
+Appendices~\ref{app:p-raw}, \ref{app:o}, \ref{app:ab}, and \ref{app:m},
+replacing only their Walsh coordinate by a coordinate in
+\(\mathcal J_P,\mathcal J_O,\mathcal J_{ab},\mathcal J_M\).  A nonzero
+character on the larger host is still a mean-zero unit Rademacher variable,
+so every atom probability, normalization identity, conditional-centering
+identity, response-centering identity, target range, treatment/response/
+nuisance/residual envelope, and constant conditional variance calculation
+is unchanged.  In particular the common reference laws remain valid because
+\[
+ \Delta(v_0+\eta^2)=\eta(\kappa+\gamma)
+ \quad\text{for P and \(ab\)},\qquad
+ \Delta(v_0+\gamma^2)=\gamma\eta
+ \quad\text{for O and M}.
+\]
+Thus all five subfamilies lie in the single
+\(\mathcal P(\Gamma^\star)\).  The proof uses strict lower-endpoint slack
+only through \(m_\rho>0\) and the component atom envelopes; constant
+conditional variance is inherited from the raw laws; the fixed infinite
+ambient space is used only to embed the finite host; and known budgets are
+used only to choose the bands and amplitudes before data.
+
+\subsection{Likelihood distance and arbitrary-rule reduction}
+
+For two different coordinates in any component band,
+\(\E_{P_X^\star}\phi_j\phi_k=0\); equal coordinates with equal or opposite
+signs give the same \(1\pm K_\ell\) likelihood inner products as in the
+component appendices.  Hence their exact finite Gram-mixture
+\(\chi^2\)/Hellinger bounds, and therefore their product-law total-variation
+bounds, are unchanged.  For q, the exact one-sample likelihood energy is
+\[
+ K_q=\frac{4(d_\rho^\star)^2v_0}{nB_0^2}\le\frac1{64n},
+\]
+so the original \(2n\)-sample testing threshold also remains strict.
+
+Fix the fully disclosed \(\Gamma^\star\), frequency allocation, \(P_X^\star\),
+and budgets.  Any allowed \(\delta_{\Gamma^\star}\) is now an ordinary Borel
+statistic of \(Z_{1:2n}\).  The two-mixture expected-loss inequality applies
+to every arbitrary Borel rule after disclosure of the full pair:
+\[
+ \max_{\ell\in\{0,1\}}
+ \E_{\Pi_{i,\ell}}\!
+ \left|\delta_{\Gamma^\star}-\theta_{i,\ell}\right|
+ \ge \frac{\Delta_i}{4}
+ \{1-\operatorname{TV}(\Pi_{i,0},\Pi_{i,1})\}.
+\]
+Every \(\Pi_{i,\ell}\) is supported on a subfamily of the same
+\(\mathcal P(\Gamma^\star)\).  Evaluating unused public functions at observed
+\(X\) is deterministic post-processing of \(X\); it is already available to
+the arbitrary statistic and creates no label-dependent side channel.  Thus
+the richer dictionary cannot invalidate a certified testing distance.
+
+\subsection{All-sample-size splice and fixed-pair assembly}
+
+When a large branch is inactive, its named splice subfamily is the same q
+subfamily inside the same pair.  If \(s^2<q\), then
+\(P=s(b\wedge s)\le s^2<q\); if \(n<16\), then \(P\le1\le4q\).
+The O statement is the exact mirror.  If \(a^2+b^2<q\), then
+\(ab\le(a^2+b^2)/2<q/2\); if \(n<16\), then \(ab\le1\le4q\).
+If \((s\wedge t)^2<q\), then \(M<q\); if \(n<16\), then
+\(M\le1\le4q\).  The equality boundaries belong to the large branch by
+definition, and zero terms require no division or limiting argument.
+
+Let \(c_{\rho}^\star\) be the minimum of the five positive large-branch
+testing constants and their q-splice constants.  It depends only on fixed
+\(\rho\), not on \(n,a,s,b,t,\Gamma^\star\), or a compatible law.  Because
+all five inequalities hold for every rule on the same pair, the infimum is
+taken only after their maximum:
+\[
+\begin{split}
+ \inf_{\delta_{\Gamma^\star}\ {\rm Borel}}
+ \sup_{P\in\mathcal P(\Gamma^\star)}
+ \E_P|\delta_{\Gamma^\star}-\beta(P)|
+ &\ge c_\rho^\star\max\{q,ab,M,O,P\}\\
+ &\ge\frac{c_\rho^\star}{5}(q+S_0)
+ \ge\frac{c_\rho^\star}{10}(q+X),
+\end{split}
+\]
+where \(S_0=ab+M+O+P\) and \(S_0\le X\le2S_0\) by
+\eqref{eq:budget-equivalence}.  This is maximum-to-sum within one fixed
+public pair.  Taking the outer supremum in \eqref{eq:risk} then proves the
+I-stratum lower of Theorem~\ref{thm:main}, but no change of pair is used in
+the substantive argument.
+
+\subsection{Scope of the strengthening}
+
+The construction is Level-2 common-support multiplexing.  It is not an
+observable tagged direct sum, because all laws have the same \(X\) marginal
+on the same support and cross-band differences are paid in the public
+complexity.  It is also not Level 3: \(\Gamma^\star\) is engineered, may
+depend on public \(n\) and the budget cell, and supplies no unknown-budget,
+common-rule, computational, heteroskedastic, or finite-covariate-space
+extension.  Walsh multiplexing is a proof construction, not an algorithmic
+design recommendation or a generic lower-bound claim.

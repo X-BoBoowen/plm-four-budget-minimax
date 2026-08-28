@@ -1,0 +1,7 @@
+EVIDENCE=EXACT PROCESS RECORD
+command=bundled-python -m unittest discover -s validation/r5_p04_c1/tests -v
+expected_failure=ModuleNotFoundError: No module named 'exact_audit'
+tests_run=1 loader failure
+interpretation=valid RED; implementation module absent
+scientific_credit=0
+

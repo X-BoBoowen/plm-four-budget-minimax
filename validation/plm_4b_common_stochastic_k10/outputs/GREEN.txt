@@ -1,0 +1,18 @@
+PLM-4B-COMMON-STOCHASTIC-K10 final validation GREEN
+Time: 2026-08-23T22:30+08:00
+Command: py -3.11 -B -m unittest discover -s validation/plm_4b_common_stochastic_k10/tests -v
+Exit code: 0
+
+Ran 19 tests in 0.059s
+OK
+
+Breakdown:
+- 12 frozen forward-identity tests passed.
+- 7 independent hostile raw-law tests passed.
+- Exact fixtures include s/t zero, equal and imbalanced budgets, n=1/15/16,
+  and strict-interior variance points near zero and B0^2.
+- Deliberate wrong-Delta, label-dependent-class, and coordinate-pairing
+  mutations were rejected.
+
+This is implementation evidence only.  The analytic certificate stack carries
+the minimax theorem.

@@ -1,0 +1,84 @@
+Set-StrictMode -Version Latest
+$ErrorActionPreference = 'Stop'
+$RepoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+
+function Get-BundleHash([string]$Root) {
+    $Rows = Get-ChildItem -LiteralPath $Root -Recurse -File | ForEach-Object {
+        $Rel = [IO.Path]::GetRelativePath($Root, $_.FullName).Replace('\','/')
+        $Hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName).Hash
+        "$Rel`t$Hash"
+    } | Sort-Object
+    $Payload = [string]::Join("`n", $Rows)
+    $Bytes = [Text.Encoding]::UTF8.GetBytes($Payload)
+    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($Bytes))
+}
+
+$FileExpected = [ordered]@{
+    'paper\iclr2027_candidate_c1_r1\main.tex' = 'C5496925B2F6494E3FF180FB950717F2D82EFD2FBE0495BC8650212985AC2F88'
+    'paper\iclr2027_candidate_c1_r1\main.pdf' = '5916B63AD9AD7AB792B339419E3DB8F537A087F62685FDBDCA393B5DCE14F568'
+    'paper\master_r3\main.tex' = 'C5496925B2F6494E3FF180FB950717F2D82EFD2FBE0495BC8650212985AC2F88'
+    'paper\master_r3\main.pdf' = '762130D40DE834463866C12A58ECCE18267B08B425239C37B9625C6C7EF93492'
+    'literature\references.bib' = 'B2E428B79BC5E8C6F2984BFE747E7583DE0DDAA787A3C3C7B865097DF8CC0B37'
+    'strategy\plm_4b_proof_complete_r1\PROOF_OBLIGATION_MATRIX.md' = 'EE89058166F56E570E4F5119A875C4F5BB3BDA160823A465E4F75BCF719B28F4'
+    'strategy\plm_4b_proof_complete_r1\FINAL_DECISION.md' = 'CF544C3562D889432C00D7134C5477AA208DF3F1DD24DA264C532C864A005E86'
+    'strategy\plm_4b_proof_complete_r1\PROTOCOL.md' = '9C64A5AD8A5893AF7BFDAF83F046E76FFB1074267301DD586A9D3E2E5A6CD1EF'
+    'strategy\plm_4b_proof_complete_r1\AUTHORITY_AND_PROTECTED_HASHES.md' = 'F2156E4F749626EBBEBBF156A1986C8903EB080C22950B849CDA0A26D89F5858'
+    'strategy\plm_4b_proof_complete_r1\PROOF_COMPLETENESS_STANDARD.md' = 'A2462B98ADD90AFC0BDF15F1FB302AFA40616D7BBA78BC5BFAC8AF8B89BE9B37'
+    'strategy\plm_4b_proof_complete_r1\PROOF_OBLIGATION_SCHEMA.md' = '9AE9A6781D59F26C91E21B56DB2947FF0D3ACFF29BA39C857FE10764382A6447'
+    'strategy\plm_4b_proof_complete_r1\SOURCE_INTEGRITY_RULES.md' = 'CE1E1E91C5220976E779C8C415949812724E268D6E29AED50CEDC7C15CFBC873'
+    'strategy\plm_4b_proof_complete_r1\IMPORT_AND_CITATION_RULES.md' = '3800054BDE095F47F2D6F351F2891AABF834281B3C7524086DE49CE6358B3AA0'
+    'strategy\plm_4b_proof_complete_r1\FATAL_GATES.md' = '8F2ADF4FF82203856BDE1C4933AF3F9BE28D69D05F5C3E9F3187D4D7E1CFD047'
+    'strategy\plm_4b_proof_complete_r1\TERMINAL_RULES.md' = '1052DD2F4FFFED719AE6E371DE4CD2406D9695D35B85D13D6A9834B3FFFAD4C8'
+    'strategy\plm_4b_q1_global_upper_k3_r1\FINAL_RECLASSIFICATION.md' = '36D579583366FA48EFD93313632DF025E3F5496C4E39128B0898E728EF249477'
+    'theory\plm_4b_q1_global_upper_k3_r1\Q1_GLOBAL_UPPER_THEOREM.md' = '2796401EF1FA42A29E032BBAE8097C8177AA6FE76529207B2FC1A7D40158D44C'
+    'strategy\plm_4b_scope_k5\FINAL_DECISION.md' = '55E021D2DF80FFB2557538CBFA063E0C5C4F6A2F9982DD30D6215ACC91B55DBB'
+    'theory\plm_4b_scope_k5\INTERIOR_SLACK_FEASIBILITY.md' = 'F6A537D8E1AE31216E4BF8885976F3ED4EABD2F7B3DF5F3108CACAF5D7F80362'
+    'strategy\plm_4b_p_interior_k6\FINAL_DECISION.md' = '86AFC975C61B7DCC9880D47D3A272D4500BE402D25C6362D0993DAC0AA4CD218'
+    'theory\plm_4b_p_interior_k6\INTERIOR_PARAMETRIC_LOWER.md' = '85BB87B7AF833F2C0E19F420EF9ABD87B8A892AEE9B0D4F840F418DB640C25D0'
+    'strategy\plm_4b_o_interior_k7\FINAL_DECISION.md' = 'A654D46B478BDDD30A37EB1EF39C959665F157F804922C238232751497FB9368'
+    'strategy\plm_4b_inherited_core_k8\FINAL_DECISION.md' = '6606DD057A93AC0B8F34B7BDF146C5F814E8C43168B4B23DD9AA1499F55C1489'
+    'theory\plm_4b_inherited_core_k8\RESULT.md' = '6221DABEAFEFBF1BDFD2914251E0375C2583959828AE413AF5D4F3F1ABF454EF'
+    'theory\plm_4b_inherited_core_k8\MINIMAL_REMAINING_OBLIGATIONS.md' = 'C70E5FD94A5347092C439CD6F1579D69C3153B28BCF8E607E1FFC65CFA693F58'
+    'strategy\plm_4b_ab_native_k9\PROTOCOL.md' = 'E91DC7070D0223977C9F3A8B1EC20258B4809CC4A473F72C3E15089382EA62B0'
+    'theory\plm_4b_ab_native_k9\RESULT.md' = 'A3A09027174084C1191903CFD5D4E5E733F47E7694F76C785001A1A6D4079477'
+    'theory\plm_4b_ab_native_k9\PROOF_AUDIT.md' = 'E17C6CB56B4AD220C37D29EF4026AA0AB0EF2534AB774519718A2999F62C0339'
+    'strategy\plm_4b_common_stochastic_k10\PROTOCOL.md' = '2DF66FE0DB506176373558D2A2E6D920620F62479DAB0D3FF63F84E4F50C5E65'
+    'validation\plm_4b_common_stochastic_k10\ARTIFACT_MANIFEST.md' = '6DBB1F1837A9236D513667EB9D4DA9DF1AB54F5B93D30B4E0741F4971F03C806'
+    'theory\plm_4b_common_stochastic_k10\RESULT.md' = '18CC5C203004A6824CADB32502DBF07E985975E9ABDF0627D57D5C4E3641ED6E'
+    'theory\plm_4b_common_stochastic_k10\PROOF_AUDIT.md' = 'DE8962657622ABA9E381BB3A6DDD549B5E3F2E7C5E1C96E226C5B6177885B8D6'
+    'strategy\plm_4b_stratified_headline_k11\FINAL_DECISION.md' = '016AE3A2B2BC3195E89EFBE88ACABA4A094AE6A7CCAE8DE6D321B1784D15B7E5'
+    'strategy\plm_4b_stratified_headline_k11\HEADLINE_STORY.md' = '09037072F1290E4A00455B7E10F0F424515B42D86FE10D9570E263EACB91A712'
+    'theory\plm_4b_stratified_headline_k11\STRATIFIED_MAIN_THEOREM.md' = '0E72E2FEFEB1DD112DEF455ED9B839B1375819170C25DF9D2A9370251F90DD70'
+    'theory\plm_4b_stratified_headline_k11\INTERIOR_UPPER_IMPORT.md' = '750E142DB45FD875D5CE6D0AA4EC92DF7FB5955B40F09206FF007427AF0B0754'
+    'theory\plm_4b_stratified_headline_k11\INTERIOR_LOWER_ASSEMBLY.md' = 'C55EC7CA9E11298A27452A73D0206B89BA21AFFB748B51BAC0A7FA26A9824256'
+    'theory\plm_4b_stratified_headline_k11\BOUNDARY_PHASE_THEOREM.md' = 'E3D12B44F3E73973C53BC5AC2BD652E04A04CC50D7988B3BA3A9C9AA0926DB2A'
+    'theory\plm_4b_stratified_headline_k11\PROOF_AUDIT.md' = 'EDBC1FD4AFB374D90959C2C3E12B19C3A40794BE260C0DE4558D54B4584FDFC3'
+    'literature\plm_4b_stratified_headline_k11\FULL_HEADLINE_COLLISION_MATRIX.md' = '3167115C79BA99319B2D84D037ED7799EAA0CA653CB6C6787169FB4DC7FE2F84'
+    'literature\plm_4b_stratified_headline_k11\NOVELTY_AUDIT.md' = '86E38DD9C84EAFA237C8F556BCDE7F2CD99F67E3DCFC504ACF78BF5480EEE081'
+}
+
+foreach ($Rel in $FileExpected.Keys) {
+    $Actual = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $RepoRoot $Rel)).Hash
+    if ($Actual -ne $FileExpected[$Rel]) { throw "HASH_MISMATCH $Rel expected=$($FileExpected[$Rel]) actual=$Actual" }
+    Write-Output "PASS $Rel $Actual"
+}
+
+$CandidateRoot = Join-Path $RepoRoot 'paper\iclr2027_candidate_c1_r1'
+$MasterRoot = Join-Path $RepoRoot 'paper\master_r3'
+$CandidateFiles = @(Get-ChildItem -LiteralPath $CandidateRoot -Recurse -File)
+$MasterFiles = @(Get-ChildItem -LiteralPath $MasterRoot -Recurse -File)
+if ($CandidateFiles.Count -ne 40) { throw "CANDIDATE_FILE_COUNT_MISMATCH $($CandidateFiles.Count)" }
+if ($MasterFiles.Count -ne 29) { throw "MASTER_FILE_COUNT_MISMATCH $($MasterFiles.Count)" }
+$Freeze = [DateTimeOffset]::Parse('2026-08-24T02:36:20.6815864+08:00')
+foreach ($File in @($CandidateFiles + $MasterFiles)) {
+    if ([DateTimeOffset]$File.LastWriteTime -ge $Freeze) { throw "POST_FREEZE_PROTECTED_WRITE $($File.FullName) $($File.LastWriteTime.ToString('o'))" }
+}
+$CandidateBundle = Get-BundleHash $CandidateRoot
+$MasterBundle = Get-BundleHash $MasterRoot
+if ($CandidateBundle -ne '056DB91A2ED2D72A853AC65E92C4FB6A29FF615EB121F08FBF404F59573EE213') { throw "H0_CANDIDATE_BUNDLE_MISMATCH $CandidateBundle" }
+if ($MasterBundle -ne 'C49DFC5C81D08F683FA8BB5EEAAC9A85DD758E3DF509F8B18DBAF0ACB55EEF61') { throw "H0_MASTER_BUNDLE_MISMATCH $MasterBundle" }
+Write-Output 'PASS candidate-file-count 40; no post-freeze write'
+Write-Output 'PASS master-file-count 29; no post-freeze write'
+Write-Output "PASS H0-normalized-candidate-bundle $CandidateBundle"
+Write-Output "PASS H0-normalized-master-bundle $MasterBundle"
+Write-Output 'INFO controlling R1 legacy bundle anchors remain recorded as 3A6F...C232E and 455746...9003; their historical serializer differs from this explicit H0 normalized serializer.'

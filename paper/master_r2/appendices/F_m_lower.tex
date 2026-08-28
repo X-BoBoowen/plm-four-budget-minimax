@@ -1,0 +1,15 @@
+\section{Common-stochastic lower bound}
+\label{app:m}
+
+Let \(w=s\wedge t\), \(\gamma=m_\rho w/4\), \(\eta=w/256\), and use a Walsh dictionary large enough for the signed-mixture bound at scale \(Nw^2\).  The public propensity pair is \(\{\pm\gamma\phi_j\}\); the public outcome class is \(\{0\}\cup\{\pm\eta\phi_j\}\).  Label zero has \(\beta_0=0\), \(\mu=z\eta\); label one has
+\[
+\beta_1=\Delta=\frac{\gamma\eta}{v_-+\gamma^2},\qquad \mu=0,
+\]
+with common \(\pi=z\gamma\).  Approximation error is zero in both labels.  The finite class sizes and amplitudes independently certify stochastic budgets \(s\) and \(t\).  The exact mixture calculation and bounded-channel membership give
+\[
+\risk\ge
+\min\left\{\frac{m_\rho}{8192(v_-+m_\rho^2/16)},\frac{c_{q,\rho}}4\right\}(s\wedge t)^2
+=c_{M,\rho}M.
+\]
+Thus \(M\) is not inferred from a product formula; it has a zero-approximation native witness.
+

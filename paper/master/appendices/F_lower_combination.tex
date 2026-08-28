@@ -1,0 +1,44 @@
+\section{Inherited lower terms and lower-bound combination}
+\label{app:source-lower}
+
+The lower bound for
+\(q_n+(a+s^2)(b+t^2)+(s\wedge t)^2\) is the source theorem of
+\citet{gu2026tamingbiases}.  We use it as a theorem-level dependency rather
+than reproducing its multi-family proof.  Its experiment has the same PLM
+law, boundedness, overlap/residual-variance condition, class-pair order, four
+budgets, and expected absolute target loss.  Finite hard families used by
+that theorem are M1, so restricting the estimator class to Borel M1
+estimators cannot invalidate its lower bound.
+
+For traceability, define
+\begin{equation}
+ R_0=q_n+(a+s^2)(b+t^2)+(s\wedge t)^2.
+\end{equation}
+The imported statement is: there exists a fixed \(c_0>0\) such that
+\begin{equation}
+ \mM(n,(a,s),(b,t))\ge c_0R_0
+ \label{eq:anchored-lower-app}
+\end{equation}
+for every \(n\ge1\) and every legal budget tuple.  We do not attribute the
+oriented terms to that source.  Sections~\ref{app:lower-o} and
+\ref{app:lower-p} prove them with separate class pairs.  Thus the imported
+dependency is precisely \eqref{eq:anchored-lower-app}; all additional lower
+claims are proved below.
+
+\subsection{Legal max-to-sum combination}
+
+The imported anchored lower, Theorems~\ref{thm:o-lower} and
+\ref{thm:p-lower}, and the parametric term all lower-bound the same minimax
+number \(\mM\), after its outer supremum over admissible class--law pairs.
+If their fixed constants are bounded below by \(c_* >0\), then
+\begin{align}
+ \mM
+ &\ge c_*\max\{\qrate+\TermA\TermB+\TermM,\TermO,\TermP\}\notag\\
+ &\ge \frac{c_*}{3}
+   \{\qrate+\TermA\TermB+\TermM+\TermO+\TermP\}.
+ \label{eq:lower-combination-app}
+\end{align}
+The second inequality is the elementary bound
+\(x_1+x_2+x_3\le3\max_j x_j\) for nonnegative numbers.  It combines
+conclusions about one outer-supremum minimax value; it does not add samples,
+priors, or Bayes risks belonging to different experiments.

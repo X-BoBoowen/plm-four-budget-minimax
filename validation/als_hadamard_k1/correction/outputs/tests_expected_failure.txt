@@ -1,0 +1,10 @@
+ALS-HADAMARD-K1-R1 independent-certificate TDD record
+Command: bundled-python -B -m unittest validation.als_hadamard_k1.correction.tests.test_exact_certificate -v
+Exit: 1 (expected before independent implementation)
+
+Observed failure:
+ModuleNotFoundError: No module named
+'validation.als_hadamard_k1.correction.src.independent_exact'
+
+The failure occurred because the independently planned Hessian/normal-equation
+module did not exist. No original K1 implementation was imported or invoked.

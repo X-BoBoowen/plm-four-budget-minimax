@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2026_conference,times}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{url}
+\input{macros.tex}
+
+\title{When Cross-Nuisance Interactions Saturate in Black-Box Partially Linear Estimation}
+
+\author{Anonymous Authors}
+
+% Anonymous master: do not enable \iclrfinalcopy.
+\begin{document}
+\maketitle
+\lhead{Under review as a conference paper at ICLR 2027}
+
+\begin{abstract}
+Black-box nuisance classes can be inaccurate because they approximate the
+truth poorly or because they are statistically hard to learn, and collapsing
+these effects into one radius hides directional interactions.  We give a
+matching minimax characterization for a bounded partially linear model under
+the M1 measurable-class convention, with known public outcome budgets
+\((a,s)\) and propensity budgets \((b,t)\), where the
+first coordinate measures approximation and the second localized stochastic
+capacity.  Under an explicit measurable-separability convention, the
+expected absolute-error rate is
+\(n^{-1/2}+(a+s^2)(b+t^2)+(s\wedge t)^2+t(a\wedge t)+s(b\wedge s)\).
+The last two terms show that approximation is exposed only up to the opposing
+nuisance's stochastic capacity: a product regime becomes a saturated
+quadratic regime at \(a=t\) or \(b=s\).  Two independent finite Walsh fuzzy
+families prove necessity; the propensity-approximation orientation requires a
+separate residual-variance contraction and is not a symmetry corollary.  A
+public two-route estimator, with localized calibration, explicit fallback,
+and Borel approximate optimization, attains the same rate.  The result turns
+a nonmatching four-budget bracket into a phase diagram while preserving the
+native black-box input model.
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_problem_setup}
+\input{sections/03_main_characterization}
+\input{sections/04_capacity_mechanisms}
+\input{sections/05_matching_upper}
+\input{sections/06_related_work}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+
+\subsubsection*{AI use statement}
+Generative AI tools assisted with English drafting, LaTeX organization,
+analytic figure code, and consistency checks.  The authors verified all
+assumptions, theorem statements, algebra, proof steps, citations, and source
+attributions and remain responsible for the manuscript.  No generated data,
+empirical result, or unverified citation is presented as evidence.
+
+\subsubsection*{Reproducibility statement}
+This is a theoretical paper.  The complete model and quantifiers appear in
+Appendix~\ref{app:setup}; all new lower and upper proofs appear in
+Appendices~\ref{app:lower-o}--\ref{app:upper-r}; exact constants,
+measurability, and a reproduction checklist appear in
+Appendix~\ref{app:reproducibility}.  Figure~\ref{fig:capacity} is generated
+from the analytic rate formulas by the included source script.
+
+\bibliography{references}
+\bibliographystyle{iclr2026_conference}
+
+\appendix
+\input{appendices/A_notation_m1_quantifiers}
+\input{appendices/B_main_theorem_assembly}
+\input{appendices/C_complete_upper}
+\input{appendices/D_outcome_orientation_lower}
+\input{appendices/E_propensity_orientation_lower}
+\input{appendices/F_lower_combination}
+\input{appendices/G_rate_algebra}
+\input{appendices/H_thickening_and_regimes}
+\input{appendices/I_proof_and_boundary_audits}
+
+\end{document}

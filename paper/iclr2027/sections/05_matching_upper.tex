@@ -1,0 +1,136 @@
+\section{Supporting upper closure via attributed O/R editing}
+\label{sec:upper}
+
+This section supplies the supporting upper half of
+Theorem~\ref{thm:main} by adapting the O/R editing architecture of
+\citet{gu2026optimalblackbox}; no priority is claimed for that architecture.
+Its role is to close the rate against the new native lower mechanisms.  The
+resulting data-defined M1 estimator's only non-data inputs are the public class
+representations, the declared budgets, \(n\), and the fixed regularity tuple.
+It never receives \(\mu_0,\pi_0\), a realized nuisance error, a near-best
+approximant, or a candidate risk.
+
+\subsection{Fixed constants, initial fits, and routing}
+
+Appendix~\ref{app:constants} gives an acyclic symbolic constant graph.  Its
+nodes determine \(C_{\rm rad},K_d,K_\lambda,K_{\rm exp}\), and
+\(\eta>0\).  Put
+\begin{equation}
+ h_n=\sqrt{\log(en)/n},\quad
+ \bar s=C_{\rm rad}(s\vee h_n),\quad
+ \bar t=C_{\rm rad}(t\vee h_n),\quad
+ \rho_n=n^{-6},\quad\tau_n=n^{-12},
+ \label{eq:repaired-radii}
+\end{equation}
+and
+\begin{align}
+ d_\pi&=\min\{2B_0,K_d(y+\bar s+\rho_n)\},\\
+ d_{\rm all}&=\min\{6B_0,K_d(x+y+\bar t+\rho_n)\},\\
+ \lambda_O&=K_\lambda(\bar s/d_\pi)^2,
+ &\lambda_R&=K_\lambda(\bar t/d_{\rm all})^2.
+ \label{eq:tunings}
+\end{align}
+On \(\cD_2\), select \(\tau_n\)-approximate empirical square-loss
+minimizers \((\widehat\bet_0,\widehat\mu)\in[-3,3]\times\cG_\mu\) for
+\(Y-\bet T-g(X)\) and \(\widehat\pi\in\cG_\pi\) for \(T-g(X)\).
+
+The branch rule is public and deterministic:
+\begin{equation}
+ \begin{cases}
+  \text{run O},&x\le y\text{ and }\bar s\le\eta,\\
+  \text{run R},&y<x\text{ and }\bar t\le\eta,\\
+  \text{output }0,&\text{otherwise}.
+ \end{cases}
+ \label{eq:selector}
+\end{equation}
+Ties route to O.  The final scalar is clipped to \([-3,3]\).
+
+\subsection{The O program}
+
+On the first half, set
+\begin{equation}
+ \widetilde D_O=
+ \left\{\Pone T(T-\widehat\pi)\right\}\vee(v_-/2),
+ \qquad
+ \widetilde a_i=\frac{T_i-\widehat\pi(X_i)}{\widetilde D_O}.
+\end{equation}
+For \(a\in\bR^n\), define
+\begin{align}
+ Q(a,\widetilde a)&=\Pone(a-\widetilde a)^2,\\
+ H_\mu(a)&=\sup_{f\in\diff{\cG_\mu}}
+ \{|\Pone f a|-\Pone f^2\}
+\end{align}
+on the normalization hyperplane \(\Pone(Ta)=1\), and set it to
+\(+\infty\) off that hyperplane.  Select the first rationally parameterized
+\(\tau_n\)-minimizer of
+\begin{equation}
+ \lambda_OQ(a,\widetilde a)+H_\mu(a),
+ \qquad
+ \widehat\bet_O=\Pone(Y-\widehat\mu)\widehat a.
+ \label{eq:o-program}
+\end{equation}
+The normalization is not cosmetic: without it the scalar direction in the
+original adversarial objective is unbounded.  If every \(T_i=0\), the branch
+returns zero.
+
+\subsection{The R program}
+
+Let \(\widetilde m_i=\widehat\bet_0\widehat\pi(X_i)+\widehat\mu(X_i)\) and
+\begin{equation}
+ H_\pi(m)=\sup_{f\in\diff{\cG_\pi}}
+ \left\{|\Ptwo Yf-\Pone mf|-\Pone f^2\right\}.
+\end{equation}
+Select a rational \(\tau_n\)-minimizer of
+\begin{equation}
+ \lambda_R\Pone(m-\widetilde m)^2+H_\pi(m).
+ \label{eq:r-program}
+\end{equation}
+Writing the selected vector as \(\widehat m\), output
+\begin{equation}
+ \widehat\bet_R=
+ \frac{\Pone(Y-\widehat m)(T-\widehat\pi)}
+ {(v_-/2)\vee\Pone(T-\widehat\pi)^2}.
+ \label{eq:r-output}
+\end{equation}
+The two-sample definition makes \(\widehat m\) conditionally independent of
+the first-half treatments and outcomes after conditioning on
+\(\cD_2,X_{1:n}\).
+
+\begin{theorem}[Global M1 upper bound]
+\label{thm:upper}
+The estimator \eqref{eq:selector}--\eqref{eq:r-output} is Borel and, for
+every fixed public M1 class pair,
+\begin{equation}
+ \sup_{P\in\cP_{\rm M1}(a,s,b,t)}
+ \bE_P|\widehat\bet-\bet(P)|
+ \le C_U\{\qrate+\RateX\}.
+ \label{eq:global-upper}
+\end{equation}
+One admissible symbolic choice is
+\(C_U=48(2K_{\rm exp}+12K_\eta^2)\).
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+On an O-safe cell, Theorem~\ref{thm:o-oracle} in
+Appendix~\ref{app:upper-o} yields
+\(\bE|\widehat\bet_O-\bet_0|\le K_{\rm exp}(\qrate+\Tmu)\).
+On an R-safe cell, Theorem~\ref{thm:r-oracle} yields the corresponding
+\(K_{\rm exp}(\qrate+\Tpi)\) bound.  Lemma~\ref{lem:selector} proves that
+the public rule selects a target at most \(2W\), and
+Lemma~\ref{lem:envelope} gives \(W\le24\RateX\).  On unsafe cells,
+Lemma~\ref{lem:fallback} shows that the clipped zero loss is bounded by a
+fixed multiple of \(\qrate+\RateX\).  Appendix~\ref{app:measurability}
+constructs every approximate minimizer as a Borel sample map.  Combining
+these four statements proves \eqref{eq:global-upper}.
+
+\begin{lemma}[Public selector]
+\label{lem:selector}
+If \(x\le y\), then \(\Tmu\le2\Tpi\); if \(y<x\), then
+\(\Tpi\le2\Tmu\).  Hence the selected target is at most \(2W\).
+\end{lemma}
+\begin{proof}
+For \(x\le y\), \(a\le x\) gives
+\(\Tmu=ay+x^2\le2xy\), whereas
+\(\Tpi=bx+y^2\ge y^2\ge xy\).  The second cell follows from
+\(b\le y\): \(\Tpi\le2xy\) and \(\Tmu\ge x^2>xy\).
+\end{proof}

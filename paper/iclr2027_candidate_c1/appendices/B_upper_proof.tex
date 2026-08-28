@@ -1,0 +1,47 @@
+\section{Proof of the global upper bound}
+\label{app:upper}
+
+We record the exact assembly around the two certified one-sided oracle inequalities.  Put \(x=a+s\), \(y=b+t\),
+\[
+T_\mu=ay+x^2,\quad T_\pi=bx+y^2,\quad W=T_\mu\wedge T_\pi,
+\]
+and let \(h_n\) be the fixed public critical radius used by the branch lemmas.  The branch theorems provide Borel maps \(f_{O,\Gamma}\) and \(f_{R,\Gamma}\) and constants \(C_O,C_R,\eta>0\), depending only on \(\rho\), such that
+\[
+ \sup_{P\in\cP(\Gamma)}\E_P\abs{f_{O,\Gamma}-\beta(P)}\le C_O(q+T_\mu)
+\]
+on \(x\le y\) and \(c_{\rm rad}(s\vee h_n)\le\eta\), and
+\[
+ \sup_{P\in\cP(\Gamma)}\E_P\abs{f_{R,\Gamma}-\beta(P)}\le C_R(q+T_\pi)
+\]
+on \(y<x\) and \(c_{\rm rad}(t\vee h_n)\le\eta\).  These branch statements are established by sample-split approximate empirical minimization, a one-sided orthogonal score, bounded empirical-process control, and denominator clipping.  Their population near-best approximants appear only in analysis.
+
+Define public indicators
+\[
+I_O=\ind\{x\le y,\ c_{\rm rad}(s\vee h_n)\le\eta\},\quad
+I_R=\ind\{y<x,\ c_{\rm rad}(t\vee h_n)\le\eta\}.
+\]
+The pre-clipped rule \(g_\Gamma=I_Of_{O,\Gamma}+I_Rf_{R,\Gamma}\) is Borel and equals zero when neither branch is safe.  Projection onto \([-3,3]\) cannot increase loss.
+
+\begin{lemma}[Selector and rate algebra]
+\label{lem:selector}
+For all budgets in \([0,1]^4\), the selected safe branch satisfies
+\[
+ T_{\rm selected}\le2W\le48X.
+\]
+\end{lemma}
+\begin{proof}
+If \(x\le y\), then \(ay\le xy\), \(x^2\le xy\), so \(T_\mu\le2xy\); also \(T_\pi\ge y^2\ge xy\), hence \(T_\mu\le2T_\pi\).  The case \(y<x\) is symmetric.  Let \(V=\min\{A,xy,T_\mu,T_\pi\}\).  Direct candidate checks give \(V\le W\le4V\) and \(X/5\le V\le6X\).  The six exhaustive order cells \((a\gtreqless t,b\gtreqless s)\), splitting ties by \(a\gtreqless b\) or \(s\gtreqless t\), give the last upper inequality without division.  Thus \(T_{\rm selected}\le2W\le48X\).
+\end{proof}
+
+On a safe cell, Lemma~\ref{lem:selector} and the branch inequality give risk at most
+\[
+48\max(C_O,C_R)(q+X).
+\]
+On an unsafe outcome cell, \(c_{\rm rad}(s\vee h_n)>\eta\); on the corresponding orientation the max-radius partition implies \(q+X\ge(\eta/c_{\rm rad})^2/4\).  The same holds with \(t\) in the mirror cell.  Because the clipped zero rule has loss at most \(3\), both fallback cells are bounded by \(12(c_{\rm rad}/\eta)^2(q+X)\).  Taking the maximum of these constants proves the fixed-\(\Gamma\) claim.
+
+Finally,
+\[
+\inf_{\delta_\Gamma\ {m Borel}}\sup_{P\in\cP(\Gamma)}\E_P\abs{\delta_\Gamma-\beta(P)}
+\le \sup_{P\in\cP(\Gamma)}\E_P\abs{\widehat\beta_\Gamma-\beta(P)}.
+\]
+The right-hand side is uniform over legal \(\Gamma\); taking \(\sup_\Gamma\) proves Proposition~\ref{prop:upper}.  This is a quantifier lift, not a \(\sup/\inf\) exchange.

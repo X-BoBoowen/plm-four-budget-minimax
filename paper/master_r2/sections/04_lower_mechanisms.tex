@@ -1,0 +1,41 @@
+\section{Lower bounds: five non-additive witnesses}
+\label{sec:lower}
+
+The lower proof deliberately does not seek one experiment carrying all terms.  Each proposition supplies a legal public pair for the same outer supremum in \eqref{eq:risk}; their maximum is then converted to the desired sum.
+
+\begin{proposition}[Parametric and propensity-oriented witnesses]
+\label{prop:qp}
+For every strict-interior \(\rho\), all \(n\), and all budgets,
+\[
+ \risk\ge c_{q,\rho}\qrate,
+ \qquad
+ \risk\ge c_{P,\rho}\,s(b\wedgeop s).
+\]
+\end{proposition}
+
+\begin{proposition}[Outcome-oriented witness]
+\label{prop:o}
+Under the same quantifiers,
+\[
+ \risk\ge c_{O,\rho}\,t(a\wedgeop t).
+\]
+\end{proposition}
+
+\begin{proposition}[Approximation-product witness]
+\label{prop:ab}
+Under the same quantifiers,
+\[
+ \risk\ge c_{ab,\rho}\,ab.
+\]
+\end{proposition}
+
+\begin{proposition}[Common-stochastic witness]
+\label{prop:m}
+Under the same quantifiers,
+\[
+ \risk\ge c_{M,\rho}(s\wedgeop t)^2.
+\]
+\end{proposition}
+
+The four interaction constructions use finite Walsh dictionaries with \(p\) exponential in \(2n\) times the relevant squared budget.  This is permitted because the risk is structure-agnostic over public pairs; the learner is given each finite dictionary.  Signed-mixture second moments keep the two labels close, while compensating changes in \(\beta,\pi_0,\mu_0\) create the target separation.  Every construction separately certifies optimal target separation, public-class access, approximation budgets, localized-complexity budgets, bounded envelopes, exact residual variance, and expected-\(L_1\) testing loss.  Appendices~\ref{app:qp}--\ref{app:m} record the constructions and constants.
+

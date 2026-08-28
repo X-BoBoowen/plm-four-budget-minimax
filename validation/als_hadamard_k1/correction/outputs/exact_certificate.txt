@@ -1,0 +1,35 @@
+ALS-HADAMARD-K1-R1 independent exact certificate
+Route: raw CP differential -> scaled Hessian -> ordered implicit normal equations
+Original K1 implementation imported: no
+
+dimensions={'b': 4, 'L': 4, 'ell': 2, 'r': 16, 'k': 32, 'mode_dimension': 512, 'parameter_dimension': 1536}
+walsh_values=(-1/2, 1/2)
+scaled_hessian_diagonal=(64, 16, 16)
+hessian_diagonal_residual=0
+hessian_symmetry_residual=0
+standard_basis_checked=1536
+idempotence_residual=0
+trace=256
+tangent_count=256
+tangent_fixed_residual=0
+tangent_unique_qr_pivots=true
+normal_count=1280
+normal_killed_residual=0
+normal_unique_coordinate_pivots=true
+p_input_basis_killed=512
+direct_sum_dimension=1536
+rank=256
+nullity=1280
+range_equals_tangent=true
+kernel_equals_normal_complement=true
+minimal_polynomial=x(x-1)
+extra_jordan_chain=false
+cross_block_q_residual=0
+cross_block_r_residual=0
+missing_joint_linear_residual=0
+sequential_order_audited=true
+
+Every equality above was produced with exact integer/Fraction arithmetic. The
+rank/nullity result uses the explicit 256-vector tangent basis and 1280-vector
+complementary killed basis, whose distinct raw-coordinate pivots form a direct
+sum of dimension 1536. It is not inferred from floating eigenvalues.

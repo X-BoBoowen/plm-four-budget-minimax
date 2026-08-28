@@ -1,0 +1,18 @@
+\section{Outcome-oriented lower bound}
+\label{app:o}
+
+Let \(w=a\wedge t\), \(\gamma=(m_\rho/4)t\), and \(\eta=w/256\).  Use a Walsh dictionary of size \(p=\lceil\exp(64Nt^2)\rceil\) and a common propensity \(\pi=z\gamma\).  Label zero takes \(\beta_0=0\) and \(\mu=z\eta\); label one takes
+\[
+\beta_1=\Delta=\frac{\gamma\eta}{v_-+\gamma^2},qquad \mu=0.
+\]
+The denominator makes the treatment--outcome first moment agree to the order required by the signed-mixture calculation.  Both labels use the same bounded three-point outcome channel and treatment-residual variance \(v_-\).  The outcome approximation is at most \(a\); the propensity public dictionary has all-radii budget at most \(t\); unused budgets are upper bounds and therefore do not obstruct membership.  The exact mixture second moment is at most the value giving total variation \(1/2\).  Since \(t\le1\),
+\[
+\frac{\Delta}{8}
+\ge \frac{m_\rho}{8192(v_-+m_\rho^2/16)}t(a\wedge t).
+\]
+Combining with the same parametric all-\(n\) cap gives
+\[
+c_{O,\rho}=\min\left\{\frac{m_\rho}{8192(v_-+m_\rho^2/16)},\frac{3d_\rho}{32}\right\}.
+\]
+All five certificates---model membership, both budget types, observation distance, target separation, and all-\(n\) scaling---are independent; failure to find another witness is not used as evidence.
+

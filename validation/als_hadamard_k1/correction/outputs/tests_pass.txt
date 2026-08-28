@@ -1,0 +1,13 @@
+test_every_standard_basis_vector_satisfies_exact_idempotence ... ok
+test_explicit_normal_complement_is_killed_and_independent ... ok
+test_explicit_tangent_basis_is_fixed_and_independent ... ok
+test_hostile_cross_block_missing_and_order_vectors_are_covered ... ok
+test_rank_nullity_range_kernel_and_minimal_polynomial_are_exact ... ok
+test_raw_walsh_and_hessian_blocks_match_hand_derived_values ... ok
+
+Ran 6 tests in 1.933s
+
+OK
+
+Command: bundled-python -B -m unittest validation.als_hadamard_k1.correction.tests.test_exact_certificate -v
+Arithmetic: exact integers and fractions.Fraction; no floating eigensolver or finite difference.

@@ -1,0 +1,131 @@
+\section{Why the oriented terms are necessary}
+\label{sec:mechanisms}
+
+We isolate the two orientation-specific mechanisms with finite Walsh
+dictionaries.  Their testing step belongs to the fuzzy-hypothesis minimax
+line \citep{robins2009semiparametric}; the native class-pair certificates are
+specific to the present experiment.  The constructions use the same centered binary-channel
+identity, but their public classes, approximated nuisance, and variance
+certificates differ.  This distinction rules out deriving P by a formal
+rename of O.
+
+\subsection{A master centered-channel calculation}
+
+Let \(N=2n\), let \(\phi_1,\ldots,\phi_p\) be orthonormal mean-zero dyadic
+Walsh characters, and draw one latent \((J,\Sigma)\) uniformly from
+\([p]\times\{-1,1\}\) for the entire sample.  For \(|\Delta|<1\), define
+\begin{equation}
+ Q_\Delta(t,y\mid x)=\frac{1+\Delta ty}{4}
+\end{equation}
+and, for coefficients \((c,d)\),
+\begin{equation}
+ P_{c,d;j,\sigma}(t,y\mid x)
+ =\frac{1+\Delta ty+\sigma\phi_j(x)(ct+dy)}4.
+ \label{eq:centered-channel}
+\end{equation}
+Whenever the four masses in \eqref{eq:centered-channel} are nonnegative,
+direct summation gives the exact kernel
+\begin{equation}
+ K_\Delta((c,d),(c',d'))
+ =\frac{cc'+dd'-\Delta(cd'+dc')}{1-\Delta^2}.
+ \label{eq:kernel}
+\end{equation}
+If a fuzzy label has self-kernel \(K_z\), its uniform mixture \(M_z^N\)
+satisfies
+\begin{equation}
+ \chi^2(M_z^N,Q_\Delta^{\otimes N})
+ =\frac{H_N(K_z)-1}{p},\qquad
+ H_N(k)=\frac{(1+k)^N+(1-k)^N}{2}.
+ \label{eq:exact-chi-square}
+\end{equation}
+Appendix~\ref{app:lower} derives both identities by likelihood ratios and by
+an independent finite-Gram calculation.
+
+\subsection{Outcome-approximation/propensity-stochastic orientation}
+
+Set \(r=t\), \(u_a=a\wedge t\),
+\(\gamma=r/64\), \(\Delta=\gamma u_a\), and
+\(p=\lceil\exp(4Nr^2)\rceil\).  The public classes are
+\begin{equation}
+ \cG_\mu=\{0\},\quad
+ \cF_\mu=\{0\}\cup\{\sigma u_a\phi_j\},\qquad
+ \cF_\pi=\cG_\pi=\{\sigma\gamma\phi_j\}.
+ \label{eq:o-classes}
+\end{equation}
+Label zero has \(\bet=0\) and outcome signal
+\(\sigma u_a\phi_j\); label one has \(\bet=\Delta\) and zero outcome
+signal.  Both labels use the same propensity perturbation.  The induced
+observed \(TY\) interaction agrees, while their target coefficients differ
+by \(\Delta\).
+
+\begin{theorem}[O lower mechanism]
+\label{thm:o-lower}
+There is a universal \(c_O>0\) such that, for all legal budgets and all
+\(n\ge1\),
+\begin{equation}
+ \mM(n,(a,s),(b,t))\ge c_O\,t(a\wedge t).
+ \label{eq:o-lower}
+\end{equation}
+The claim remains valid at positively thickened budgets
+\((a,\epsilon;0,t)\) whenever
+\(0<\epsilon\le\sqrt{t(a\wedge t)}/8\).
+\end{theorem}
+
+The finite dictionary carries stochastic budget \(t\), the singleton
+outcome learner incurs approximation \(u_a\le a\), and both conditional
+variance and nonnegativity are certified independently.  The kernel norms
+obey \(K_0\le2r^2\) and \(K_1=\gamma^2\).  Equation
+\eqref{eq:exact-chi-square}, the choice of \(p\), and a separate parametric
+closure for small \(Nr^2\) give expected absolute risk at least
+\(u_at/512\).  Full constants and quantifiers appear in
+Appendix~\ref{app:lower-o}.
+
+\subsection{Propensity-approximation/outcome-stochastic orientation}
+
+Set \(r=s\), \(v_b=b\wedge s\),
+\(\eta=v_b/4\), \(\gamma=r/64\), and
+\(\Delta=\eta\gamma\).  Move the high-cardinality dictionary to the outcome
+side:
+\begin{equation}
+ \cF_\mu=\cG_\mu=\{\sigma\gamma\phi_j\},\qquad
+ \cG_\pi=\{0\},\quad
+ \cF_\pi=\{0\}\cup\{\sigma\eta\phi_j\}.
+ \label{eq:p-classes}
+\end{equation}
+Both labels share the outcome signal.  Label zero uses \(\bet=0\) and the
+propensity perturbation; label one uses \(\bet=\Delta\) and zero propensity
+signal.  The contraction \(\eta=v_b/4\) is needed to preserve the binary
+treatment residual variance.
+
+\begin{theorem}[P lower mechanism]
+\label{thm:p-lower}
+There is a universal \(c_P>0\) such that
+\begin{equation}
+ \mM(n,(a,s),(b,t))\ge c_P\,s(b\wedge s).
+ \label{eq:p-lower}
+\end{equation}
+The claim remains valid at budgets \((0,s;b,\epsilon)\) whenever
+\(0<\epsilon\le\sqrt{s(b\wedge s)}/8\).
+\end{theorem}
+
+Here the residual variance is at least \(15/16\), and both label kernels are
+at most \(r^2/8\).  The testing reduction yields risk at least
+\(v_bs/2048\).  These constants are not imported from the O construction.
+
+\subsection{Combining lower experiments without mixing priors}
+
+The anchored lower theorem of \citet{gu2026tamingbiases} supplies
+\begin{equation}
+ \mM\gtrsim \qrate+\TermA\TermB+\TermM
+ \label{eq:source-lower}
+\end{equation}
+under the same experiment and fixed assumptions.  Each of
+\eqref{eq:source-lower}, \eqref{eq:o-lower}, and \eqref{eq:p-lower}
+constrains the same scalar minimax value after its outer class-pair supremum.
+Therefore
+\begin{equation}
+ \mM\ge c\max\{\qrate+\TermA\TermB+\TermM,\TermO,\TermP\}
+ \ge\frac{c}{3}\{\qrate+\RateX\}.
+ \label{eq:combined-lower}
+\end{equation}
+No samples, priors, or Bayes risks from distinct hard experiments are added.

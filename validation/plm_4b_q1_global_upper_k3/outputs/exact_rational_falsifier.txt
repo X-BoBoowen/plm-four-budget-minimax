@@ -1,0 +1,34 @@
+PLM-4B-Q1-GLOBAL-UPPER-K3 exact-rational diagnostic
+Execution date: 2026-08-23 Asia/Shanghai
+Arithmetic: Python fractions.Fraction; no floating-point comparison
+Grid: {0,1/16,...,1}^4
+Points: 83521
+Tie points x=y: 3281
+Zero-boundary points: 17985
+
+Checked at every point:
+  T_selected <= 2 W
+  V <= W
+  W <= 4 V
+  X <= 5 V
+  V <= 6 X
+  W=0 implies T_selected=0
+  V=0 implies W=X=0
+
+Violations: 0
+
+Observed exact extrema on this finite grid:
+  max T_selected/W = 2
+    at (a,s,b,t)=(1/16,0,0,1/16)
+  max W/V = 1041/305
+    at (a,s,b,t)=(1,7/16,1,1)
+  max X/V = 4
+    at (a,s,b,t)=(0,1/16,1,1)
+  max V/X = 32/21
+    at (a,s,b,t)=(1/16,1/16,1/4,0)
+
+EVIDENCE LIMIT:
+This is a finite exact transcription/falsification diagnostic only. The zero
+violation count is not used to prove any continuum inequality. The analytic
+proofs in SELECTOR_ALGEBRA.md and V_W_X_COMPARISON.md are the certification
+evidence.

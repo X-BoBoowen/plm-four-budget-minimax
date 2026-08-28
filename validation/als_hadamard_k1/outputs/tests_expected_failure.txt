@@ -1,0 +1,12 @@
+ALS-HADAMARD-K1 test-first record
+Time: 2026-08-10T19:17+08:00
+Command: bundled-python -m unittest validation.als_hadamard_k1.tests.test_gate_a -v
+Exit: 1 (expected before implementation)
+
+Observed failure:
+ModuleNotFoundError: No module named 'validation.als_hadamard_k1.src.hadamard_k1'
+
+Scope note: two earlier launcher attempts failed because the Windows Store
+alias had no Python and the bundled runtime had no pytest. Those environment
+failures were not counted as the required implementation-level failing test.
+The standard-library unittest run above is the preregistered expected failure.

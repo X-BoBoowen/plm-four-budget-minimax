@@ -1,0 +1,86 @@
+\section{Related work and attribution boundary}
+\label{sec:related}
+
+\paragraph{Partial linearity, efficiency, and orthogonality.}
+\citet{robinson1988root} established root-\(n\) semiparametric estimation in
+the partially linear model by residualization.  Efficiency calculations for
+semiparametric estimators are organized through influence functions and
+tangent-space projections \citep{newey1994asymptoticvariance}.  Cross-fitted
+double/debiased machine learning makes Neyman-orthogonal scores compatible
+with flexible nuisance estimators and yields the classical product-of-errors
+remainder \citep{chernozhukov2018doubledebiased}; orthogonal statistical
+learning gives a broader nonasymptotic learning formulation
+\citep{foster2023orthogonal}.  These sources motivate the target and the
+baseline product intuition, not the four-budget phase law.
+
+\paragraph{Localized stochastic complexity.}
+Local Rademacher complexities and their fixed points give data-dependent
+fast-rate controls for learning problems
+\citep{bartlett2005local,koltchinskii2006local}.  The all-radii conditions in
+\eqref{eq:stochastic-budgets} use this lineage but are the public stochastic
+coordinates of the specific experiment below; a generic critical radius does
+not by itself imply either oriented lower term.
+
+\paragraph{Native four-budget experiment.}
+The statistical experiment, four public budgets, and the anchored lower terms
+in this paper come from \citet{gu2026tamingbiases}, following the PLM
+structure-agnostic question isolated by \citet{gu2025structureagnosticplm}.
+The former's Appendix A.1 gives the
+lower rate \(q_n+AB+M\) and a nonmatching upper bracket.  We retain the same
+input model and expected absolute-error minimax order.  The residual addressed
+here is the necessity of \(O=t(a\wedge t)\) and
+\(P=s(b\wedge s)\), together with a matching global closure.  We assign no
+contribution credit to the experiment, the parametric term, \(AB\), or
+\(M\).
+
+\paragraph{Editing and black-box upper bounds.}
+The O/R editing architecture is closely related to TAME
+\citep{gu2026optimalblackbox}.  That work develops branchwise oracle
+inequalities and a two-learner upper architecture.  Our upper proof adapts
+that architecture to the exact finite-sample M1 class-pair quantifiers,
+separate reference classes, public routing, and Borel approximate
+optimization.  Its role is to close the characterization, not to claim a new
+generic editing principle.  The information-theoretic contribution lies in
+the two native-interface lower families.
+
+\paragraph{Structure-agnostic functional estimation.}
+\citet{balakrishnan2023fundamentalstructureagnostic} formalizes minimax
+limits when nuisance estimates are treated as black-box inputs.
+\citet{jin2026sharpstructureagnostic} gives sharp lower bounds for general
+linear functionals under anchored nuisance-radius constraints, while
+\citet{jin2025hardnormal} isolates noise-dependent structure-agnostic
+phenomena.  Asymptotic inadmissibility within other structure-agnostic
+functional models is studied by \citet{liu2026dmlinadmissibility}.
+These results motivate fuzzy hypotheses and product-type obstructions, but
+their anchored nuisance radii are not interchangeable with the public
+localized-complexity budget in \eqref{eq:stochastic-budgets}.  Substituting a
+truth-neighborhood radius for \(t\) or \(s\) would skip the common public
+class, all-radii membership, and observational-mixture certificates.  The P
+orientation also has a directional residual-variance obligation absent from
+a word-level exchange of nuisance roles.
+
+\paragraph{Functional targeting.}
+Functional undersmoothing studies how black-box fitting should be modified
+for semiparametric targets \citep{yu2026functionalundersmoothing}.  Prediction
+learner aggregation and selection have a separate oracle-inequality lineage
+\citep{vanderlaan2007superlearner}.  Both are adjacent to the question of how
+one should choose a learner, whereas our theorem assumes the four class
+budgets are declared and proves no unknown-budget adaptation.
+
+\paragraph{Adjacent causal and linear-functional theory.}
+Automatic debiased learning estimates broad causal and structural linear
+functionals through learned Riesz representers
+\citep{chernozhukov2022automatic}.  For ATE, adding smoothness to a
+structure-agnostic neighborhood can change both optimal estimators and rates
+\citep{bonvini2024smoothstructureagnostic}; calibration can instead protect
+asymptotic normality when only one nuisance is consistently estimated
+\citep{vanderlaan2025calibrateddml}.  These interfaces and conclusions do not
+supply the known-four-budget expected-risk characterization studied here.
+
+\input{tables/prior_work}
+
+The comparison in Table~\ref{tab:prior-work} is theorem-level and bounded by
+the literature cutoff recorded with this manuscript.  It supports no
+priority or ``first'' claim.  In particular, an updated version of the
+rapidly developing 2026 black-box line could narrow the residual and must be
+rechecked before submission.

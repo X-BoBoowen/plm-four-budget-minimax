@@ -1,0 +1,39 @@
+PLM-4B-Q1-GLOBAL-UPPER-K3-R1 exact correction diagnostic
+Execution date: 2026-08-23 Asia/Shanghai
+Arithmetic: fractions.Fraction; no floating-point comparison
+
+Max-partition scan:
+  proxy C_rad = 16
+  proxy eta = 1/64
+  h values = {0,1/2048,1/32,1}
+  budget grid = {0,1/16,...,1}^4
+  points = 334084
+  partition violations = 0
+
+Radius-independent algebra scan:
+  budget points = 83521
+  algebra violations = 0
+  tie points = 3281
+  zero-boundary points = 17985
+  max T_selected/W = 2
+  max W/V = 1041/305
+  max X/V = 4
+  max V/X = 32/21
+
+Exact normalized drift proxy:
+  C_rad = 16, eta = 1/64, h = 1/2048
+  (a,s,b,t) = (0,1/512,1/512,0)
+  x=y = 1/512
+  additive bar_s = 5/512 <= eta: O-safe
+  max bar_s = 1/32 > eta: O-unsafe
+
+Safe-equality proxy:
+  C_rad max(1/1024,1/2048) = 1/64 = eta
+  verdict: eligible
+
+EVIDENCE LIMIT:
+The proxy constants and finite grids diagnose transcription and exact
+predicate behavior only. The continuum partition, fallback, envelope and
+frozen-constant drift claims are proved analytically in the theory package.
+A zero violation count is not used as a theorem.
+

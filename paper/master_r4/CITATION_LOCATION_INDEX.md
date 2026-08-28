@@ -1,0 +1,17 @@
+# Master-R4 citation location index
+
+- Bartlett--Bousquet--Mendelson (2005): Appendix B, Lemma 4, the unique
+  Type-B dependency. Field check: published Theorem 2.1, pp. 1503--1504,
+  DOI 10.1214/009053605000000282; the manuscript map uses the signed bounded
+  class, range interval [-B,B], variance argument r=sigma-squared, x=z,
+  alpha=1, and countability for measurability.
+- Robinson (1988), Chernozhukov et al. (2018), Foster--Syrgkanis (2023), and Robins et al. (2009): Section 11 context and ancestry.
+- Gu (2025), Gu--Yin--Cai--Fan (2026), and Gu (2026): Section 11 source
+  problem, the existing q+AB+M statement, closest theorem, and TAME ancestry
+  of the O/R upper architecture. The manuscript does not claim the ab or M
+  rate as new.
+- Jin--Syrgkanis (2026) and Jin--Mackey--Syrgkanis (2025): Section 11 lower-bound ancestry.
+
+The canonical bibliography is unchanged. Master-R4 makes no firstness or
+priority claim; its collision statement is explicitly limited to the recorded
+search scope.

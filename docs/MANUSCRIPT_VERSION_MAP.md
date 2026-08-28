@@ -1,0 +1,52 @@
+# Manuscript version map
+
+## Current controlling pair
+
+| Role | Source tree | PDF | SHA-256 | Meaning |
+|---|---|---|---|---|
+| Master-R10 | [`paper/master_r10/`](../paper/master_r10/) | [main.pdf](../paper/master_r10/main.pdf) | `02A2E29B82CEE800CC235BE03A72F59A19678E927BE07FE59C6D3D8C679DD3FD` | complete technical master |
+| Candidate-C8 | [`paper/iclr2027_candidate_c8/`](../paper/iclr2027_candidate_c8/) | [main.pdf](../paper/iclr2027_candidate_c8/main.pdf) | `5A6A0952BEE0EFEFC01A95B6F24763D190414ED36950C03440C99CF381651330` | current anonymous conference candidate; submission-readiness audit pending |
+
+The roles and hashes are authenticated by [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) and [SHA256SUMS.txt](../manifests/SHA256SUMS.txt). The current build audit records 42 pages for each artifact and identity-free Candidate metadata; see [BUILD_AND_VISUAL_AUDIT.md](../audit/plm_4b_c7_final_bounded_revision_r0/BUILD_AND_VISUAL_AUDIT.md).
+
+## Preserved lineage
+
+The archive retains every major manuscript tree rather than deleting superseded versions.
+
+Candidate-C1/Master-R2 preserve one documented source-byte defect that is corrected in Candidate-C1-R1/Master-R3; see the [historical TeX erratum](HISTORICAL_TEX_ERRATUM.md).
+
+| Technical generation | Anonymous/conference generation | Main change represented in public records |
+|---|---|---|
+| [`master/`](../paper/master/) | — | early technical manuscript baseline |
+| [`master_r1/`](../paper/master_r1/) | [`iclr2027/`](../paper/iclr2027/) | early conference-form lineage |
+| [`master_r2/`](../paper/master_r2/) | [`iclr2027_candidate_c1/`](../paper/iclr2027_candidate_c1/) | reconstructed earliest preserved Candidate generation in the PLM lineage |
+| [`master_r3/`](../paper/master_r3/) | [`iclr2027_candidate_c1_r1/`](../paper/iclr2027_candidate_c1_r1/) | full proof-supplement generation |
+| [`master_r4/`](../paper/master_r4/) | [`iclr2027_candidate_c2/`](../paper/iclr2027_candidate_c2/) | registered correctness corrections |
+| [`master_r5/`](../paper/master_r5/) | [`iclr2027_candidate_c3/`](../paper/iclr2027_candidate_c3/) | C2 red-team correction integration |
+| [`master_r6/`](../paper/master_r6/) | [`iclr2027_candidate_c4/`](../paper/iclr2027_candidate_c4/) | bounded positioning, definition, and reproduction revision |
+| [`master_r7/`](../paper/master_r7/) | [`iclr2027_candidate_c5/`](../paper/iclr2027_candidate_c5/) | fixed-space and sequential-M1 core repair |
+| [`master_r8/`](../paper/master_r8/) | [`iclr2027_candidate_c6/`](../paper/iclr2027_candidate_c6/) | Level-2 same-public-pair result and source corrections |
+| [`master_r8_r1/`](../paper/master_r8_r1/) | [`iclr2027_candidate_c6_r1/`](../paper/iclr2027_candidate_c6_r1/) | bounded microcopy/grammar repair |
+| [`master_r9/`](../paper/master_r9/) | [`iclr2027_candidate_c7/`](../paper/iclr2027_candidate_c7/) | selector/empirical-norm repair |
+| [`master_r10/`](../paper/master_r10/) | [`iclr2027_candidate_c8/`](../paper/iclr2027_candidate_c8/) | final bounded proof-bookkeeping and contribution-positioning revision |
+
+Use the `paper/*/main.pdf` rows in [PUBLIC_FILE_MANIFEST.tsv](../manifests/PUBLIC_FILE_MANIFEST.tsv) or [SHA256SUMS.txt](../manifests/SHA256SUMS.txt) as the exhaustive index of preserved milestone PDFs. Historical manuscript hashes should not be inferred from names or creation order.
+
+## Source and PDF caveats
+
+The public mirror preserves current PDFs and most first-party manuscript sources, but excludes current Appendix A/B sources and third-party conference style/bibliography payloads. Therefore the presence of `main.tex` does not imply that the controlling paper can be rebuilt from this mirror alone. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+
+The final authorized-diff audit records that Master-R10 and Candidate-C8 scientific sources were identical after derivation and that only `main.tex` plus Appendix B changed relative to their parents. The current Appendix B source is excluded from the public mirror, so use [AUTHORIZED_DIFF_AUDIT.md](../audit/plm_4b_c7_final_bounded_revision_r0/AUTHORIZED_DIFF_AUDIT.md) and the controlling PDFs for that record.
+
+## Anonymity boundary
+
+Candidate-C8 declares `Anonymous Authors`; its public build audit found no identity metadata. This archive, by contrast, is a named public record.
+
+Do not:
+
+- add this repository URL or public maintainer identity to Candidate-C8;
+- edit the Candidate source/PDF to advertise the public archive;
+- use a public issue, release note, or file path to connect an active anonymous submission to the named archive;
+- treat public release as authorization for submission, upload, or de-anonymization.
+
+Public guide changes belong outside the Candidate tree. The Candidate and Master artifacts should remain hash-verifiable against the controlling manifest.

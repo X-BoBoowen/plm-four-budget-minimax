@@ -1,0 +1,12 @@
+PUBLIC SANITIZED DERIVATIVE: private path and identity values were replaced for publication.
+
+RED run 1 (environment): system `python` alias unavailable; execution failure, zero mathematical evidence.
+
+RED run 2 (bundled Python): four tests failed for the intended reason:
+`production recurrence module is not implemented yet`.
+
+Command used for valid RED run:
+<WINDOWS_USER_PROFILE>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -m unittest validation\scientific_reset_r6\R6-P04\tests\test_gate_recurrence.py
+
+Summary: Ran 4 tests; FAILED (failures=4).
+

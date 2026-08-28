@@ -1,0 +1,150 @@
+\section{Proof of the O lower mechanism}
+\label{app:lower}
+\label{app:lower-o}
+
+\subsection{Exact centered-channel identities}
+
+For \(P_{c,d;j,\sigma}\) in \eqref{eq:centered-channel}, its likelihood
+ratio relative to \(Q_\Delta\) is
+\begin{equation}
+ 1+\sigma\phi_j(x)\frac{ct+dy}{1+\Delta ty}.
+\end{equation}
+The linear term integrates to zero.  Summing the product of the two centered
+terms over the four cells \((t,y)\in\{-1,1\}^2\) gives
+\begin{equation}
+ 1+\sigma\sigma'\ind\{j=j'\}
+ \frac{cc'+dd'-\Delta(cd'+dc')}{1-\Delta^2},
+\end{equation}
+which proves \eqref{eq:kernel}.  Tensorization raises this expression to the
+\(N\)-th power.  Distinct-coordinate pairs contribute one; averaging the two
+signs on a diagonal coordinate removes odd powers.  Consequently
+\begin{equation}
+ \chi^2(M_z^N,Q_\Delta^{\otimes N})
+ =\frac{(1+K_z)^N+(1-K_z)^N-2}{2p},
+\end{equation}
+which is \eqref{eq:exact-chi-square}.
+
+An independent finite-Gram derivation reaches the same identity.  Form
+\(G_{(j,\sigma),(j',\sigma')}\) by integrating the product of two raw masses
+against the inverse reference mass.  Off-coordinate blocks are all ones.
+Each diagonal-coordinate sign block after \(N\) observations is
+\begin{equation}
+ \begin{pmatrix}
+ (1+K_z)^N&(1-K_z)^N\\
+ (1-K_z)^N&(1+K_z)^N
+ \end{pmatrix}.
+\end{equation}
+The quadratic form of the uniform prior, minus one, gives the same formula.
+This second calculation checks that no likelihood-ratio centering term has
+been omitted.
+
+For \(0\le k\le1\), binomial pairing or \(1+k\le e^k\) gives
+\begin{equation}
+ H_N(k)\le e^{Nk}.
+ \label{eq:HN-bound}
+\end{equation}
+Moreover,
+\begin{equation}
+ \TV(M_0^N,M_1^N)
+ \le\tfrac12\sqrt{\chi^2(M_0^N,Q^N)}
+    +\tfrac12\sqrt{\chi^2(M_1^N,Q^N)}.
+ \label{eq:tv-triangle}
+\end{equation}
+If the right side is at most \(1/2\), thresholding any estimate at the
+midpoint of target values zero and \(\Delta\) yields
+\begin{equation}
+ \sup_{z\in\{0,1\}}\bE_z|\widehat\bet-\bet_z|
+ \ge\frac{\Delta}{4}\{1-\TV(M_0^N,M_1^N)\}
+ \ge\frac{\Delta}{8}.
+ \label{eq:testing-absolute}
+\end{equation}
+
+\subsection{Nonparametric O family}
+
+Assume \(n\ge16\) and \(t^2\ge q_n\).  Let
+\begin{equation}
+ r=t,\quad u_a=a\wedge t,\quad \gamma=r/64,\quad
+ \Delta=\gamma u_a,\quad N=2n,\quad
+ p=\lceil e^{4Nr^2}\rceil .
+\end{equation}
+Choose \(p\) dyadic Walsh characters and the classes in
+\eqref{eq:o-classes}.  Given \((j,\sigma)\), both labels use
+\(\pi=\sigma\gamma\phi_j\).  Label zero has
+\((\bet,\mu)=(0,\sigma u_a\phi_j)\); label one has
+\((\bet,\mu)=(\Delta,0)\).  Use the binary conditionals
+\begin{align}
+ \bP(T=t_0\mid X=x)&=\frac{1+t_0\pi(x)}2,\\
+ \bP(Y=y\mid X=x,T=t_0)&=
+ \frac{1+y\{\bet t_0+\mu(x)\}}2.
+ \label{eq:o-binary-conditionals}
+\end{align}
+They are nonnegative since \(u_a\le1\), \(\gamma\le1/64\), and
+\(\Delta\le1/64\).  The treatment residual variance equals
+\(1-\gamma^2\ge1/3\), and the outcome residual is conditionally centered.
+
+Multiplying \eqref{eq:o-binary-conditionals} gives
+\begin{equation}
+ p_{z,j,\sigma}(t_0,y\mid x)
+ =\frac{1+\Delta t_0y+
+ \sigma\phi_j(x)(\gamma t_0+d_zy)}4,
+ \label{eq:o-raw-mass}
+\end{equation}
+where \(d_0=u_a\) and \(d_1=\Delta\gamma\).  The common interaction follows
+from
+\begin{equation}
+ \bet_0+\pi\mu_0=\gamma u_a=\Delta
+ =\bet_1+\pi\mu_1.
+\end{equation}
+
+\paragraph{Budget certificate.}
+The outcome reference class is a singleton, so its localized complexity is
+zero, and the outcome truth lies within \(u_a\le a\).  The propensity
+approximation error is zero.  Conditional on the covariates, for
+\(Z_j=n^{-1}\sum_iR_i\phi_j(X_i)\), the finite-class maximal inequality
+gives
+\begin{equation}
+ \bE_R\max_j|Z_j|\le\sqrt{2\log(2p)/n}.
+\end{equation}
+All differences in the propensity dictionary have amplitude at most
+\(2\gamma\).  Since \(nr^2\ge\sqrt n\ge4\) and
+\(\log(2p)\le9nr^2\), for every \(\ell\ge r\),
+\begin{equation}
+ \frac{\Radem_{n,P_X}(\ell;\diff{\cG_\pi})}{3\ell}
+ \le \frac{2(1/64)\sqrt{18}}3r<r=t.
+\end{equation}
+Thus all four budgets are met, including unused positive \(s,b\).
+
+\paragraph{Divergence certificate.}
+The coefficient pairs are \((\gamma,d_z)\).  Formula
+\eqref{eq:kernel} gives
+\begin{align}
+ K_0&=\frac{\gamma^2+u_a^2-2\gamma^2u_a^2}
+ {1-\gamma^2u_a^2}\le2r^2,\\
+ K_1&=\frac{\gamma^2+\Delta^2\gamma^2-2\Delta^2\gamma^2}
+ {1-\Delta^2}=\gamma^2.
+\end{align}
+Using \eqref{eq:HN-bound} and \(p\ge e^{4Nr^2}\),
+\begin{equation}
+ \chi^2(M_0^N,Q^N)\le e^{-2Nr^2},qquad
+ \chi^2(M_1^N,Q^N)\le e^{-3Nr^2}.
+\end{equation}
+Because \(Nr^2\ge2\sqrt n\ge8\), \eqref{eq:tv-triangle} is below
+\(1/2\).  Equation \eqref{eq:testing-absolute} yields
+\begin{equation}
+ \mM\ge\Delta/8=u_at/512.
+\end{equation}
+
+\paragraph{Remaining branches.}
+If \(n\ge16\) and \(t^2<q_n\), then
+\(t(a\wedge t)\le t^2<q_n\).  If \(n<16\), then
+\(q_n\ge1/4\) and the oriented term is at most one.  The parametric part of
+\eqref{eq:anchored-lower-app} covers both cases.  At \(a=0\) or \(t=0\)
+the claim is zero.  This proves Theorem~\ref{thm:o-lower} with one universal
+constant.
+
+\paragraph{Positive thickening.}
+At budgets \((a,\epsilon;0,t)\), the same outcome singleton has actual
+stochastic complexity zero.  If
+\(0<\epsilon\le\sqrt{t(a\wedge t)}/8\), all certificates remain unchanged,
+while the extra source terms are at most a fixed multiple of
+\(t(a\wedge t)\).  This proves the stated thickened corollary.

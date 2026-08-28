@@ -1,0 +1,15 @@
+PUBLIC SANITIZED DERIVATIVE: private path and identity values were replaced for publication.
+
+Command:
+<WINDOWS_USER_PROFILE>\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe -B -m unittest discover -s validation\plm_4b_o_interior_k7\tests -v
+
+Observed exit code: 0
+Observed result: 9 tests run, 9 passed, 0 failures, 0 errors.
+
+The suite accepted exact symbolic/Fraction identities and 120-digit strict-
+interior/boundary fixtures. It rejected corrupted common-reference,
+normalization, direct-Gram, and label-1 likelihood-cancellation fixtures.
+
+Fresh bytecode compilation and standalone 120-digit diagnostics also exited
+zero. Numerical non-hits are not theorem evidence.
+

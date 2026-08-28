@@ -1,0 +1,24 @@
+# Prior-work collision matrix
+
+Search date: 2026-08-24 (Asia/Shanghai).  
+Target identity: the full nonasymptotic expected-absolute-loss law `q+AB+M+O+P` for the same represented-public-class, exact-budget, public-pair-specific, bounded PLM with fixed conditional treatment-residual variance.
+
+| Candidate | Earliest checked public date | Same model/information? | Same estimand/loss? | Same rate/result? | Classification | Inclusion or exclusion reason |
+|---|---:|---|---|---|---|---|
+| Gu–Yin–Cai–Fan, [arXiv:2606.06368](https://arxiv.org/abs/2606.06368) | 2026-06-04 | Very close: bounded PLM, constant conditional variance, outer public classes/budgets | Same coefficient family; source theorem uses its own loss convention | `q+AB+M`, but not the complete displayed `O+P` necessity | **STRONG OVERLAP** | Closest lower/upper theorem. It removes novelty from `ab`, `M`, root-`n` and much of `AB`, but does not state the full five-term law in the checked v1 theorem. |
+| Gu, TAME, [arXiv:2607.21541](https://arxiv.org/abs/2607.21541) | 2026-07-23 | Closely related black-box/public learner access; exact interface differs | Same semiparametric coefficient family; upper guarantee | Editing/calibration O/R branches and two-learner upper architecture; no matching lower theorem for the exact M1 `O/P` field | **STRONG OVERLAP** | Removes algorithmic/architectural novelty from the upper construction. It does not directly collide with the complete minimax necessity theorem. |
+| Gu, [COLT 2025 open problem](https://proceedings.mlr.press/v291/gu25b.html) | 2025 proceedings | Same four-budget public-class question architecture | PLM coefficient; squared-loss formulation | Poses/organizes the minimax question rather than proving the manuscript's complete law | **PARTIAL OVERLAP** | Establishes problem ancestry and quantifier structure. The manuscript's claimed increment is a solution/closure, not problem invention. |
+| Balakrishnan–Kennedy–Wasserman, [arXiv:2305.04116](https://arxiv.org/abs/2305.04116) | 2023-05-06 | Structure-agnostic semiparametric functionals and minimax lower machinery; different nuisance/public field | Related functionals, not the exact PLM coefficient experiment | General lower-bound phenomena and fuzzy-hypothesis technology, not the five-term law | **PARTIAL OVERLAP** | Technically relevant ancestry. Different experiment, functional and information description prevent theorem equivalence. |
+| Jin–Mackey–Syrgkanis, [arXiv:2507.02275](https://arxiv.org/abs/2507.02275) | 2025-07-03 | PLM with nuisance point estimates/error neighborhoods and different noise structure | PLM coefficient; different risk/probability formulation | PLM error barriers/lower bounds, not the exact four-budget public-class law | **PARTIAL OVERLAP** | Substantively adjacent and useful as a robustness check; the estimator receives different nuisance information and assumptions differ. |
+| Jin–Syrgkanis, [arXiv:2512.17341](https://arxiv.org/abs/2512.17341) | 2025-12-19 | General linear-functional/local-minimax field, not the same public-pair experiment | Broader functional family; different local criterion | General lower-bound framework, no checked equivalent five-term theorem | **CONTEXTUAL** | Relevant lower-bound theory but not a theorem collision under equal model and information. |
+| Jin–Syrgkanis, [arXiv:2402.14264](https://arxiv.org/abs/2402.14264) | 2024-02 | Causal/ATE functional and black-box nuisance setting | Different estimand and causal assumptions | Related minimax/orthogonal-learning rates | **CONTEXTUAL** | Useful neighboring lineage; different estimand and experiment. |
+| Chernozhukov et al., double/debiased ML lineage | 2016 preprints / 2018 journal | Classical sample-split/cross-fit nuisance estimates, not the same public-class minimax cell | PLM/ATE-type targets | Product-rate upper theory, not the full four-budget minimax law | **CONTEXTUAL** | Establishes orthogonal-estimation ancestry; no direct lower-law collision. |
+| Generic PLM minimax experimental-design/search hits | Various | Typically known design/smoothness, Gaussian regression or different access | Often coefficient or prediction loss | Superficially similar minimax terminology | **FALSE LEAD** | Missing the public represented nuisance classes, exact four budgets and same criterion. |
+
+## Direct-collision conclusion
+
+在我记录的检索范围和时间边界内，我没有找到直接 prior-work collision。
+
+This conclusion is deliberately narrower than "none exists." The strongest verified overlaps remove much of the rate and upper-architecture novelty, but the checked sources do not establish the same complete `q+AB+M+O+P` theorem under the same fixed-variance/public-information criterion.
+
+**Verdict: CONDITIONAL PASS; MAJOR; MEDIUM confidence.** The condition is that the paper retain this precise theorem-field comparison and that a pre-submission forward/version search not reveal an earlier equivalent `O/P` lower theorem.

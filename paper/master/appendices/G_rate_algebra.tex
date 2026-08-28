@@ -1,0 +1,73 @@
+\section{Algebraic equivalence and selector bounds}
+\label{app:algebra}
+
+We prove Lemma~\ref{lem:envelope}.  Write
+\(D=(a+s)(b+t)\), \(O=t(a\wedge t)\), and
+\(P=s(b\wedge s)\).
+
+\subsection{Lower comparison}
+
+Since \(B=b+t^2\le2\),
+\(AB\le2A\), while \(M\le s^2\le A\), \(O\le a\le A\), and
+\(P\le s^2\le A\).  Thus \(X\le5A\).
+Also \(AB\le D\), \(M\le st\le D\), \(O\le at\le D\), and
+\(P\le sb\le D\), so \(X\le4D\).
+
+Expanding the product,
+\begin{equation}
+ AB=ab+at^2+s^2b+s^2t^2
+ \le a(b+t)+2s^2\le2T_\mu.
+\end{equation}
+Each of \(M,O,P\) is at most \(T_\mu\), yielding
+\(X\le5T_\mu\).  Exchanging only the algebraic roles gives
+\(AB\le2T_\pi\), and \(M,O,P\le T_\pi\), so
+\(X\le5T_\pi\).  Taking the minimum proves \(V\ge X/5\).
+
+\subsection{Upper comparison}
+
+Six regimes exhaust the order relations.
+
+If \(a\ge t\) and \(b\le s\), choose \(T_\pi\).  Here
+\(O=t^2\), \(P=bs\), \(b^2\le bs\), and \(bt\le ab\), hence
+\begin{equation}
+ T_\pi=ab+bs+b^2+2bt+t^2\le3AB+2P+O\le6X.
+\end{equation}
+If \(a\le t\) and \(b\ge s\), choose \(T_\mu\).  Since
+\(O=at\), \(P=s^2\), \(a^2\le at\), and \(as\le ab\),
+\begin{equation}
+ T_\mu=ab+at+a^2+2as+s^2\le3AB+2O+P\le6X.
+\end{equation}
+
+Suppose \(a\ge t\), \(b\ge s\).  If \(a\ge b\), then
+\(bs,b^2,bt\le ab\) and \(O=t^2\), so
+\(T_\pi\le5AB+O\le6X\).  If \(a\le b\), then
+\(at,a^2,as\le ab\) and \(P=s^2\), so
+\(T_\mu\le5AB+P\le6X\).
+
+Finally suppose \(a\le t\), \(b\le s\).  If \(s\le t\), then
+\(a^2,as\le at=O\) and \(s^2=M\), giving
+\(T_\mu\le AB+4O+M\le6X\).  If \(t\le s\), then
+\(b^2,bt\le bs=P\) and \(t^2=M\), giving
+\(T_\pi\le AB+4P+M\le6X\).  This proves \(V\le6X\).
+
+Since \(V\le W\), the lower comparison for \(W\) follows.  To prove the
+reverse comparison, first
+\begin{equation}
+ T_\mu=a(b+t)+(a+s)^2
+ \le2a+2(a+s^2)\le4A,
+\end{equation}
+where \(b+t\le2\), \(a^2\le a\), and
+\(2as\le a^2+s^2\le a+s^2\).  Hence \(W\le T_\mu\le4A\).
+Next, if \(x=a+s\le y=b+t\), then
+\(W\le T_\mu\le xy+x^2\le2xy=2D\); if \(y<x\), then
+\(W\le T_\pi\le xy+y^2\le2D\).  Finally, by definition
+\(W\le T_\mu\) and \(W\le T_\pi\).  Thus \(W\) is bounded by four times every
+candidate defining \(V\), which proves
+\begin{equation}
+ W\le4\min\{A,D,T_\mu,T_\pi\}=4V.
+\end{equation}
+Combining this inequality with \(V\le6X\) gives \(W\le24X\).  Adding
+\(q_n\) preserves the comparison:
+\begin{equation}
+ \tfrac15(q_n+X)\le q_n+V\le6(q_n+X).
+\end{equation}

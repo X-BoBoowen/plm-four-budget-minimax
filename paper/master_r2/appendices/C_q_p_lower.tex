@@ -1,0 +1,28 @@
+\section{Parametric and propensity-oriented lower bounds}
+\label{app:qp}
+
+We use the following expected-loss testing fact repeatedly.  If two (possibly mixture) laws \(Q_0,Q_1\) have target separation \(\Delta\) and \(\operatorname{TV}(Q_0,Q_1)\le1/2\), then every estimator has maximum expected absolute error at least \(\Delta/8\).  The finite constructions below make the total-variation bound by a signed Walsh mixture and a chi-square second-moment calculation.
+
+For the parametric term choose a legal singleton pair, hold both nuisances fixed, and perturb the scalar target by \(d_\rho/\sqrt n\), where
+\[
+d_\rho=\min\{B_0/16,B_0/(16\sqrt{v_-})\}.
+\]
+The bounded binary channel has product total variation at most \(1/2\), yielding
+\(c_{q,\rho}=3d_\rho/8\).
+
+For the \(P\) term let \(w=b\wedge s\), \(N=2n\), and choose a Walsh dictionary of size \(p=\lceil\exp(64Ns^2)\rceil\).  Put \(m=m_\rho\),
+\[
+\eta=mw/4,qquad \gamma=s/256,qquad
+\Delta=\frac{2\eta\gamma}{v_-}=\frac{m}{512v_-}s(b\wedge s),
+\qquad \kappa=\gamma+\Delta\eta,
+\]
+where
+\[
+m_\rho=\min\{1/64,v_-/(4B_0),(B_0-\sqrt{v_-})/4\}>0.
+\]
+For a random Walsh sign \(z\), label zero has \(\beta_0=0\), \(\pi=z\eta\), \(\mu=z\gamma\), while label one has \(\beta_1=\Delta\), \(\pi=-z\eta\), \(\mu=z\kappa\).  The compensating definition of \(\kappa\) aligns the observable first-order channel; the signed-mixture second moment is bounded by the choice of \(p\).  The public finite classes contain all displayed functions, have the declared approximation and all-radii stochastic budgets, and both labels have residual variance exactly \(v_-\).  Envelopes follow from the choice of \(m_\rho\).  Therefore
+\[
+\risk\ge\min\left\{\frac{m_\rho}{4096v_-},\frac{3d_\rho}{32}\right\}s(b\wedge s)=c_{P,\rho}P,
+\]
+where the parametric cap covers the all-\(n\) closure when the target separation would otherwise exceed the testing scale.
+

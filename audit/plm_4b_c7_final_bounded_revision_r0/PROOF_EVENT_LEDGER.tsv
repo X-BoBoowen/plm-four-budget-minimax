@@ -1,0 +1,21 @@
+Event	Definition	Conditioning sigma-field	Random variables	Failure bound	Admissible z range	Equations or lemmas using it
+P_pi2_u	Lemma B.3/B.4 event on represented treatment difference core, D2, multiplier u	Unconditional	D2 (X,T), u and square process	K_pi2u exp(-z)	1<=z<=n	B.6-B.7 and treatment empirical-radius conversion
+P_mu2_sq	Lemma B.4 event on represented outcome difference core, D2	Unconditional	D2 X square process	K_mu2sq exp(-z)	1<=z<=n	Outcome empirical-radius conversion after B.9
+P_J2_eps	Lemma B.3/B.4 event on joint class J_mu, D2, multiplier epsilon	Unconditional	D2 (X,T,Y), epsilon and square process	K_J2eps exp(-z)	1<=z<=n	B.8-B.9
+P_mu1_u	Lemma B.3/B.4 event on represented outcome difference core, D1, multiplier u	Unconditional	D1 (X,T), u and square process	K_mu1u exp(-z)	1<=z<=n	B.12-B.16
+P_pi2_xi	Lemma B.3 event on represented treatment difference core, D2, multiplier xi=Y-m0(X)	Unconditional	D2 (X,T,Y)	K_pi2xi exp(-z)	1<=z<=n	B.21-B.22
+P_pi2_m0	Centered Lemma B.3 event on represented treatment difference core, D2, fixed multiplier m0(X)	Unconditional	D2 (X,T,Y)	K_pi2m0 exp(-z)	1<=z<=n	B.21-B.22
+P_pi1_m0	Lemma B.3/B.4 event on represented treatment difference core, D1, fixed multiplier m0(X)	Unconditional	D1 X and square process	K_pi1m0 exp(-z)	1<=z<=n	B.21-B.25
+E_proc	Finite intersection of the seven preceding primitive process events	Unconditional	Both sample halves as itemized	K4 exp(-z)	1<=z<=n	Initial fits, O calibration, R calibration
+E_pi_cmp(eps_cmp_pi)	One-sided scalar Bernstein event for P2(g_pi-pi0)^2 at a fixed proof comparator	Unconditional	Fixed comparator residual on D2	2 exp(-z)	1<=z<=n	B.6-B.7; removed via scalar tail continuity
+E_pi_fit	Exact B.7 population and empirical treatment-fit inequalities after slack continuity	Unconditional	D2 and fitted pi	K_pi_fit exp(-z)	1<=z<=n	B.13, B.18, B.23-B.25, B.29
+E_mu_cmp(eps_cmp_mu)	One-sided scalar Bernstein event for P2(e_circ)^2 at a fixed joint comparator	Unconditional	Fixed joint comparator on D2	2 exp(-z)	1<=z<=n	B.8-B.9; removed via scalar tail continuity
+E_mu_fit	Exact B.9 population and empirical joint-fit inequalities after slack continuity	Unconditional	D2 and fitted beta0,mu	K_mu_fit exp(-z)	1<=z<=n	B.18, B.23-B.25, B.29
+E_D0	Scalar Bernstein event for D0=P1(Tu), with Var(Tu)<=B0^2 v and |Tu-v|<=2B0^2	Unconditional	D1 (T,u)	2 exp(-z)	1<=z<=c0 n, c0=v_-/(32B0^2)	B.12-B.18
+E_O_cmp	Empirical-norm event for fixed r_mu=mu0-g_mu	Unconditional	D1 covariates	2 exp(-z)	1<=z<=n	Third and fourth terms of B.17
+E_O_wt	Intersection of epsilon*w, epsilon*(hat a-w), and r_mu*w weighted inequalities	First two conditional on F_T; third on F_X	D1 epsilon,u and fitted weights	6 exp(-z) after integrating each conditional bound	1<=z<=n	B.17-B.18
+E_O	Exact finite intersection E_proc, E_pi_fit, E_mu_fit, E_D0, E_O_cmp, E_O_wt	Unconditional after tower	All O-branch variables	K_O0 exp(-z)	1<=z<=c2 n	B.18 and layer-cake B.20
+E_R_den	Conditional Bernstein event for W_i=(T_i-hat pi(X_i))^2, center m_pi=v+||e_pi||_2^2, envelope B_D^2, variance proxy B_D^2 m_pi	Conditional on F_2; unconditional by tower	D1 W_i after e_pi fixed	2 exp(-z)	1<=z<=c_den n, c_den=v_-/(32B_D^2)	B.27-B.29; K_den=B_D^2
+E_R_cmp	Empirical-norm event for fixed g_pi-pi0	Unconditional	D1 covariates	2 exp(-z)	1<=z<=n	Comparator decomposition after B.28
+E_R_wt	Intersection of epsilon*(u-e_pi), r_m*u, and u*e_pi weighted inequalities	First conditional on F_T; other two on F_X	D1 epsilon,u and fitted weights	6 exp(-z) after integrating each conditional bound	1<=z<=n	B.29
+E_R	Exact finite intersection E_proc, E_pi_fit, E_mu_fit, E_R_den, E_R_cmp, E_R_wt	Unconditional after tower	All R-branch variables	K_R0 exp(-z)	1<=z<=c3 n	B.29 and layer-cake B.30

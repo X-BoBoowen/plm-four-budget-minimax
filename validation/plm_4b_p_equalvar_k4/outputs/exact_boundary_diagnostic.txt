@@ -1,0 +1,7 @@
+K4 exact rational boundary diagnostic
+interior fixture: PASS
+boundary grid points: 768
+boundary points with p0>=0: 0
+analytic controller: if |u|<=B0 and E[u^2|X]=B0^2, then |u|=B0 a.s.;
+mean zero gives both signs with probability 1/2; |pi+u|<=B0 forces pi=0.
+evidence limit: the grid is diagnostic only; the displayed analytic implication controls.

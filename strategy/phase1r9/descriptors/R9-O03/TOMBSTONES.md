@@ -1,0 +1,8 @@
+# `R9-O03` Descriptor Tombstones
+
+- `R9-O03-D01`: `NOT SELECTED — ZERO CREDIT — NO SAME-PARENT REUSE IN THIS PHASE`.
+- `R9-O03-D02`: `NOT SELECTED — ZERO CREDIT — NO SAME-PARENT REUSE IN THIS PHASE`.
+- `R9-O03-D03`: `NOT SELECTED — ZERO CREDIT — NO SAME-PARENT REUSE IN THIS PHASE`.
+
+Bytes remain immutable; tombstones are process records only.
+

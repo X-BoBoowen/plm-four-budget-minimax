@@ -1,0 +1,193 @@
+{
+  "L1": {
+    "arithmetic": "EXACT_RATIONAL",
+    "count_vector_cardinality": 4,
+    "gram": [
+      [
+        "1/1"
+      ]
+    ],
+    "masses": [
+      "5/6",
+      "1/6"
+    ],
+    "mean": [
+      "1/6"
+    ],
+    "minimizing_counts": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "numerator": "1/36",
+    "points": [
+      [
+        "0/1"
+      ],
+      [
+        "1/1"
+      ]
+    ],
+    "ratio": "1/5",
+    "residuals": {
+      "mass_sum": "0/1",
+      "minimizer_count_sums": [
+        0,
+        0
+      ],
+      "strictly_positive_masses": true,
+      "variance": "5/36"
+    },
+    "support_size": 2,
+    "variance": "5/36"
+  },
+  "L2": {
+    "arithmetic": "EXACT_RATIONAL",
+    "count_vector_cardinality": 10,
+    "gram": [
+      [
+        "1/1",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/1"
+      ]
+    ],
+    "masses": [
+      "7/9",
+      "1/9",
+      "1/9"
+    ],
+    "mean": [
+      "1/9",
+      "1/9"
+    ],
+    "minimizing_counts": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ],
+    "numerator": "1/27",
+    "points": [
+      [
+        "0/1",
+        "0/1"
+      ],
+      [
+        "1/1",
+        "0/1"
+      ],
+      [
+        "0/1",
+        "1/1"
+      ]
+    ],
+    "ratio": "1/5",
+    "residuals": {
+      "mass_sum": "0/1",
+      "minimizer_count_sums": [
+        0,
+        0,
+        0
+      ],
+      "strictly_positive_masses": true,
+      "variance": "5/27"
+    },
+    "support_size": 3,
+    "variance": "5/27"
+  },
+  "L3": {
+    "arithmetic": "EXACT_RATIONAL",
+    "count_vector_cardinality": 20,
+    "gram": [
+      [
+        "1/1",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/1"
+      ]
+    ],
+    "masses": [
+      "22/27",
+      "2/27",
+      "2/27",
+      "1/27"
+    ],
+    "mean": [
+      "1/9",
+      "1/9"
+    ],
+    "minimizing_counts": [
+      [
+        2,
+        0,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0
+      ]
+    ],
+    "numerator": "1/27",
+    "points": [
+      [
+        "0/1",
+        "0/1"
+      ],
+      [
+        "1/1",
+        "0/1"
+      ],
+      [
+        "0/1",
+        "1/1"
+      ],
+      [
+        "1/1",
+        "1/1"
+      ]
+    ],
+    "ratio": "1/6",
+    "residuals": {
+      "mass_sum": "0/1",
+      "minimizer_count_sums": [
+        0,
+        0,
+        0
+      ],
+      "strictly_positive_masses": true,
+      "variance": "2/9"
+    },
+    "support_size": 4,
+    "variance": "2/9"
+  }
+}
