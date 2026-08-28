@@ -60,7 +60,7 @@ function New-FixturePolicy([string] $Path, [hashtable] $Properties = @{}) {
     [int64] $sourceBytes = 0
     foreach ($sourceFile in $sourceFiles) { $sourceBytes += [int64] $sourceFile.Length }
     $policy.snapshot_lock = [pscustomobject]@{
-        schema_version = 1
+        schema_version = 2
         source_freeze_time = $freezeTime
         source_freeze_record = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
         source_file_count = $sourceFiles.Count
@@ -277,7 +277,8 @@ try {
         Assert-Equal $recordBytes ([int64] $metadata.authoritative_source.record_bytes) 'metadata binds the original authority bytes'
         $excludedRows = @(Import-Csv -Delimiter "`t" -LiteralPath (Join-Path $destination 'manifests/EXCLUSION_LEDGER.tsv'))
         $authorityRows = @($excludedRows | Where-Object { $_.source_sha256 -ceq $recordHash -and [int64] $_.bytes -eq $recordBytes })
-        Assert-Equal 1 $authorityRows.Count 'one opaque exclusion row authenticates the authority record'
+        Assert-Equal 1 $authorityRows.Count 'one exclusion row authenticates the authority record'
+        Assert-Equal 'PROJECT_STATE.md' ([string] $authorityRows[0].source_relative_path) 'excluded authority row preserves its exact safe locator'
         Assert-Equal 'EXCLUDED_SENSITIVE' ([string] $authorityRows[0].exclusion_class) 'authority record remains sensitively excluded'
 
         foreach ($tamper in @('time', 'locator')) {
@@ -288,6 +289,29 @@ try {
             [System.IO.File]::WriteAllText($tamperedPolicyPath, ($tampered | ConvertTo-Json -Depth 20), [System.Text.UTF8Encoding]::new($false))
             Assert-True (Invoke-ExporterFails $source (Join-Path $caseRoot ("destination-$tamper")) $tamperedPolicyPath) "forged freeze $tamper fails closed"
         }
+    }
+
+    Invoke-Case 'P1-2b rejects an authority record whose exact locator cannot be safely ledgered' {
+        $caseRoot = Join-Path $fixtureRoot 'unsafe-freeze-record-locator'
+        $source = Join-Path $caseRoot 'source'
+        $destination = Join-Path $caseRoot 'destination'
+        $policyPath = Join-Path $caseRoot 'policy.json'
+        $freezeTime = '2026-08-27T22:07:30.1617434+08:00'
+        $privateEmail = 'private.freeze' + '@' + 'example.invalid'
+        $recordRelativePath = "strategy/$privateEmail/PROJECT_STATE.md"
+        Write-Utf8 $source $recordRelativePath "Frozen at: ``$freezeTime```n"
+        New-FixturePolicy $policyPath
+        $policy = Get-Content -Raw -LiteralPath $policyPath | ConvertFrom-Json
+        $policy.snapshot_lock.source_freeze_record = $recordRelativePath
+        $sourceFiles = @(Get-ChildItem -LiteralPath $source -File -Recurse -Force)
+        [int64] $sourceBytes = 0
+        foreach ($sourceFile in $sourceFiles) { $sourceBytes += [int64] $sourceFile.Length }
+        $policy.snapshot_lock.source_file_count = $sourceFiles.Count
+        $policy.snapshot_lock.source_bytes = $sourceBytes
+        [System.IO.File]::WriteAllText($policyPath, ($policy | ConvertTo-Json -Depth 20), [System.Text.UTF8Encoding]::new($false))
+
+        Assert-True (Invoke-ExporterFails $source $destination $policyPath) 'authority locator that requires an opaque placeholder fails closed'
+        Assert-True (-not (Test-Path -LiteralPath $destination)) 'unsafe authority locator fails before destination creation'
     }
 
     Invoke-Case 'P1-3 centralizes expanded sensitive-path and credential handling' {

@@ -626,16 +626,26 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
     if ([string]::IsNullOrEmpty($expectedFreeze) -or $raw -notmatch '"freeze_time"\s*:\s*"(?<freeze>[^"]+)"' -or [string] $matches['freeze'] -cne $expectedFreeze) {
         Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'freeze-time'
     }
-    if ([int] $metadata.schema_version -ne 1 -or [int] $snapshotLock.schema_version -ne 1) {
+    $metadataSchema = [int] $metadata.schema_version
+    $policySchema = [int] $snapshotLock.schema_version
+    if ($metadataSchema -notin @(1, 2) -or $policySchema -ne $metadataSchema) {
         Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'schema-version'
     }
     $recordLocator = ConvertTo-SafeRelativePath ([string] $metadata.authoritative_source.record_locator)
     if ($null -eq $recordLocator -or $recordLocator -cne [string] $snapshotLock.source_freeze_record) {
         Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'freeze-record'
     }
-    else {
-        $recordHashProperty = $metadata.authoritative_source.PSObject.Properties['record_sha256']
-        $recordBytesProperty = $metadata.authoritative_source.PSObject.Properties['record_bytes']
+    $recordHashProperty = $metadata.authoritative_source.PSObject.Properties['record_sha256']
+    $recordBytesProperty = $metadata.authoritative_source.PSObject.Properties['record_bytes']
+    $legacySchema = $metadataSchema -eq 1 -and $null -eq $recordHashProperty -and $null -eq $recordBytesProperty
+    if ($null -ne $recordLocator -and $recordLocator -ceq [string] $snapshotLock.source_freeze_record -and $legacySchema) {
+        $recordPath = Join-Path $Root $recordLocator
+        if (-not (Test-Path -LiteralPath $recordPath -PathType Leaf) -or
+            -not [System.IO.File]::ReadAllText($recordPath).Contains($expectedFreeze)) {
+            Add-Blocker 'SNAPSHOT_METADATA' $recordLocator 'freeze-record-evidence'
+        }
+    }
+    elseif ($null -ne $recordLocator -and $recordLocator -ceq [string] $snapshotLock.source_freeze_record -and $metadataSchema -in @(1, 2)) {
         [int64] $recordBytes = -1
         $recordHash = if ($null -eq $recordHashProperty) { '' } else { [string] $recordHashProperty.Value }
         $recordBindingValid = $recordHash -cmatch '^[A-F0-9]{64}$' -and
@@ -664,7 +674,7 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
             }
             else {
                 $excludedLocator = if ($excludedRecordRows.Count -eq 1) { [string] $excludedRecordRows[0].source_relative_path } else { '' }
-                $excludedLocatorBound = $excludedLocator -ceq $recordLocator -or $excludedLocator -cmatch '^SENSITIVE_PATH_[0-9]{6}$'
+                $excludedLocatorBound = $excludedLocator -ceq $recordLocator
                 if ($publicRecordRows.Count -ne 0 -or $excludedRecordRows.Count -ne 1 -or
                     [string] $excludedRecordRows[0].exclusion_class -cne 'EXCLUDED_SENSITIVE' -or -not $excludedLocatorBound) {
                     Add-Blocker 'SNAPSHOT_METADATA' $recordLocator 'freeze-record-exclusion-binding'
@@ -978,6 +988,13 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
         'manifests/SNAPSHOT_METADATA.json',
         'manifests/SHA256SUMS.txt'
     )
+    $nonreleaseHistoryPaths = @(
+        'tools/build_public_snapshot.ps1',
+        'tools/verify_public_snapshot.ps1',
+        'tests/verify_public_snapshot.tests.ps1',
+        'tests/build_public_snapshot.tests.ps1',
+        'tests/build_public_snapshot.adversarial.tests.ps1'
+    )
 
     foreach ($commit in $commits) {
         $identityLine = ((& git -C $RepositoryRoot show -s '--format=%an%x09%ae%x09%cn%x09%ce' $commit 2>$null) -join '').Trim()
@@ -1032,6 +1049,27 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
 
         $presentManifestEntries = @($treeEntries | Where-Object { $manifestPaths -contains $_.Path })
         $hasReleaseManifest = $presentManifestEntries.Count -gt 0
+        $commitLine = ((& git -C $RepositoryRoot rev-list --parents -n 1 $commit 2>$null) -join '').Trim()
+        $commitFields = @($commitLine.Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries))
+        $isRootCommit = $LASTEXITCODE -eq 0 -and $commitFields.Count -eq 1
+        $changedPaths = @(& git -c core.quotePath=false -C $RepositoryRoot diff-tree --root -m --no-commit-id --name-only -r $commit 2>$null)
+        $historyDiffValid = $LASTEXITCODE -eq 0
+        $isReleaseCommit = $historyDiffValid -and (
+            $changedPaths -contains 'manifests/SNAPSHOT_METADATA.json' -or
+            $changedPaths -contains 'manifests/SHA256SUMS.txt' -or
+            ($isRootCommit -and $hasReleaseManifest)
+        )
+        if (-not $historyDiffValid -or $commitFields.Count -eq 0) {
+            Add-Blocker 'GIT_HISTORY' '' 'commit-diff'
+            $isReleaseCommit = $true
+        }
+        elseif ($hasReleaseManifest -and -not $isReleaseCommit) {
+            foreach ($changedPath in $changedPaths) {
+                if ($changedPath -notin $nonreleaseHistoryPaths) {
+                    Add-Blocker 'HISTORY_NONRELEASE' '<redacted-path>' 'path-not-allowlisted'
+                }
+            }
+        }
         $reviewDiffers = @($newPaths | Where-Object { $_.StartsWith('review/', [System.StringComparison]::Ordinal) }).Count -gt 0
         if ($newPaths.Count -eq 0 -and -not $hasReleaseManifest -and -not $reviewDiffers) { continue }
 
@@ -1075,7 +1113,9 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
                     Test-SnapshotMetadata $materialized.ContentRoot $historicalPolicy
                     Test-ControllingArtifacts $materialized.ContentRoot $historicalPolicy
                     Test-ReviewNotices $materialized.ContentRoot
-                    Test-ReleaseChecksums $materialized.ContentRoot $materialized.ContentRoot @($treePaths)
+                    if ($isReleaseCommit) {
+                        Test-ReleaseChecksums $materialized.ContentRoot $materialized.ContentRoot @($treePaths)
+                    }
                 }
             }
         }

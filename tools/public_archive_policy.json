@@ -182,7 +182,7 @@
     }
   },
   "snapshot_lock": {
-    "schema_version": 1,
+    "schema_version": 2,
     "source_freeze_time": "2026-08-28T20:41:01.0367578+08:00",
     "source_freeze_record": "PROJECT_STATE.md",
     "source_file_count": 8065,

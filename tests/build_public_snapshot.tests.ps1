@@ -160,7 +160,7 @@ LOCAL_IDENTITY = re.compile(r"(?i)(?:\\Users\\|/Users/|/home/|$regexCredential)"
     $sourceBytesForLock = [int64] 0
     foreach ($sourceFileForLock in $sourceFilesForLock) { $sourceBytesForLock += [int64] $sourceFileForLock.Length }
     $policy | Add-Member -NotePropertyName snapshot_lock -NotePropertyValue ([pscustomobject]@{
-        schema_version = 1
+        schema_version = 2
         source_freeze_time = '2026-08-27T22:07:30.1617434+08:00'
         source_freeze_record = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
         source_file_count = $sourceFilesForLock.Count
@@ -266,7 +266,7 @@ LOCAL_IDENTITY = re.compile(r"(?i)(?:\\Users\\|/Users/|/home/|$regexCredential)"
 
     $metadataText = Get-Content -Raw -LiteralPath $snapshotMetadataPath
     $metadata = $metadataText | ConvertFrom-Json
-    Assert-Equal 1 ([int] $metadata.schema_version) 'snapshot metadata schema is versioned'
+    Assert-Equal 2 ([int] $metadata.schema_version) 'successor snapshot metadata uses authority-binding schema v2'
     Assert-True ($metadataText.Contains('"freeze_time": "2026-08-27T22:07:30.1617434+08:00"')) 'snapshot metadata preserves the exact authoritative freeze'
     Assert-Equal 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md' ([string] $metadata.authoritative_source.record_locator) 'snapshot metadata identifies the freeze record'
     Assert-Equal (Get-FileSha256 (Join-Path $sourceRoot 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md')) ([string] $metadata.authoritative_source.record_sha256) 'snapshot metadata binds the original freeze-record hash'

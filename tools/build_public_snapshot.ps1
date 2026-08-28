@@ -780,8 +780,10 @@ function ConvertTo-SnapshotMetadataBytes(
     $lines.Add('  "authoritative_source": {')
     $lines.Add(('    "freeze_time": {0},' -f (ConvertTo-JsonString ([string] $SnapshotLock.source_freeze_time))))
     $lines.Add(('    "record_locator": {0},' -f (ConvertTo-JsonString ([string] $SnapshotLock.source_freeze_record))))
-    $lines.Add(('    "record_sha256": {0},' -f (ConvertTo-JsonString $FreezeRecordSha256)))
-    $lines.Add(('    "record_bytes": {0},' -f $FreezeRecordBytes))
+    if ([int] $SnapshotLock.schema_version -ge 2) {
+        $lines.Add(('    "record_sha256": {0},' -f (ConvertTo-JsonString $FreezeRecordSha256)))
+        $lines.Add(('    "record_bytes": {0},' -f $FreezeRecordBytes))
+    }
     $lines.Add(('    "file_count": {0},' -f [int] $SnapshotLock.source_file_count))
     $lines.Add(('    "bytes": {0}' -f [int64] $SnapshotLock.source_bytes))
     $lines.Add('  },')
@@ -864,7 +866,8 @@ function Invoke-BuildPublicSnapshot {
     foreach ($requiredField in @('schema_version', 'source_freeze_time', 'source_freeze_record', 'source_file_count', 'source_bytes')) {
         $null = Get-RequiredPolicyProperty $snapshotLock $requiredField 'The snapshot lock is incomplete.'
     }
-    if ([int] $snapshotLock.schema_version -ne 1 -or
+    $snapshotSchema = [int] $snapshotLock.schema_version
+    if ($snapshotSchema -notin @(1, 2) -or
         [int] $snapshotLock.source_file_count -lt 1 -or
         [int64] $snapshotLock.source_bytes -lt 1) {
         Stop-PublicSnapshot 'The snapshot lock is invalid.'
@@ -1093,6 +1096,11 @@ function Invoke-BuildPublicSnapshot {
         }
         if (-not (Test-ValueInList $classification $script:TerminalClasses)) {
             Stop-PublicSnapshot 'A source payload has no valid terminal classification.'
+        }
+        if ($snapshotSchema -ge 2 -and $relativePath -ceq $sourceFreezeRecord -and -not $isPublic) {
+            if ($classification -cne 'EXCLUDED_SENSITIVE' -or $hideLedgerPath) {
+                Stop-PublicSnapshot 'The authoritative freeze record cannot be bound to its exact safe exclusion locator.'
+            }
         }
         if ($accountedSourcePaths.ContainsKey($relativePath)) { Stop-PublicSnapshot 'A source path was accounted for more than once.' }
         $accountedSourcePaths.Add($relativePath, $classification)

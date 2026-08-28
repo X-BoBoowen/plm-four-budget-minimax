@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "authoritative_source": {
     "freeze_time": "2026-08-28T20:41:01.0367578+08:00",
     "record_locator": "PROJECT_STATE.md",

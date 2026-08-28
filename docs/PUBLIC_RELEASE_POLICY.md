@@ -10,7 +10,7 @@ The snapshot exporter and policy are public:
 - [public_archive_policy.json](../tools/public_archive_policy.json); and
 - archive-policy/exporter tests under [`tests/`](../tests/).
 
-The generated scientific payload is bound by [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) and authenticated at row level by [PUBLIC_FILE_MANIFEST.tsv](../manifests/PUBLIC_FILE_MANIFEST.tsv), [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv), [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv), and [SHA256SUMS.txt](../manifests/SHA256SUMS.txt). When the authoritative freeze record itself is sensitively excluded, the exporter records its original SHA-256 and byte count, and the verifier requires those values to bind uniquely to the corresponding sensitive exclusion row without publishing the record.
+The generated scientific payload is bound by [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) and authenticated at row level by [PUBLIC_FILE_MANIFEST.tsv](../manifests/PUBLIC_FILE_MANIFEST.tsv), [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv), [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv), and [SHA256SUMS.txt](../manifests/SHA256SUMS.txt). Snapshot schema v2 records the authoritative freeze record's original SHA-256 and byte count. When that record is sensitively excluded, the exporter preserves its exact safe locator and the verifier requires the hash and bytes to bind uniquely to that exact sensitive exclusion row; an opaque placeholder never authenticates the authority record.
 
 ## Inclusion rules
 

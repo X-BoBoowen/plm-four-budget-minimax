@@ -190,7 +190,7 @@ function Write-SnapshotMetadata([string] $Root, [string] $FreezeRecordSha256 = '
     if ([string]::IsNullOrEmpty($FreezeRecordSha256)) { $FreezeRecordSha256 = Get-Hash $freezeRecordPath }
     if ($FreezeRecordBytes -lt 0) { $FreezeRecordBytes = (Get-Item -LiteralPath $freezeRecordPath).Length }
     $metadata = [ordered]@{
-        schema_version = 1
+        schema_version = 2
         authoritative_source = [ordered]@{
             freeze_time = '2026-08-27T22:07:30.1617434+08:00'
             record_locator = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
@@ -387,6 +387,7 @@ function New-BaseFixture {
     $fixturePolicy.anonymous_candidate_role = 'Candidate-C8'
     $fixturePolicy.snapshot_lock.source_freeze_time = '2026-08-27T22:07:30.1617434+08:00'
     $fixturePolicy.snapshot_lock.source_freeze_record = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+    $fixturePolicy.snapshot_lock.schema_version = 2
     Write-Utf8File $fixturePolicyPath (($fixturePolicy | ConvertTo-Json -Depth 20) + "`n")
 
     Write-Utf8File (Join-Path $baseFixture '.gitattributes') "* -text -whitespace`n"
@@ -1093,7 +1094,7 @@ try {
             }
         }
 
-        foreach ($excludedCase in @('clean', 'missing-row', 'wrong-hash', 'non-sensitive')) {
+        foreach ($excludedCase in @('clean', 'missing-row', 'wrong-hash', 'non-sensitive', 'unrelated-placeholder')) {
             Test-Case "verifier binds an excluded authoritative freeze record: $excludedCase" {
                 $root = New-MutationFixture ('metadata-freeze-record-excluded-' + $excludedCase)
                 $recordRelativePath = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
@@ -1115,6 +1116,7 @@ try {
                 $fields = $ledgerLines[$sensitiveIndex].Split("`t")
                 $fields[1] = if ($excludedCase -eq 'wrong-hash') { 'E' * 64 } else { $recordHash }
                 $fields[2] = [string] $recordBytes
+                if ($excludedCase -ne 'unrelated-placeholder') { $fields[0] = $recordRelativePath }
                 if ($excludedCase -eq 'non-sensitive') { $fields[3] = 'EXCLUDED_DUPLICATE'; $fields[4] = 'Exact duplicate payload excluded.' }
                 $ledgerLines[$sensitiveIndex] = $fields -join "`t"
                 if ($excludedCase -eq 'missing-row') { $ledgerLines.RemoveAt($sensitiveIndex) }
@@ -1124,14 +1126,53 @@ try {
                 $null = Invoke-Git $root @('add', '--all')
                 $result = Invoke-Tool $verifierPath $root
                 if ($excludedCase -eq 'clean') {
-                    Assert-Equal 0 $result.ExitCode 'opaque sensitive exclusion row authenticates the absent authority record'
+                    Assert-Equal 0 $result.ExitCode 'exact sensitive exclusion row authenticates the absent authority record'
                     Assert-Contains $result.Output 'blockers=0' 'clean excluded authority record passes'
                 }
                 else {
                     Assert-True ($result.ExitCode -ne 0) "tampered excluded authority record fails closed: $excludedCase"
                     Assert-Contains $result.Output '[SNAPSHOT_METADATA]' "tampered excluded authority record reports metadata blocker: $excludedCase"
+                    if ($excludedCase -eq 'unrelated-placeholder') {
+                        Assert-Contains $result.Output 'freeze-record-exclusion-binding' 'unrelated opaque placeholder cannot authenticate the authority locator'
+                    }
                 }
             }
+        }
+
+        Test-Case 'verifier rejects coherent policy and metadata authority-locator tampering' {
+            $root = New-MutationFixture 'metadata-freeze-record-coherent-locator-tamper'
+            $recordRelativePath = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+            $recordPath = Join-Path $root $recordRelativePath
+            $recordHash = Get-Hash $recordPath
+            $recordBytes = (Get-Item -LiteralPath $recordPath).Length
+            $manifestPath = Join-Path $root 'manifests/PUBLIC_FILE_MANIFEST.tsv'
+            $manifestLines = @(Get-Content -LiteralPath $manifestPath | Where-Object { -not $_.StartsWith($recordRelativePath + "`t", [System.StringComparison]::Ordinal) })
+            Write-Utf8File $manifestPath (($manifestLines -join "`n") + "`n")
+            Remove-Item -LiteralPath $recordPath -Force
+            $ledgerPath = Join-Path $root 'manifests/EXCLUSION_LEDGER.tsv'
+            $ledgerLines = [System.Collections.Generic.List[string]](Get-Content -LiteralPath $ledgerPath)
+            for ($index = 1; $index -lt $ledgerLines.Count; $index++) {
+                $fields = $ledgerLines[$index].Split("`t")
+                if ($fields[3] -ceq 'EXCLUDED_SENSITIVE') {
+                    $fields[1] = $recordHash
+                    $fields[2] = [string] $recordBytes
+                    $ledgerLines[$index] = $fields -join "`t"
+                    break
+                }
+            }
+            Write-Utf8File $ledgerPath (($ledgerLines -join "`n") + "`n")
+            Write-SnapshotMetadata $root $recordHash $recordBytes
+            $forgedLocator = 'strategy/forged-authority.md'
+            foreach ($relativePath in @('tools/public_archive_policy.json', 'manifests/SNAPSHOT_METADATA.json')) {
+                $path = Join-Path $root $relativePath
+                $raw = [System.IO.File]::ReadAllText($path).Replace($recordRelativePath, $forgedLocator)
+                Write-Utf8File $path $raw
+            }
+            Write-ReleaseChecksums $root
+            $null = Invoke-Git $root @('add', '--all')
+            $result = Invoke-Tool $verifierPath $root
+            Assert-True ($result.ExitCode -ne 0) 'coherent locator tampering fails closed'
+            Assert-Contains $result.Output 'freeze-record-exclusion-binding' 'coherent locator tampering cannot reuse an opaque placeholder'
         }
 
         Test-Case 'verifier preserves the exact policy freeze string across nonlocal offsets' {
@@ -1284,6 +1325,53 @@ try {
 
     if ($Group -eq 'All' -or $Group -eq 'History') {
         $historyEmail = 'history.fixture' + '@' + 'example.invalid'
+        Test-Case 'default verifier accepts the actual schema-v1 releases in history' {
+            $task1Commit = '3a11502c0609647daca945ce5e6c9d516d53346e'
+            $legacyMetadataRaw = (& git -C $repoRoot show ($task1Commit + ':manifests/SNAPSHOT_METADATA.json') 2>$null) -join "`n"
+            Assert-Equal 0 $LASTEXITCODE 'actual Task 1 metadata bytes are reachable'
+            $legacyMetadata = $legacyMetadataRaw | ConvertFrom-Json
+            Assert-Equal 1 ([int] $legacyMetadata.schema_version) 'actual Task 1 metadata is schema v1'
+            Assert-True ($null -eq $legacyMetadata.authoritative_source.PSObject.Properties['record_sha256']) 'actual Task 1 metadata predates authority hash binding'
+
+            $task2Commit = '5b9dc8e2c029637d5d67befc22239589cbc397ed'
+            $transitionalMetadataRaw = (& git -C $repoRoot show ($task2Commit + ':manifests/SNAPSHOT_METADATA.json') 2>$null) -join "`n"
+            Assert-Equal 0 $LASTEXITCODE 'actual Task 2 metadata bytes are reachable'
+            $transitionalMetadata = $transitionalMetadataRaw | ConvertFrom-Json
+            Assert-Equal 1 ([int] $transitionalMetadata.schema_version) 'actual Task 2 metadata is schema v1'
+            Assert-True ($null -ne $transitionalMetadata.authoritative_source.PSObject.Properties['record_sha256']) 'actual Task 2 metadata carries the transitional authority binding'
+
+            $result = Invoke-Tool $verifierPath $repoRoot
+            Assert-Equal 0 $result.ExitCode "default verifier accepts commit-local schema-v1 history: $($result.Output)"
+            Assert-Contains $result.Output 'blockers=0' 'actual schema-v1 history has no blockers'
+        }
+
+        $nonreleaseMutations = [ordered]@{
+            payload = 'paper/iclr2027_candidate_c8/main.tex'
+            document = 'docs/VERIFICATION_REPORT.md'
+            manifest = 'manifests/PUBLIC_FILE_MANIFEST.tsv'
+            policy = 'tools/public_archive_policy.json'
+        }
+        foreach ($mutation in $nonreleaseMutations.GetEnumerator()) {
+            Test-Case "verifier rejects a nonrelease $($mutation.Key) mutation in history" {
+                $root = New-MutationFixture ('history-nonrelease-' + $mutation.Key)
+                $relativePath = [string] $mutation.Value
+                $fullPath = Join-Path $root $relativePath
+                $originalBytes = [System.IO.File]::ReadAllBytes($fullPath)
+                $mutatedBytes = [System.Collections.Generic.List[byte]]::new()
+                $mutatedBytes.AddRange($originalBytes)
+                $mutatedBytes.AddRange([System.Text.Encoding]::UTF8.GetBytes("`nfixture mutation`n"))
+                [System.IO.File]::WriteAllBytes($fullPath, $mutatedBytes.ToArray())
+                $null = Invoke-Git $root @('add', '--all')
+                $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', ('nonrelease ' + $mutation.Key + ' mutation'))
+                [System.IO.File]::WriteAllBytes($fullPath, $originalBytes)
+                $null = Invoke-Git $root @('add', '--all')
+                $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', ('restore nonrelease ' + $mutation.Key + ' mutation'))
+                $result = Invoke-Tool $verifierPath $root
+                Assert-True ($result.ExitCode -ne 0) "nonrelease $($mutation.Key) mutation fails closed"
+                Assert-Contains $result.Output '[HISTORY_NONRELEASE]' "nonrelease $($mutation.Key) mutation reports the allowlist boundary"
+            }
+        }
+
         Test-Case 'verifier rejects unsafe content in an ancestor after a clean successor commit' {
             $root = New-MutationFixture 'history-unsafe-then-clean'
             $relativePath = 'docs/ancestor-only.md'
