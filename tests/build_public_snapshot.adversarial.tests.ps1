@@ -486,6 +486,41 @@ def get_public_path():
         Assert-True (-not (Test-Path -LiteralPath (Join-Path (Split-Path -Parent $modulePath) '__pycache__'))) 'adversarial import check writes no bytecode cache'
     }
 
+    Invoke-Case 'P1-10 derives controlling rows from an R11/C9 policy and rejects mismatched role sets' {
+        $caseRoot = Join-Path $fixtureRoot 'policy-controlled-roles'
+        $source = Join-Path $caseRoot 'source'
+        $destination = Join-Path $caseRoot 'destination'
+        $policyPath = Join-Path $caseRoot 'policy.json'
+        Write-Utf8 $source 'strategy/allowed.md' "allowed`n"
+        Write-Bytes $source 'paper/master_r11/main.pdf' ([byte[]] (37, 80, 68, 70, 45, 49, 46, 55))
+        Write-Bytes $source 'paper/iclr2027_candidate_c9/main.pdf' ([byte[]] (37, 80, 68, 70, 45, 49, 46, 55, 10))
+        New-FixturePolicy $policyPath
+        $policy = Get-Content -Raw -LiteralPath $policyPath | ConvertFrom-Json
+        $masterPath = 'paper/master_r11/main.pdf'
+        $candidatePath = 'paper/iclr2027_candidate_c9/main.pdf'
+        $policy.controlling_hashes = [pscustomobject]@{
+            'Master-R11' = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $source $masterPath)).Hash.ToUpperInvariant()
+            'Candidate-C9' = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $source $candidatePath)).Hash.ToUpperInvariant()
+        }
+        $policy.controlling_artifacts = [pscustomobject]@{
+            'Master-R11' = [pscustomobject]@{ repository_relative_source_path = $masterPath; publication_status = 'controlling technical master' }
+            'Candidate-C9' = [pscustomobject]@{ repository_relative_source_path = $candidatePath; publication_status = 'anonymous candidate' }
+        }
+        $policy | Add-Member -NotePropertyName controlling_role_order -NotePropertyValue @('Master-R11', 'Candidate-C9') -Force
+        $policy | Add-Member -NotePropertyName anonymous_candidate_role -NotePropertyValue 'Candidate-C9' -Force
+        $policy.allowed_milestone_files = @($policy.allowed_milestone_files) + @($masterPath, $candidatePath)
+        [System.IO.File]::WriteAllText($policyPath, ($policy | ConvertTo-Json -Depth 20), [System.Text.UTF8Encoding]::new($false))
+        $null = & $exporterPath -SourceRoot $source -DestinationRoot $destination -PolicyPath $policyPath
+        $rows = @(Import-Csv -Delimiter "`t" -LiteralPath (Join-Path $destination 'manifests/CONTROLLING_ARTIFACTS.tsv'))
+        Assert-Equal 2 $rows.Count 'R11/C9 policy produces exactly two controlling rows'
+        Assert-Equal 'Master-R11' $rows[0].role 'policy order controls the first ledger row'
+        Assert-Equal 'Candidate-C9' $rows[1].role 'policy order controls the second ledger row'
+
+        $policy.controlling_role_order = @('Master-R11', 'Candidate-C9', 'Extra-Role')
+        [System.IO.File]::WriteAllText($policyPath, ($policy | ConvertTo-Json -Depth 20), [System.Text.UTF8Encoding]::new($false))
+        Assert-True (Invoke-ExporterFails $source (Join-Path $caseRoot 'invalid-destination') $policyPath) 'extra controlling role is rejected fail-closed'
+    }
+
     if ($failures.Count -gt 0) {
         throw ('ADVERSARIAL FAILURES: ' + ($failures -join ', '))
     }

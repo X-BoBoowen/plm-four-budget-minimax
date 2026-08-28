@@ -57,6 +57,61 @@ function Get-PolicyValues([object] $Policy, [string] $Name) {
     return @($property.Value | ForEach-Object { [string] $_ })
 }
 
+function Get-ControllingRoleConfiguration([object] $Policy) {
+    $artifacts = Get-RequiredPolicyProperty $Policy 'controlling_artifacts' 'The policy is missing controlling-artifact metadata.'
+    $hashes = Get-RequiredPolicyProperty $Policy 'controlling_hashes' 'The policy is missing controlling-artifact hashes.'
+    $artifactRoles = @($artifacts.PSObject.Properties | ForEach-Object { [string] $_.Name })
+    $hashRoles = @($hashes.PSObject.Properties | ForEach-Object { [string] $_.Name })
+    $artifactSet = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    $hashSet = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($role in $artifactRoles) {
+        if ([string]::IsNullOrWhiteSpace($role) -or -not $artifactSet.Add($role)) {
+            Stop-PublicSnapshot 'The controlling-artifact role set is invalid.'
+        }
+    }
+    foreach ($role in $hashRoles) {
+        if ([string]::IsNullOrWhiteSpace($role) -or -not $hashSet.Add($role)) {
+            Stop-PublicSnapshot 'The controlling-hash role set is invalid.'
+        }
+    }
+    if ($artifactSet.Count -eq 0 -or $artifactSet.Count -ne $hashSet.Count -or
+        -not $artifactSet.SetEquals($hashSet)) {
+        Stop-PublicSnapshot 'The controlling-artifact and controlling-hash role sets must match exactly.'
+    }
+
+    $orderProperty = $Policy.PSObject.Properties['controlling_role_order']
+    if ($null -eq $orderProperty) {
+        $roles = @($artifactRoles | Sort-Object -CaseSensitive)
+    }
+    else {
+        if ($null -eq $orderProperty.Value) { Stop-PublicSnapshot 'The controlling-role order is invalid.' }
+        $roles = @($orderProperty.Value | ForEach-Object { [string] $_ })
+        $orderSet = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+        foreach ($role in $roles) {
+            if ([string]::IsNullOrWhiteSpace($role) -or -not $orderSet.Add($role)) {
+                Stop-PublicSnapshot 'The controlling-role order contains a duplicate or invalid role.'
+            }
+        }
+        if ($orderSet.Count -ne $artifactSet.Count -or -not $orderSet.SetEquals($artifactSet)) {
+            Stop-PublicSnapshot 'The controlling-role order must name exactly the controlling roles.'
+        }
+    }
+
+    $anonymousRoleProperty = $Policy.PSObject.Properties['anonymous_candidate_role']
+    if ($null -eq $anonymousRoleProperty) {
+        $candidateRoles = @($roles | Where-Object { $_ -clike 'Candidate-*' })
+        if ($candidateRoles.Count -ne 1) { Stop-PublicSnapshot 'The policy must identify exactly one Candidate-* controlling role.' }
+        $anonymousRole = [string] $candidateRoles[0]
+    }
+    else {
+        $anonymousRole = [string] $anonymousRoleProperty.Value
+        if ([string]::IsNullOrWhiteSpace($anonymousRole) -or -not $artifactSet.Contains($anonymousRole)) {
+            Stop-PublicSnapshot 'The anonymous-candidate role must be a controlling role.'
+        }
+    }
+    return [pscustomobject]@{ Roles = @($roles); AnonymousCandidateRole = $anonymousRole }
+}
+
 function New-OrdinalPathDictionary {
     return ,([System.Collections.Generic.Dictionary[string, object]]::new([System.StringComparer]::Ordinal))
 }
@@ -1068,10 +1123,11 @@ function Invoke-BuildPublicSnapshot {
         Stop-PublicSnapshot 'The authoritative source byte count does not match the snapshot lock.'
     }
 
+    $controllingRoles = Get-ControllingRoleConfiguration $policy
     $controllingPolicy = Get-RequiredPolicyProperty $policy 'controlling_artifacts' 'The policy is missing controlling-artifact metadata.'
     $controllingHashPolicy = Get-RequiredPolicyProperty $policy 'controlling_hashes' 'The policy is missing controlling-artifact hashes.'
     $controllingRows = [System.Collections.Generic.List[object]]::new()
-    foreach ($role in @('Master-R10', 'Candidate-C8')) {
+    foreach ($role in $controllingRoles.Roles) {
         $artifactProperty = $controllingPolicy.PSObject.Properties[$role]
         $hashProperty = $controllingHashPolicy.PSObject.Properties[$role]
         if ($null -eq $artifactProperty -or $null -eq $artifactProperty.Value -or $null -eq $hashProperty -or $null -eq $hashProperty.Value) {

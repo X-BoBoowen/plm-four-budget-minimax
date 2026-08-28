@@ -234,6 +234,58 @@ function Add-PublicPayload([string] $Root, [string] $RelativePath, [string] $Con
     $null = Invoke-Git $Root @('add', '--all')
 }
 
+function Add-ByteIdenticalManifestRow([string] $Root, [string] $RelativePath) {
+    $fullPath = Join-Path $Root $RelativePath
+    $hash = Get-Hash $fullPath
+    $bytes = (Get-Item -LiteralPath $fullPath).Length
+    $manifestPath = Join-Path $Root 'manifests/PUBLIC_FILE_MANIFEST.tsv'
+    $manifest = [System.IO.File]::ReadAllText($manifestPath).TrimEnd("`r", "`n")
+    Write-Utf8File $manifestPath ($manifest + "`n$RelativePath`t$RelativePath`t$hash`t$hash`t$bytes`t$bytes`tPUBLIC_BYTE_IDENTICAL`tNONE`n")
+}
+
+function Set-C9ControllingPolicy([string] $Root) {
+    $masterPath = 'paper/master_r11/main.pdf'
+    $candidatePath = 'paper/iclr2027_candidate_c9/main.pdf'
+    [System.IO.Directory]::CreateDirectory((Split-Path -Parent (Join-Path $Root $masterPath))) | Out-Null
+    [System.IO.Directory]::CreateDirectory((Split-Path -Parent (Join-Path $Root $candidatePath))) | Out-Null
+    Copy-Item -LiteralPath (Join-Path $Root 'paper/master_r10/main.pdf') -Destination (Join-Path $Root $masterPath)
+    Copy-Item -LiteralPath (Join-Path $Root 'paper/iclr2027_candidate_c8/main.pdf') -Destination (Join-Path $Root $candidatePath)
+    Write-Utf8File (Join-Path $Root 'paper/iclr2027_candidate_c9/main.tex') "\documentclass{article}`n\author{Anonymous}`n\begin{document}`nAnonymous C9 fixture.`n\end{document}`n"
+    Add-ByteIdenticalManifestRow $Root $masterPath
+    Add-ByteIdenticalManifestRow $Root $candidatePath
+    Add-ByteIdenticalManifestRow $Root 'paper/iclr2027_candidate_c9/main.tex'
+
+    $masterHash = Get-Hash (Join-Path $Root $masterPath)
+    $candidateHash = Get-Hash (Join-Path $Root $candidatePath)
+    $control = "role`trepository_relative_source_path`tsha256`tpublication_status`n" +
+        "Master-R11`t$masterPath`t$masterHash`tcontrolling technical master`n" +
+        "Candidate-C9`t$candidatePath`t$candidateHash`tcurrent anonymous conference candidate; submission-readiness audit pending`n"
+    Write-Utf8File (Join-Path $Root 'manifests/CONTROLLING_ARTIFACTS.tsv') $control
+
+    $fixturePolicyPath = Join-Path $Root 'tools/public_archive_policy.json'
+    $policy = Get-Content -Raw -LiteralPath $fixturePolicyPath | ConvertFrom-Json
+    $policy.controlling_hashes = [pscustomobject]@{
+        'Master-R11' = $masterHash
+        'Candidate-C9' = $candidateHash
+    }
+    $policy.controlling_artifacts = [pscustomobject]@{
+        'Master-R11' = [pscustomobject]@{
+            repository_relative_source_path = $masterPath
+            publication_status = 'controlling technical master'
+        }
+        'Candidate-C9' = [pscustomobject]@{
+            repository_relative_source_path = $candidatePath
+            publication_status = 'current anonymous conference candidate; submission-readiness audit pending'
+        }
+    }
+    $policy | Add-Member -NotePropertyName controlling_role_order -NotePropertyValue @('Master-R11', 'Candidate-C9') -Force
+    $policy | Add-Member -NotePropertyName anonymous_candidate_role -NotePropertyValue 'Candidate-C9' -Force
+    $policy.allowed_milestone_files = @($policy.allowed_milestone_files) + @($masterPath, $candidatePath)
+    Write-Utf8File $fixturePolicyPath (($policy | ConvertTo-Json -Depth 20) + "`n")
+    Write-SnapshotMetadata $Root
+    Write-ReleaseChecksums $Root
+}
+
 function Update-PublicPayload([string] $Root, [string] $RelativePath, [string] $Content) {
     $fullPath = Join-Path $Root $RelativePath
     Write-Utf8File $fullPath $Content
@@ -1215,6 +1267,28 @@ try {
             Assert-True ($result.ExitCode -ne 0) 'partial historical release envelope is rejected'
             $observedCategories = @([regex]::Matches($result.Output, '\[[A-Z_]+\]') | ForEach-Object { $_.Value }) -join ','
             Assert-True $result.Output.Contains('[HISTORY_MANIFEST]') "partial historical release reports the history-manifest category; observed: $observedCategories"
+        }
+
+        Test-Case 'verifier validates C8 and C9 history commits with each commit policy' {
+            $root = New-MutationFixture 'history-policy-c8-to-c9'
+            Set-C9ControllingPolicy $root
+            $savedIdentity = @($env:GIT_AUTHOR_NAME, $env:GIT_AUTHOR_EMAIL, $env:GIT_COMMITTER_NAME, $env:GIT_COMMITTER_EMAIL)
+            try {
+                $env:GIT_AUTHOR_NAME = 'X-BoBoowen'
+                $env:GIT_AUTHOR_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                $env:GIT_COMMITTER_NAME = 'X-BoBoowen'
+                $env:GIT_COMMITTER_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                $null = Invoke-Git $root @('add', '--all')
+                $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', 'C9 controlling policy fixture')
+            }
+            finally {
+                $env:GIT_AUTHOR_NAME = $savedIdentity[0]
+                $env:GIT_AUTHOR_EMAIL = $savedIdentity[1]
+                $env:GIT_COMMITTER_NAME = $savedIdentity[2]
+                $env:GIT_COMMITTER_EMAIL = $savedIdentity[3]
+            }
+            $result = Invoke-Tool $verifierPath $root
+            Assert-Equal 0 $result.ExitCode ("C8 and C9 release commits verify with their own controlling policies: " + $result.Output)
         }
     }
 
