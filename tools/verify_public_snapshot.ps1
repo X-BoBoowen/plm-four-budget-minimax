@@ -971,7 +971,7 @@ function Get-IndexEntryMap([string] $Root) {
 }
 
 function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [object] $Policy) {
-    $commits = @(& git -C $RepositoryRoot rev-list HEAD 2>$null)
+    $commits = @(& git -C $RepositoryRoot rev-list --topo-order --reverse HEAD 2>$null)
     if ($LASTEXITCODE -ne 0 -or $commits.Count -eq 0) {
         Add-Blocker 'GIT_HISTORY' '' 'commit-list'
         return
@@ -979,7 +979,7 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
     $indexEntries = Get-IndexEntryMap $RepositoryRoot
     $seenPathObjects = New-OrdinalSet
     foreach ($entry in $indexEntries.GetEnumerator()) { $null = $seenPathObjects.Add(([string] $entry.Key) + "`t" + ([string] $entry.Value)) }
-    $seenTrees = New-OrdinalSet
+    $releaseEstablishedByCommit = [System.Collections.Generic.Dictionary[string, bool]]::new([System.StringComparer]::Ordinal)
     $manifestPaths = @(
         'manifests/PUBLIC_FILE_MANIFEST.tsv',
         'manifests/EXCLUSION_LEDGER.tsv',
@@ -1017,8 +1017,6 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
             Add-Blocker 'GIT_HISTORY' '' 'tree-id'
             continue
         }
-        if (-not $seenTrees.Add($treeId)) { continue }
-
         $treeEntries = [System.Collections.Generic.List[object]]::new()
         $treeLines = @(& git -c core.quotePath=false -C $RepositoryRoot ls-tree -r --full-tree $commit 2>$null)
         if ($LASTEXITCODE -ne 0) {
@@ -1048,22 +1046,44 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
         }
 
         $presentManifestEntries = @($treeEntries | Where-Object { $manifestPaths -contains $_.Path })
-        $hasReleaseManifest = $presentManifestEntries.Count -gt 0
+        $hasAnyReleaseEnvelope = $presentManifestEntries.Count -gt 0
+        $hasCompleteReleaseEnvelope = $presentManifestEntries.Count -eq $manifestPaths.Count
         $commitLine = ((& git -C $RepositoryRoot rev-list --parents -n 1 $commit 2>$null) -join '').Trim()
         $commitFields = @($commitLine.Split(' ', [System.StringSplitOptions]::RemoveEmptyEntries))
         $isRootCommit = $LASTEXITCODE -eq 0 -and $commitFields.Count -eq 1
+        $lineageReleaseEstablished = $false
+        if ($commitFields.Count -gt 1) {
+            foreach ($parentCommit in $commitFields[1..($commitFields.Count - 1)]) {
+                if (-not $releaseEstablishedByCommit.ContainsKey($parentCommit)) {
+                    Add-Blocker 'GIT_HISTORY' '' 'release-lineage-order'
+                    $lineageReleaseEstablished = $true
+                }
+                elseif ($releaseEstablishedByCommit[$parentCommit]) {
+                    $lineageReleaseEstablished = $true
+                }
+            }
+        }
+        if ($lineageReleaseEstablished) {
+            if (-not $hasAnyReleaseEnvelope) {
+                Add-Blocker 'HISTORY_ENVELOPE_REMOVED' 'manifests' 'complete-envelope-removed'
+            }
+            elseif (-not $hasCompleteReleaseEnvelope) {
+                Add-Blocker 'HISTORY_ENVELOPE_PARTIAL' 'manifests' 'partial-release-envelope'
+            }
+        }
+        $releaseEstablishedByCommit[$commit] = $lineageReleaseEstablished -or $hasCompleteReleaseEnvelope
         $changedPaths = @(& git -c core.quotePath=false -C $RepositoryRoot diff-tree --root -m --no-commit-id --name-only -r $commit 2>$null)
         $historyDiffValid = $LASTEXITCODE -eq 0
         $isReleaseCommit = $historyDiffValid -and (
             $changedPaths -contains 'manifests/SNAPSHOT_METADATA.json' -or
             $changedPaths -contains 'manifests/SHA256SUMS.txt' -or
-            ($isRootCommit -and $hasReleaseManifest)
+            ($isRootCommit -and $hasCompleteReleaseEnvelope)
         )
         if (-not $historyDiffValid -or $commitFields.Count -eq 0) {
             Add-Blocker 'GIT_HISTORY' '' 'commit-diff'
             $isReleaseCommit = $true
         }
-        elseif ($hasReleaseManifest -and -not $isReleaseCommit) {
+        elseif ($lineageReleaseEstablished -and $hasCompleteReleaseEnvelope -and -not $isReleaseCommit) {
             foreach ($changedPath in $changedPaths) {
                 if ($changedPath -notin $nonreleaseHistoryPaths) {
                     Add-Blocker 'HISTORY_NONRELEASE' '<redacted-path>' 'path-not-allowlisted'
@@ -1071,7 +1091,7 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
             }
         }
         $reviewDiffers = @($newPaths | Where-Object { $_.StartsWith('review/', [System.StringComparison]::Ordinal) }).Count -gt 0
-        if ($newPaths.Count -eq 0 -and -not $hasReleaseManifest -and -not $reviewDiffers) { continue }
+        if ($newPaths.Count -eq 0 -and -not $hasAnyReleaseEnvelope -and -not $reviewDiffers) { continue }
 
         $materialized = $null
         try {
@@ -1096,26 +1116,20 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
             $historicalCandidatePath = $historicalRoles.ArtifactPaths[$historicalRoles.AnonymousCandidateRole]
             $historicalCandidateDirectory = if ([string]::IsNullOrEmpty($historicalCandidatePath)) { '' } else { (Split-Path -Parent $historicalCandidatePath).Replace('\', '/') }
             $historicalCandidateDiffers = -not [string]::IsNullOrEmpty($historicalCandidateDirectory) -and @($newPaths | Where-Object { $_.StartsWith($historicalCandidateDirectory + '/', [System.StringComparison]::Ordinal) }).Count -gt 0
-            if (($historicalCandidateDiffers -or $hasReleaseManifest) -and -not [string]::IsNullOrEmpty($historicalCandidateDirectory) -and (Test-Path -LiteralPath (Join-Path $materialized.ContentRoot $historicalCandidateDirectory) -PathType Container)) {
+            if (($historicalCandidateDiffers -or $hasCompleteReleaseEnvelope) -and -not [string]::IsNullOrEmpty($historicalCandidateDirectory) -and (Test-Path -LiteralPath (Join-Path $materialized.ContentRoot $historicalCandidateDirectory) -PathType Container)) {
                 Test-CandidateAnonymity $materialized.ContentRoot $historicalPolicy
             }
             if ($reviewDiffers -and (Test-Path -LiteralPath (Join-Path $materialized.ContentRoot 'review') -PathType Container)) {
                 Test-ReviewNotices $materialized.ContentRoot
             }
-            if ($hasReleaseManifest) {
-                $presentManifests = @($manifestPaths | Where-Object { Test-Path -LiteralPath (Join-Path $materialized.ContentRoot $_) -PathType Leaf })
-                if ($presentManifests.Count -ne $manifestPaths.Count) {
-                    Add-Blocker 'HISTORY_MANIFEST' 'manifests' 'partial-release-snapshot'
-                }
-                else {
-                    Test-PublicManifest $materialized.ContentRoot @($treePaths) $historicalPolicy
-                    Test-LedgerRelations $materialized.ContentRoot
-                    Test-SnapshotMetadata $materialized.ContentRoot $historicalPolicy
-                    Test-ControllingArtifacts $materialized.ContentRoot $historicalPolicy
-                    Test-ReviewNotices $materialized.ContentRoot
-                    if ($isReleaseCommit) {
-                        Test-ReleaseChecksums $materialized.ContentRoot $materialized.ContentRoot @($treePaths)
-                    }
+            if ($hasCompleteReleaseEnvelope) {
+                Test-PublicManifest $materialized.ContentRoot @($treePaths) $historicalPolicy
+                Test-LedgerRelations $materialized.ContentRoot
+                Test-SnapshotMetadata $materialized.ContentRoot $historicalPolicy
+                Test-ControllingArtifacts $materialized.ContentRoot $historicalPolicy
+                Test-ReviewNotices $materialized.ContentRoot
+                if ($isReleaseCommit) {
+                    Test-ReleaseChecksums $materialized.ContentRoot $materialized.ContentRoot @($treePaths)
                 }
             }
         }

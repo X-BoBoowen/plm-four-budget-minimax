@@ -1372,6 +1372,65 @@ try {
             }
         }
 
+        foreach ($deleteCase in @('alone', 'with-payload-document-policy-drift')) {
+            Test-Case "verifier rejects complete release-envelope removal in history: $deleteCase" {
+                $root = New-MutationFixture ('history-envelope-removed-' + $deleteCase)
+                $releaseEnvelopePaths = @(
+                    'manifests/PUBLIC_FILE_MANIFEST.tsv',
+                    'manifests/EXCLUSION_LEDGER.tsv',
+                    'manifests/THIRD_PARTY_LEDGER.tsv',
+                    'manifests/CONTROLLING_ARTIFACTS.tsv',
+                    'manifests/SNAPSHOT_METADATA.json',
+                    'manifests/SHA256SUMS.txt'
+                )
+                $savedBytes = @{}
+                foreach ($relativePath in $releaseEnvelopePaths) {
+                    $fullPath = Join-Path $root $relativePath
+                    $savedBytes[$relativePath] = [System.IO.File]::ReadAllBytes($fullPath)
+                    Remove-Item -LiteralPath $fullPath -Force
+                }
+                $driftPaths = @()
+                if ($deleteCase -eq 'with-payload-document-policy-drift') {
+                    $driftPaths = @(
+                        'paper/iclr2027_candidate_c8/main.tex',
+                        'docs/VERIFICATION_REPORT.md',
+                        'tools/public_archive_policy.json'
+                    )
+                    foreach ($relativePath in $driftPaths) {
+                        $fullPath = Join-Path $root $relativePath
+                        $savedBytes[$relativePath] = [System.IO.File]::ReadAllBytes($fullPath)
+                        $mutatedBytes = [System.Collections.Generic.List[byte]]::new()
+                        $mutatedBytes.AddRange([byte[]] $savedBytes[$relativePath])
+                        $mutatedBytes.AddRange([System.Text.Encoding]::UTF8.GetBytes("`n "))
+                        [System.IO.File]::WriteAllBytes($fullPath, $mutatedBytes.ToArray())
+                    }
+                }
+                $savedIdentity = @($env:GIT_AUTHOR_NAME, $env:GIT_AUTHOR_EMAIL, $env:GIT_COMMITTER_NAME, $env:GIT_COMMITTER_EMAIL)
+                try {
+                    $env:GIT_AUTHOR_NAME = 'X-BoBoowen'
+                    $env:GIT_AUTHOR_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                    $env:GIT_COMMITTER_NAME = 'X-BoBoowen'
+                    $env:GIT_COMMITTER_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                    $null = Invoke-Git $root @('add', '--all')
+                    $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', ('remove complete release envelope ' + $deleteCase))
+                    foreach ($relativePath in @($releaseEnvelopePaths + $driftPaths)) {
+                        [System.IO.File]::WriteAllBytes((Join-Path $root $relativePath), [byte[]] $savedBytes[$relativePath])
+                    }
+                    $null = Invoke-Git $root @('add', '--all')
+                    $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', ('restore complete release envelope ' + $deleteCase))
+                }
+                finally {
+                    $env:GIT_AUTHOR_NAME = $savedIdentity[0]
+                    $env:GIT_AUTHOR_EMAIL = $savedIdentity[1]
+                    $env:GIT_COMMITTER_NAME = $savedIdentity[2]
+                    $env:GIT_COMMITTER_EMAIL = $savedIdentity[3]
+                }
+                $result = Invoke-Tool $verifierPath $root
+                Assert-True ($result.ExitCode -ne 0) "complete release-envelope removal fails closed: $deleteCase"
+                Assert-Contains $result.Output '[HISTORY_ENVELOPE_REMOVED]' "complete release-envelope removal reports lineage loss: $deleteCase; output=$($result.Output)"
+            }
+        }
+
         Test-Case 'verifier rejects unsafe content in an ancestor after a clean successor commit' {
             $root = New-MutationFixture 'history-unsafe-then-clean'
             $relativePath = 'docs/ancestor-only.md'
@@ -1448,7 +1507,7 @@ try {
             $result = Invoke-Tool $verifierPath $root
             Assert-True ($result.ExitCode -ne 0) 'partial historical release envelope is rejected'
             $observedCategories = @([regex]::Matches($result.Output, '\[[A-Z_]+\]') | ForEach-Object { $_.Value }) -join ','
-            Assert-True $result.Output.Contains('[HISTORY_MANIFEST]') "partial historical release reports the history-manifest category; observed: $observedCategories"
+            Assert-True $result.Output.Contains('[HISTORY_ENVELOPE_PARTIAL]') "partial historical release reports the lineage-aware envelope category; observed: $observedCategories"
         }
 
         Test-Case 'verifier validates C8 and C9 history commits with each commit policy' {
