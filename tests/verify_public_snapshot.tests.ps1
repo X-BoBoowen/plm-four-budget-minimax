@@ -743,6 +743,25 @@ try {
             }
         }
 
+        foreach ($case in @('hash-key-mismatch', 'missing-role-order', 'duplicate-role-order', 'anonymous-role-outside-set', 'unsafe-artifact-path')) {
+            Test-Case "verifier rejects controlling policy $case" {
+                Invoke-MutationTest ('control-policy-' + $case) 'POLICY' {
+                    param($root)
+                    $policyPath = Join-Path $root 'tools/public_archive_policy.json'
+                    $policy = Get-Content -Raw -LiteralPath $policyPath | ConvertFrom-Json
+                    switch ($case) {
+                        'hash-key-mismatch' { $policy.controlling_hashes = [pscustomobject]@{ 'Master-R10' = $policy.controlling_hashes.'Master-R10' } }
+                        'missing-role-order' { $policy | Add-Member -NotePropertyName controlling_role_order -NotePropertyValue @('Master-R10') -Force }
+                        'duplicate-role-order' { $policy | Add-Member -NotePropertyName controlling_role_order -NotePropertyValue @('Master-R10', 'Master-R10') -Force }
+                        'anonymous-role-outside-set' { $policy | Add-Member -NotePropertyName anonymous_candidate_role -NotePropertyValue 'Candidate-C99' -Force }
+                        'unsafe-artifact-path' { $policy.controlling_artifacts.'Candidate-C8'.repository_relative_source_path = '../README.md' }
+                    }
+                    Write-Utf8File $policyPath (($policy | ConvertTo-Json -Depth 20) + "`n")
+                    Write-ReleaseChecksums $root
+                }
+            }
+        }
+
         $unsafeAuthor = 'fixture.author' + '@' + 'example.invalid'
         Test-Case 'verifier rejects an unsafe HEAD author email without printing it' {
             Invoke-MutationTest 'unsafe-author' 'GIT_IDENTITY' {
@@ -1289,6 +1308,36 @@ try {
             }
             $result = Invoke-Tool $verifierPath $root
             Assert-Equal 0 $result.ExitCode ("C8 and C9 release commits verify with their own controlling policies: " + $result.Output)
+        }
+
+        Test-Case 'verifier rejects an unsafe anonymous-candidate path in a historical policy' {
+            $root = New-MutationFixture 'history-unsafe-anonymous-candidate-path'
+            $policyPath = Join-Path $root 'tools/public_archive_policy.json'
+            $policy = Get-Content -Raw -LiteralPath $policyPath | ConvertFrom-Json
+            $policy.controlling_artifacts.'Candidate-C8'.repository_relative_source_path = '../README.md'
+            Write-Utf8File $policyPath (($policy | ConvertTo-Json -Depth 20) + "`n")
+            Write-ReleaseChecksums $root
+            $savedIdentity = @($env:GIT_AUTHOR_NAME, $env:GIT_AUTHOR_EMAIL, $env:GIT_COMMITTER_NAME, $env:GIT_COMMITTER_EMAIL)
+            try {
+                $env:GIT_AUTHOR_NAME = 'X-BoBoowen'
+                $env:GIT_AUTHOR_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                $env:GIT_COMMITTER_NAME = 'X-BoBoowen'
+                $env:GIT_COMMITTER_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                $null = Invoke-Git $root @('add', '--all')
+                $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', 'unsafe historical candidate path')
+                Set-C9ControllingPolicy $root
+                $null = Invoke-Git $root @('add', '--all')
+                $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', 'clean C9 successor')
+            }
+            finally {
+                $env:GIT_AUTHOR_NAME = $savedIdentity[0]
+                $env:GIT_AUTHOR_EMAIL = $savedIdentity[1]
+                $env:GIT_COMMITTER_NAME = $savedIdentity[2]
+                $env:GIT_COMMITTER_EMAIL = $savedIdentity[3]
+            }
+            $result = Invoke-Tool $verifierPath $root
+            Assert-True ($result.ExitCode -ne 0) 'unsafe historical anonymous-candidate path is rejected'
+            Assert-Contains $result.Output '[HISTORY_POLICY]' 'unsafe historical anonymous-candidate path reports the historical-policy category'
         }
     }
 

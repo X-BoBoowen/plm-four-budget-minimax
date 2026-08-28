@@ -57,6 +57,12 @@ function Get-PolicyValues([object] $Policy, [string] $Name) {
     return @($property.Value | ForEach-Object { [string] $_ })
 }
 
+function Get-OrdinalSortedStrings([string[]] $Values) {
+    [string[]] $sorted = @($Values)
+    [System.Array]::Sort($sorted, [System.StringComparer]::Ordinal)
+    return $sorted
+}
+
 function Get-ControllingRoleConfiguration([object] $Policy) {
     $artifacts = Get-RequiredPolicyProperty $Policy 'controlling_artifacts' 'The policy is missing controlling-artifact metadata.'
     $hashes = Get-RequiredPolicyProperty $Policy 'controlling_hashes' 'The policy is missing controlling-artifact hashes.'
@@ -81,7 +87,7 @@ function Get-ControllingRoleConfiguration([object] $Policy) {
 
     $orderProperty = $Policy.PSObject.Properties['controlling_role_order']
     if ($null -eq $orderProperty) {
-        $roles = @($artifactRoles | Sort-Object -CaseSensitive)
+        $roles = Get-OrdinalSortedStrings $artifactRoles
     }
     else {
         if ($null -eq $orderProperty.Value) { Stop-PublicSnapshot 'The controlling-role order is invalid.' }
@@ -96,6 +102,13 @@ function Get-ControllingRoleConfiguration([object] $Policy) {
             Stop-PublicSnapshot 'The controlling-role order must name exactly the controlling roles.'
         }
     }
+    $artifactPaths = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
+    foreach ($role in $roles) {
+        $artifact = $artifacts.PSObject.Properties[$role]
+        $artifactPath = if ($null -eq $artifact -or $null -eq $artifact.Value) { $null } else { ConvertTo-SafeRelativePath ([string] $artifact.Value.repository_relative_source_path) '/' }
+        if ($null -eq $artifactPath) { Stop-PublicSnapshot 'A controlling-artifact policy path is unsafe.' }
+        $artifactPaths.Add($role, $artifactPath)
+    }
 
     $anonymousRoleProperty = $Policy.PSObject.Properties['anonymous_candidate_role']
     if ($null -eq $anonymousRoleProperty) {
@@ -109,7 +122,7 @@ function Get-ControllingRoleConfiguration([object] $Policy) {
             Stop-PublicSnapshot 'The anonymous-candidate role must be a controlling role.'
         }
     }
-    return [pscustomobject]@{ Roles = @($roles); AnonymousCandidateRole = $anonymousRole }
+    return [pscustomobject]@{ Roles = @($roles); AnonymousCandidateRole = $anonymousRole; ArtifactPaths = $artifactPaths }
 }
 
 function New-OrdinalPathDictionary {
@@ -1133,7 +1146,7 @@ function Invoke-BuildPublicSnapshot {
         if ($null -eq $artifactProperty -or $null -eq $artifactProperty.Value -or $null -eq $hashProperty -or $null -eq $hashProperty.Value) {
             Stop-PublicSnapshot 'The controlling-artifact policy is incomplete.'
         }
-        $artifactPath = ConvertTo-SafeRelativePath ([string] $artifactProperty.Value.repository_relative_source_path) '/'
+        $artifactPath = $controllingRoles.ArtifactPaths[$role]
         $artifactStatus = [string] $artifactProperty.Value.publication_status
         $artifactHash = ([string] $hashProperty.Value).ToUpperInvariant()
         $actualArtifactHash = if ($fullPathByRelative.ContainsKey($artifactPath)) {

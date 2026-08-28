@@ -521,6 +521,38 @@ def get_public_path():
         Assert-True (Invoke-ExporterFails $source (Join-Path $caseRoot 'invalid-destination') $policyPath) 'extra controlling role is rejected fail-closed'
     }
 
+    Invoke-Case 'P1-11 uses ordinal fallback role ordering across English and Turkish cultures' {
+        $caseRoot = Join-Path $fixtureRoot 'ordinal-role-order'
+        $source = Join-Path $caseRoot 'source'
+        $destination = Join-Path $caseRoot 'destination'
+        $policyPath = Join-Path $caseRoot 'policy.json'
+        Write-Utf8 $source 'strategy/allowed.md' "allowed`n"
+        New-FixturePolicy $policyPath
+        . $exporterPath -SourceRoot $source -DestinationRoot $destination -PolicyPath $policyPath -DryRun | Out-Null
+        $roles = @('Master-I', 'Master-İ', 'Master-ı', 'Master-Z', 'Candidate-C9')
+        $artifacts = [ordered]@{}
+        $hashes = [ordered]@{}
+        foreach ($role in $roles) {
+            $artifacts[$role] = [pscustomobject]@{ repository_relative_source_path = 'paper/' + $role + '/main.pdf'; publication_status = 'fixture' }
+            $hashes[$role] = 'A' * 64
+        }
+        $fallbackPolicy = [pscustomobject]@{
+            controlling_artifacts = [pscustomobject] $artifacts
+            controlling_hashes = [pscustomobject] $hashes
+        }
+        $expected = [string[]] $roles.Clone()
+        [System.Array]::Sort($expected, [System.StringComparer]::Ordinal)
+        $savedCulture = [System.Globalization.CultureInfo]::CurrentCulture
+        try {
+            foreach ($cultureName in @('en-US', 'tr-TR')) {
+                [System.Globalization.CultureInfo]::CurrentCulture = [System.Globalization.CultureInfo]::GetCultureInfo($cultureName)
+                $actual = @((Get-ControllingRoleConfiguration $fallbackPolicy).Roles)
+                Assert-Equal ($expected -join '|') ($actual -join '|') ("fallback role order is ordinal in $cultureName; actual=" + ($actual -join '|'))
+            }
+        }
+        finally { [System.Globalization.CultureInfo]::CurrentCulture = $savedCulture }
+    }
+
     if ($failures.Count -gt 0) {
         throw ('ADVERSARIAL FAILURES: ' + ($failures -join ', '))
     }

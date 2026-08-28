@@ -51,7 +51,13 @@ function Get-PolicyValues([object] $Policy, [string] $PropertyName) {
     return @($property.Value | ForEach-Object { [string] $_ })
 }
 
-function Get-ControllingRoleConfiguration([object] $Policy, [string] $Category = 'POLICY') {
+function Get-OrdinalSortedStrings([string[]] $Values) {
+    [string[]] $sorted = @($Values)
+    [System.Array]::Sort($sorted, [System.StringComparer]::Ordinal)
+    return $sorted
+}
+
+function Get-ControllingRoleConfiguration([object] $Policy, [string] $Root, [string] $Category = 'POLICY') {
     $artifactProperty = $Policy.PSObject.Properties['controlling_artifacts']
     $hashProperty = $Policy.PSObject.Properties['controlling_hashes']
     if ($null -eq $artifactProperty -or $null -eq $artifactProperty.Value -or $null -eq $hashProperty -or $null -eq $hashProperty.Value) {
@@ -81,7 +87,7 @@ function Get-ControllingRoleConfiguration([object] $Policy, [string] $Category =
 
     $orderProperty = $Policy.PSObject.Properties['controlling_role_order']
     if ($null -eq $orderProperty) {
-        $roles = @($artifactRoles | Sort-Object -CaseSensitive)
+        $roles = Get-OrdinalSortedStrings $artifactRoles
     }
     else {
         if ($null -eq $orderProperty.Value) {
@@ -102,6 +108,26 @@ function Get-ControllingRoleConfiguration([object] $Policy, [string] $Category =
         }
     }
 
+    $resolvedRoot = [System.IO.Path]::GetFullPath($Root)
+    $rootPrefix = if ($resolvedRoot.EndsWith([System.IO.Path]::DirectorySeparatorChar)) { $resolvedRoot } else { $resolvedRoot + [System.IO.Path]::DirectorySeparatorChar }
+    $artifactPaths = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
+    $artifactFullPaths = [System.Collections.Generic.Dictionary[string, string]]::new([System.StringComparer]::Ordinal)
+    foreach ($role in $roles) {
+        $artifact = $artifactProperty.Value.PSObject.Properties[$role]
+        $artifactPath = if ($null -eq $artifact -or $null -eq $artifact.Value) { $null } else { ConvertTo-SafeRelativePath ([string] $artifact.Value.repository_relative_source_path) }
+        if ($null -eq $artifactPath) {
+            Add-Blocker $Category 'tools/public_archive_policy.json' 'controlling-artifact-path-unsafe'
+            return $null
+        }
+        $artifactFullPath = [System.IO.Path]::GetFullPath((Join-Path $resolvedRoot $artifactPath))
+        if (-not $artifactFullPath.StartsWith($rootPrefix, [System.StringComparison]::OrdinalIgnoreCase)) {
+            Add-Blocker $Category 'tools/public_archive_policy.json' 'controlling-artifact-path-escaped-root'
+            return $null
+        }
+        $artifactPaths.Add($role, $artifactPath)
+        $artifactFullPaths.Add($role, $artifactFullPath)
+    }
+
     $anonymousRoleProperty = $Policy.PSObject.Properties['anonymous_candidate_role']
     if ($null -eq $anonymousRoleProperty) {
         $candidateRoles = @($roles | Where-Object { $_ -clike 'Candidate-*' })
@@ -118,7 +144,7 @@ function Get-ControllingRoleConfiguration([object] $Policy, [string] $Category =
             return $null
         }
     }
-    return [pscustomobject]@{ Roles = @($roles); AnonymousCandidateRole = $anonymousRole }
+    return [pscustomobject]@{ Roles = @($roles); AnonymousCandidateRole = $anonymousRole; ArtifactPaths = $artifactPaths; ArtifactFullPaths = $artifactFullPaths }
 }
 
 function Test-PolicyPattern([string] $RelativePath, [string[]] $Patterns) {
@@ -583,7 +609,7 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
         Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'parse'
         return
     }
-    $controllingRoles = Get-ControllingRoleConfiguration $Policy 'SNAPSHOT_METADATA'
+    $controllingRoles = Get-ControllingRoleConfiguration $Policy $Root 'SNAPSHOT_METADATA'
     if ($null -eq $controllingRoles) { return }
     $snapshotLockProperty = $Policy.PSObject.Properties['snapshot_lock']
     if ($null -eq $snapshotLockProperty -or $null -eq $snapshotLockProperty.Value) {
@@ -669,6 +695,7 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
     foreach ($role in $controllingRoles.Roles) {
         $controlRow = @($controllingRows | Where-Object role -ceq $role)
         $metadataProperty = $metadata.controlling_artifacts.PSObject.Properties[$role]
+        $policyArtifactPath = $controllingRoles.ArtifactPaths[$role]
         $policyArtifactProperty = $Policy.controlling_artifacts.PSObject.Properties[$role]
         $policyHashProperty = $Policy.controlling_hashes.PSObject.Properties[$role]
         if ($controlRow.Count -ne 1 -or $null -eq $metadataProperty -or $null -eq $policyArtifactProperty -or $null -eq $policyHashProperty) {
@@ -679,7 +706,7 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
         if ([string] $metadataProperty.Value.path -cne [string] $row.repository_relative_source_path -or
             [string] $metadataProperty.Value.sha256 -cne ([string] $row.sha256).ToUpperInvariant() -or
             [string] $metadataProperty.Value.status -cne [string] $row.publication_status -or
-            [string] $row.repository_relative_source_path -cne [string] $policyArtifactProperty.Value.repository_relative_source_path -or
+            [string] $row.repository_relative_source_path -cne $policyArtifactPath -or
             [string] $row.publication_status -cne [string] $policyArtifactProperty.Value.publication_status -or
             -not [string]::Equals([string] $row.sha256, [string] $policyHashProperty.Value, [System.StringComparison]::OrdinalIgnoreCase)) {
             Add-Blocker 'SNAPSHOT_METADATA' $relativePath ('control-binding-' + $role)
@@ -986,15 +1013,14 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
                     continue
                 }
             }
-            $historicalRoles = Get-ControllingRoleConfiguration $historicalPolicy 'HISTORY_POLICY'
+            $historicalRoles = Get-ControllingRoleConfiguration $historicalPolicy $materialized.ContentRoot 'HISTORY_POLICY'
             if ($null -eq $historicalRoles) { continue }
             if ($newPaths.Count -gt 0) {
                 Test-TrackedPolicy $materialized.ContentRoot @($newPaths) $historicalPolicy
                 Test-TextControls $materialized.ContentRoot @($newPaths) $historicalPolicy
                 Invoke-SensitiveScanner $TrustedRoot $materialized.ContentRoot @($newPaths) 'HISTORY' ([int64] $historicalPolicy.maximum_file_bytes)
             }
-            $historicalCandidate = $historicalPolicy.controlling_artifacts.PSObject.Properties[$historicalRoles.AnonymousCandidateRole]
-            $historicalCandidatePath = if ($null -eq $historicalCandidate -or $null -eq $historicalCandidate.Value) { '' } else { ConvertTo-SafeRelativePath ([string] $historicalCandidate.Value.repository_relative_source_path) }
+            $historicalCandidatePath = $historicalRoles.ArtifactPaths[$historicalRoles.AnonymousCandidateRole]
             $historicalCandidateDirectory = if ([string]::IsNullOrEmpty($historicalCandidatePath)) { '' } else { (Split-Path -Parent $historicalCandidatePath).Replace('\', '/') }
             $historicalCandidateDiffers = -not [string]::IsNullOrEmpty($historicalCandidateDirectory) -and @($newPaths | Where-Object { $_.StartsWith($historicalCandidateDirectory + '/', [System.StringComparison]::Ordinal) }).Count -gt 0
             if (($historicalCandidateDiffers -or $hasReleaseManifest) -and -not [string]::IsNullOrEmpty($historicalCandidateDirectory) -and (Test-Path -LiteralPath (Join-Path $materialized.ContentRoot $historicalCandidateDirectory) -PathType Container)) {
@@ -1149,18 +1175,9 @@ except Exception:
 }
 
 function Test-CandidateAnonymity([string] $Root, [object] $Policy) {
-    $controllingRoles = Get-ControllingRoleConfiguration $Policy 'ANONYMITY'
+    $controllingRoles = Get-ControllingRoleConfiguration $Policy $Root 'ANONYMITY'
     if ($null -eq $controllingRoles) { return }
-    $candidateProperty = $Policy.controlling_artifacts.PSObject.Properties[$controllingRoles.AnonymousCandidateRole]
-    if ($null -eq $candidateProperty -or $null -eq $candidateProperty.Value) {
-        Add-Blocker 'ANONYMITY' 'tools/public_archive_policy.json' 'anonymous-candidate-artifact-missing'
-        return
-    }
-    $candidateRelativePath = ConvertTo-SafeRelativePath ([string] $candidateProperty.Value.repository_relative_source_path)
-    if ($null -eq $candidateRelativePath) {
-        Add-Blocker 'ANONYMITY' 'tools/public_archive_policy.json' 'anonymous-candidate-path-invalid'
-        return
-    }
+    $candidateRelativePath = $controllingRoles.ArtifactPaths[$controllingRoles.AnonymousCandidateRole]
     $candidateDirectory = (Split-Path -Parent $candidateRelativePath).Replace('\', '/')
     if ([string]::IsNullOrEmpty($candidateDirectory)) {
         Add-Blocker 'ANONYMITY' $candidateRelativePath 'anonymous-candidate-directory-invalid'
@@ -1207,7 +1224,7 @@ function Test-CandidateAnonymity([string] $Root, [object] $Policy) {
     if (-not $anonymousAuthorFound) {
         Add-Blocker 'ANONYMITY' $candidateTexRelativePath 'missing-anonymous-author-state'
     }
-    $candidatePdf = Join-Path $Root $candidateRelativePath
+    $candidatePdf = $controllingRoles.ArtifactFullPaths[$controllingRoles.AnonymousCandidateRole]
     if (-not (Test-Path -LiteralPath $candidatePdf -PathType Leaf)) {
         Add-Blocker 'ANONYMITY' $candidateRelativePath 'missing'
         return
@@ -1267,17 +1284,16 @@ function Test-ControllingArtifacts([string] $Root, [object] $Policy) {
         Add-Blocker 'CONTROLLING_ARTIFACT' $relativePath 'parse'
         return
     }
-    $controllingRoles = Get-ControllingRoleConfiguration $Policy 'CONTROLLING_ARTIFACT'
+    $controllingRoles = Get-ControllingRoleConfiguration $Policy $Root 'CONTROLLING_ARTIFACT'
     if ($null -eq $controllingRoles) { return }
     $expected = [ordered]@{}
     foreach ($role in $controllingRoles.Roles) {
-        $artifact = $Policy.controlling_artifacts.PSObject.Properties[$role]
         $hash = $Policy.controlling_hashes.PSObject.Properties[$role]
-        if ($null -eq $artifact -or $null -eq $artifact.Value -or $null -eq $hash -or $null -eq $hash.Value) {
+        if ($null -eq $hash -or $null -eq $hash.Value) {
             Add-Blocker 'CONTROLLING_ARTIFACT' $relativePath ('policy-' + $role)
             continue
         }
-        $expected[$role] = [pscustomobject]@{ Path = [string] $artifact.Value.repository_relative_source_path; Hash = [string] $hash.Value }
+        $expected[$role] = [pscustomobject]@{ Path = $controllingRoles.ArtifactPaths[$role]; FullPath = $controllingRoles.ArtifactFullPaths[$role]; Hash = [string] $hash.Value }
     }
     if ($rows.Count -ne $expected.Count) { Add-Blocker 'CONTROLLING_ARTIFACT' $relativePath 'row-count' }
     foreach ($entry in $expected.GetEnumerator()) {
@@ -1295,7 +1311,7 @@ function Test-ControllingArtifacts([string] $Root, [object] $Policy) {
             Add-Blocker 'CONTROLLING_ARTIFACT' $relativePath ('locked-hash-' + $entry.Key)
             continue
         }
-        $artifactPath = Join-Path $Root $entry.Value.Path
+        $artifactPath = $entry.Value.FullPath
         if (-not (Test-Path -LiteralPath $artifactPath -PathType Leaf) -or
             -not [string]::Equals((Get-Sha256 $artifactPath), [string] $entry.Value.Hash, [System.StringComparison]::OrdinalIgnoreCase)) {
             Add-Blocker 'CONTROLLING_ARTIFACT' $entry.Value.Path ('artifact-hash-' + $entry.Key)
@@ -1425,7 +1441,7 @@ try {
                     }
                     if ($null -ne $policy) {
                         $verificationStage = 'controlling-policy'
-                        $null = Get-ControllingRoleConfiguration $policy
+                        $null = Get-ControllingRoleConfiguration $policy $indexContentRoot
                         $verificationStage = 'tracked-policy'
                         Test-TrackedPolicy $indexContentRoot $tracked $policy
                         $verificationStage = 'controlling-artifacts'
