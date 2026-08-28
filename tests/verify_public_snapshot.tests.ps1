@@ -988,6 +988,28 @@ try {
             }
         }
 
+        Test-Case 'verifier preserves the exact policy freeze string across nonlocal offsets' {
+            $root = New-MutationFixture 'metadata-freeze-nonlocal-offset'
+            $nonlocalFreeze = '2026-08-27T16:07:30.1617434+02:00'
+            $recordRelativePath = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+            $recordPath = Join-Path $root $recordRelativePath
+            $recordRaw = [System.IO.File]::ReadAllText($recordPath).Replace('2026-08-27T22:07:30.1617434+08:00', $nonlocalFreeze)
+            Update-PublicPayload $root $recordRelativePath $recordRaw
+            Write-SnapshotMetadata $root
+            foreach ($relativePath in @('tools/public_archive_policy.json', 'manifests/SNAPSHOT_METADATA.json')) {
+                $path = Join-Path $root $relativePath
+                $raw = [System.IO.File]::ReadAllText($path)
+                $raw = $raw.Replace('2026-08-27T22:07:30.1617434+08:00', $nonlocalFreeze)
+                Write-Utf8File $path $raw
+            }
+            Write-ReleaseChecksums $root
+            $null = Invoke-Git $root @('add', '--all')
+            $result = Invoke-Tool $verifierPath $root
+            $observedCategories = @([regex]::Matches($result.Output, '\[[A-Z_]+\]') | ForEach-Object { $_.Value }) -join ','
+            Assert-Equal 0 $result.ExitCode "matching raw policy and metadata freeze strings are host-time-zone independent; observed categories: $observedCategories; verifier output: $($result.Output)"
+            Assert-Contains $result.Output 'blockers=0' 'nonlocal-offset fixture has no blockers'
+        }
+
         foreach ($ledgerName in @('PUBLIC_FILE_MANIFEST.tsv', 'EXCLUSION_LEDGER.tsv', 'THIRD_PARTY_LEDGER.tsv', 'CONTROLLING_ARTIFACTS.tsv')) {
             Test-Case "verifier rejects wrong locked ledger hash $ledgerName" {
                 Invoke-MutationTest ('metadata-hash-' + $ledgerName.Replace('.', '-')) 'SNAPSHOT_METADATA' {
@@ -1048,6 +1070,22 @@ try {
                 $relativePath = 'paper/milestones/unapproved.pdf'
                 $fullPath = Join-Path $root $relativePath
                 New-MinimalPdf $fullPath 'Legacy milestone fixture' 'Anonymous'
+                $hash = Get-Hash $fullPath
+                $bytes = (Get-Item -LiteralPath $fullPath).Length
+                $manifestPath = Join-Path $root 'manifests/PUBLIC_FILE_MANIFEST.tsv'
+                $manifest = [System.IO.File]::ReadAllText($manifestPath).TrimEnd("`r", "`n")
+                Write-Utf8File $manifestPath ($manifest + "`n$relativePath`t$relativePath`t$hash`t$hash`t$bytes`t$bytes`tPUBLIC_BYTE_IDENTICAL`tNONE`n")
+                Write-ReleaseChecksums $root
+            }
+        }
+
+
+        Test-Case 'verifier rejects nested binary paths outside the exporter leaf-only allowlist' {
+            Invoke-MutationTest 'nested-binary-path' 'THIRD_PARTY_BINARY' {
+                param($root)
+                $relativePath = 'paper/master_r10/figures/nested/unapproved.pdf'
+                $fullPath = Join-Path $root $relativePath
+                New-MinimalPdf $fullPath 'Nested binary fixture' 'Anonymous'
                 $hash = Get-Hash $fullPath
                 $bytes = (Get-Item -LiteralPath $fullPath).Length
                 $manifestPath = Join-Path $root 'manifests/PUBLIC_FILE_MANIFEST.tsv'

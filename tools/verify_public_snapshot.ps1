@@ -58,11 +58,27 @@ function Test-PolicyPattern([string] $RelativePath, [string[]] $Patterns) {
     return $false
 }
 
+function Test-ConstrainedBinaryPattern([string] $RelativePath, [string] $Pattern) {
+    $pathSeparator = $RelativePath.LastIndexOf('/')
+    $patternSeparator = $Pattern.LastIndexOf('/')
+    if ($pathSeparator -lt 0 -or $patternSeparator -lt 0) { return $false }
+    $pathDirectory = $RelativePath.Substring(0, $pathSeparator)
+    $patternDirectory = $Pattern.Substring(0, $patternSeparator)
+    if (-not [string]::Equals($pathDirectory, $patternDirectory, [System.StringComparison]::OrdinalIgnoreCase)) {
+        return $false
+    }
+    $pathLeaf = $RelativePath.Substring($pathSeparator + 1)
+    $patternLeaf = $Pattern.Substring($patternSeparator + 1)
+    return $pathLeaf -like $patternLeaf
+}
+
 function Test-AllowedBinaryPath([string] $RelativePath, [object] $Policy) {
     foreach ($allowedPath in (Get-PolicyValues $Policy 'allowed_milestone_files')) {
         if ([string]::Equals($RelativePath, $allowedPath, [System.StringComparison]::Ordinal)) { return $true }
     }
-    if (Test-PolicyPattern $RelativePath (Get-PolicyValues $Policy 'allowed_binary_path_patterns')) { return $true }
+    foreach ($pattern in (Get-PolicyValues $Policy 'allowed_binary_path_patterns')) {
+        if (Test-ConstrainedBinaryPattern $RelativePath $pattern) { return $true }
+    }
     return $false
 }
 
@@ -467,11 +483,15 @@ function Get-SourceInventoryDigest([object[]] $PublicRows, [object[]] $ExcludedR
     return Get-Sha256Bytes ([System.Text.UTF8Encoding]::new($false).GetBytes(($lines -join "`n") + "`n"))
 }
 
-function Get-IsoPolicyFreezeTime([object] $SnapshotLock) {
-    $value = $SnapshotLock.source_freeze_time
-    if ($value -is [System.DateTime]) { return ([System.DateTime] $value).ToString('o') }
-    if ($value -is [System.DateTimeOffset]) { return ([System.DateTimeOffset] $value).ToString('o') }
-    return [string] $value
+function Get-RawPolicyFreezeTime([string] $Root) {
+    $policyPath = Join-Path $Root 'tools/public_archive_policy.json'
+    try {
+        $policyRaw = [System.IO.File]::ReadAllText($policyPath)
+        $freezeMatches = [regex]::Matches($policyRaw, '"source_freeze_time"\s*:\s*"(?<freeze>[^"\r\n]+)"')
+        if ($freezeMatches.Count -eq 1) { return [string] $freezeMatches[0].Groups['freeze'].Value }
+    }
+    catch { }
+    return $null
 }
 
 function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
@@ -499,8 +519,13 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
         return
     }
     $snapshotLock = $snapshotLockProperty.Value
-    $expectedFreeze = Get-IsoPolicyFreezeTime $snapshotLock
-    if ($raw -notmatch '"freeze_time"\s*:\s*"(?<freeze>[^"]+)"' -or [string] $matches['freeze'] -cne $expectedFreeze) {
+    $freezeProperty = $snapshotLock.PSObject.Properties['source_freeze_time']
+    if ($null -eq $freezeProperty -or $null -eq $freezeProperty.Value) {
+        Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'policy-lock-freeze-time'
+        return
+    }
+    $expectedFreeze = Get-RawPolicyFreezeTime $Root
+    if ([string]::IsNullOrEmpty($expectedFreeze) -or $raw -notmatch '"freeze_time"\s*:\s*"(?<freeze>[^"]+)"' -or [string] $matches['freeze'] -cne $expectedFreeze) {
         Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'freeze-time'
     }
     if ([int] $metadata.schema_version -ne 1 -or [int] $snapshotLock.schema_version -ne 1) {

@@ -50,7 +50,8 @@ try {
         'audit/topic/source_material/full.txt',
         'paper/master_r10/iclr2027_conference.sty',
         'paper/master_r10/main.pdf',
-        'paper/master_r10/figures/theory_summary.png'
+        'paper/master_r10/figures/theory_summary.png',
+        'paper/master_r10/figures/nested/unapproved.png'
     )
     foreach ($relativePath in $paths) {
         $fullPath = Join-Path $fixtureRoot $relativePath
@@ -100,7 +101,8 @@ try {
         'audit/topic/source/full.txt',
         'audit/topic/sources/full.txt',
         'audit/topic/source_material/full.txt',
-        'paper/master_r10/iclr2027_conference.sty'
+        'paper/master_r10/iclr2027_conference.sty',
+        'paper/master_r10/figures/nested/unapproved.png'
     )
 
     function Test-PublicPath([string] $RelativePath) {
@@ -117,7 +119,17 @@ try {
         $isSensitivePattern = @($policy.sensitive_path_patterns) | Where-Object { $normalized -like ([string] $_) }
         $isExcludedFile = @($policy.file_exclusions) | Where-Object { $normalized.ToLowerInvariant() -eq ([string] $_).ToLowerInvariant() -or [System.IO.Path]::GetFileName($normalized).ToLowerInvariant() -eq ([string] $_).ToLowerInvariant() }
         $isAllowedBinary = @($policy.allowed_milestone_files) | Where-Object { $normalized.ToLowerInvariant() -eq ([string] $_).ToLowerInvariant() }
-        $isAllowedPattern = @($policy.allowed_binary_path_patterns) | Where-Object { $normalized -like ([string] $_) }
+        $isAllowedPattern = @($policy.allowed_binary_path_patterns) | Where-Object {
+            $pattern = [string] $_
+            $pathSeparator = $normalized.LastIndexOf('/')
+            $patternSeparator = $pattern.LastIndexOf('/')
+            if ($pathSeparator -lt 0 -or $patternSeparator -lt 0) { return $false }
+            $pathDirectory = $normalized.Substring(0, $pathSeparator)
+            $patternDirectory = $pattern.Substring(0, $patternSeparator)
+            $pathLeaf = $normalized.Substring($pathSeparator + 1)
+            $patternLeaf = $pattern.Substring($patternSeparator + 1)
+            [string]::Equals($pathDirectory, $patternDirectory, [System.StringComparison]::OrdinalIgnoreCase) -and $pathLeaf -like $patternLeaf
+        }
         $includedRoot = @($policy.included_roots) -contains $root
         $includedText = @($policy.text_extensions) -contains $extension
         $excludedExtension = @($policy.always_excluded_extensions) -contains $extension

@@ -39,7 +39,7 @@ A clean-history clone-equivalent check uses an actual no-local clone in a unique
 
 ```powershell
 $freshRoot = Join-Path ([System.IO.Path]::GetTempPath()) ('public snapshot fresh ' + [guid]::NewGuid().ToString('N'))
-git clone --quiet --no-local --branch archive/public-snapshot-v1 . $freshRoot
+git clone --quiet --no-local --single-branch --branch archive/public-snapshot-v1 . $freshRoot
 pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $freshRoot 'tools/scan_sensitive_content.ps1') -RepositoryRoot $freshRoot
 pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $freshRoot 'tools/verify_public_snapshot.ps1') -RepositoryRoot $freshRoot
 pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $freshRoot 'tests/verify_public_snapshot.tests.ps1')
