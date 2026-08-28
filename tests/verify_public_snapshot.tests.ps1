@@ -1431,6 +1431,55 @@ try {
             }
         }
 
+        foreach ($transitionCase in @('stale-checksum', 'valid-checksum')) {
+            Test-Case "verifier validates the first complete release-envelope transition: $transitionCase" {
+                $root = New-MutationFixture ('history-first-complete-envelope-' + $transitionCase)
+                $missingManifest = 'manifests/CONTROLLING_ARTIFACTS.tsv'
+                $missingManifestPath = Join-Path $root $missingManifest
+                $missingManifestBytes = [System.IO.File]::ReadAllBytes($missingManifestPath)
+                $savedIdentity = @($env:GIT_AUTHOR_NAME, $env:GIT_AUTHOR_EMAIL, $env:GIT_COMMITTER_NAME, $env:GIT_COMMITTER_EMAIL)
+                try {
+                    $env:GIT_AUTHOR_NAME = 'X-BoBoowen'
+                    $env:GIT_AUTHOR_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                    $env:GIT_COMMITTER_NAME = 'X-BoBoowen'
+                    $env:GIT_COMMITTER_EMAIL = 'X-BoBoowen@users.noreply.github.com'
+                    $null = Invoke-Git $root @('checkout', '--quiet', '--orphan', 'partial-pre-release-lineage')
+                    Remove-Item -LiteralPath $missingManifestPath -Force
+                    $null = Invoke-Git $root @('add', '--all')
+                    $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', 'five-file pre-release envelope')
+
+                    [System.IO.File]::WriteAllBytes($missingManifestPath, $missingManifestBytes)
+                    if ($transitionCase -eq 'stale-checksum') {
+                        $stalePath = Join-Path $root 'tests/public_archive_policy.tests.ps1'
+                        [System.IO.File]::AppendAllText($stalePath, "Write-Output 'stale transition fixture'`n", [System.Text.UTF8Encoding]::new($false))
+                    }
+                    $null = Invoke-Git $root @('add', '--all')
+                    $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', ('first complete release envelope ' + $transitionCase))
+
+                    if ($transitionCase -eq 'stale-checksum') {
+                        Write-ReleaseChecksums $root
+                        $null = Invoke-Git $root @('add', '--all')
+                        $null = Invoke-Git $root @('-c', 'core.hooksPath=NUL', 'commit', '--quiet', '-m', 'repair release checksum after transition')
+                    }
+                }
+                finally {
+                    $env:GIT_AUTHOR_NAME = $savedIdentity[0]
+                    $env:GIT_AUTHOR_EMAIL = $savedIdentity[1]
+                    $env:GIT_COMMITTER_NAME = $savedIdentity[2]
+                    $env:GIT_COMMITTER_EMAIL = $savedIdentity[3]
+                }
+                $result = Invoke-Tool $verifierPath $root
+                if ($transitionCase -eq 'stale-checksum') {
+                    Assert-True ($result.ExitCode -ne 0) 'first complete envelope with stale checksum fails closed'
+                    Assert-Contains $result.Output '[CHECKSUM]' "first complete envelope transition runs the checksum gate: $($result.Output)"
+                }
+                else {
+                    Assert-Equal 0 $result.ExitCode "first complete envelope with a valid inherited checksum passes: $($result.Output)"
+                    Assert-Contains $result.Output 'blockers=0' 'valid first complete envelope has no blockers'
+                }
+            }
+        }
+
         Test-Case 'verifier rejects unsafe content in an ancestor after a clean successor commit' {
             $root = New-MutationFixture 'history-unsafe-then-clean'
             $relativePath = 'docs/ancestor-only.md'

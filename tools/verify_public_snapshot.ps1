@@ -1071,12 +1071,14 @@ function Test-GitHistory([string] $RepositoryRoot, [string] $TrustedRoot, [objec
                 Add-Blocker 'HISTORY_ENVELOPE_PARTIAL' 'manifests' 'partial-release-envelope'
             }
         }
+        $establishesFirstCompleteEnvelope = -not $lineageReleaseEstablished -and $hasCompleteReleaseEnvelope
         $releaseEstablishedByCommit[$commit] = $lineageReleaseEstablished -or $hasCompleteReleaseEnvelope
         $changedPaths = @(& git -c core.quotePath=false -C $RepositoryRoot diff-tree --root -m --no-commit-id --name-only -r $commit 2>$null)
         $historyDiffValid = $LASTEXITCODE -eq 0
         $isReleaseCommit = $historyDiffValid -and (
             $changedPaths -contains 'manifests/SNAPSHOT_METADATA.json' -or
             $changedPaths -contains 'manifests/SHA256SUMS.txt' -or
+            $establishesFirstCompleteEnvelope -or
             ($isRootCommit -and $hasCompleteReleaseEnvelope)
         )
         if (-not $historyDiffValid -or $commitFields.Count -eq 0) {
