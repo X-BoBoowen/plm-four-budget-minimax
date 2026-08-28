@@ -40,8 +40,10 @@ function New-FixturePolicy([string] $Path, [hashtable] $Properties = @{}) {
     foreach ($entry in $Properties.GetEnumerator()) {
         $policy | Add-Member -NotePropertyName $entry.Key -NotePropertyValue $entry.Value -Force
     }
-    $policy.controlling_hashes.'Master-R10' = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $source 'paper/master_r10/main.pdf')).Hash.ToUpperInvariant()
-    $policy.controlling_hashes.'Candidate-C8' = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $source 'paper/iclr2027_candidate_c8/main.pdf')).Hash.ToUpperInvariant()
+    $policy.controlling_hashes = [pscustomobject]@{
+        'Master-R10' = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $source 'paper/master_r10/main.pdf')).Hash.ToUpperInvariant()
+        'Candidate-C8' = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $source 'paper/iclr2027_candidate_c8/main.pdf')).Hash.ToUpperInvariant()
+    }
     $policy.controlling_artifacts = [pscustomobject]@{
         'Master-R10' = [pscustomobject]@{
             repository_relative_source_path = 'paper/master_r10/main.pdf'
@@ -52,6 +54,8 @@ function New-FixturePolicy([string] $Path, [hashtable] $Properties = @{}) {
             publication_status = 'current anonymous conference candidate; submission-readiness audit pending'
         }
     }
+    $policy.controlling_role_order = @('Master-R10', 'Candidate-C8')
+    $policy.anonymous_candidate_role = 'Candidate-C8'
     $sourceFiles = @(Get-ChildItem -LiteralPath $source -File -Recurse -Force)
     [int64] $sourceBytes = 0
     foreach ($sourceFile in $sourceFiles) { $sourceBytes += [int64] $sourceFile.Length }
@@ -242,6 +246,48 @@ try {
         $manifestText = (Get-ChildItem -LiteralPath (Join-Path $destination 'manifests') -File | ForEach-Object { [System.IO.File]::ReadAllText($_.FullName) }) -join "`n"
         Assert-True (-not $manifestText.Contains($privateEmail)) 'private email path is absent from all manifests'
         Assert-True (-not $manifestText.Contains($credentialName)) 'credential-shaped path is absent from all manifests'
+    }
+
+    Invoke-Case 'P1-2a binds an excluded sensitive freeze record without publishing it' {
+        $caseRoot = Join-Path $fixtureRoot 'sensitive-freeze-record'
+        $source = Join-Path $caseRoot 'source'
+        $destination = Join-Path $caseRoot 'destination'
+        $policyPath = Join-Path $caseRoot 'policy.json'
+        $freezeTime = '2026-08-27T22:07:30.1617434+08:00'
+        $privateUnc = '\\' + 'PRIVATE-HOST\share\state.md'
+        Write-Utf8 $source 'PROJECT_STATE.md' "Frozen at: ``$freezeTime```nprivate pointer: $privateUnc`n"
+        New-FixturePolicy $policyPath
+        $policy = Get-Content -Raw -LiteralPath $policyPath | ConvertFrom-Json
+        $policy.snapshot_lock.source_freeze_record = 'PROJECT_STATE.md'
+        $sourceFiles = @(Get-ChildItem -LiteralPath $source -File -Recurse -Force)
+        [int64] $sourceBytes = 0
+        foreach ($sourceFile in $sourceFiles) { $sourceBytes += [int64] $sourceFile.Length }
+        $policy.snapshot_lock.source_file_count = $sourceFiles.Count
+        $policy.snapshot_lock.source_bytes = $sourceBytes
+        [System.IO.File]::WriteAllText($policyPath, ($policy | ConvertTo-Json -Depth 20), [System.Text.UTF8Encoding]::new($false))
+        $recordPath = Join-Path $source 'PROJECT_STATE.md'
+        $recordHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $recordPath).Hash
+        $recordBytes = (Get-Item -LiteralPath $recordPath).Length
+
+        $null = & $exporterPath -SourceRoot $source -DestinationRoot $destination -PolicyPath $policyPath
+        Assert-True (-not (Test-Path -LiteralPath (Join-Path $destination 'PROJECT_STATE.md'))) 'sensitive freeze record payload is not published'
+        $metadata = Get-Content -Raw -LiteralPath (Join-Path $destination 'manifests/SNAPSHOT_METADATA.json') | ConvertFrom-Json
+        Assert-Equal 'PROJECT_STATE.md' ([string] $metadata.authoritative_source.record_locator) 'metadata keeps the real authority locator'
+        Assert-Equal $recordHash ([string] $metadata.authoritative_source.record_sha256) 'metadata binds the original authority hash'
+        Assert-Equal $recordBytes ([int64] $metadata.authoritative_source.record_bytes) 'metadata binds the original authority bytes'
+        $excludedRows = @(Import-Csv -Delimiter "`t" -LiteralPath (Join-Path $destination 'manifests/EXCLUSION_LEDGER.tsv'))
+        $authorityRows = @($excludedRows | Where-Object { $_.source_sha256 -ceq $recordHash -and [int64] $_.bytes -eq $recordBytes })
+        Assert-Equal 1 $authorityRows.Count 'one opaque exclusion row authenticates the authority record'
+        Assert-Equal 'EXCLUDED_SENSITIVE' ([string] $authorityRows[0].exclusion_class) 'authority record remains sensitively excluded'
+
+        foreach ($tamper in @('time', 'locator')) {
+            $tamperedPolicyPath = Join-Path $caseRoot ("policy-$tamper.json")
+            $tampered = Get-Content -Raw -LiteralPath $policyPath | ConvertFrom-Json
+            if ($tamper -eq 'time') { $tampered.snapshot_lock.source_freeze_time = '2026-08-27T22:07:30.1617434+00:00' }
+            else { $tampered.snapshot_lock.source_freeze_record = 'missing-authority.md' }
+            [System.IO.File]::WriteAllText($tamperedPolicyPath, ($tampered | ConvertTo-Json -Depth 20), [System.Text.UTF8Encoding]::new($false))
+            Assert-True (Invoke-ExporterFails $source (Join-Path $caseRoot ("destination-$tamper")) $tamperedPolicyPath) "forged freeze $tamper fails closed"
+        }
     }
 
     Invoke-Case 'P1-3 centralizes expanded sensitive-path and credential handling' {

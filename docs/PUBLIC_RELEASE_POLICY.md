@@ -10,7 +10,7 @@ The snapshot exporter and policy are public:
 - [public_archive_policy.json](../tools/public_archive_policy.json); and
 - archive-policy/exporter tests under [`tests/`](../tests/).
 
-The generated scientific payload is bound by [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) and authenticated at row level by [PUBLIC_FILE_MANIFEST.tsv](../manifests/PUBLIC_FILE_MANIFEST.tsv), [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv), [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv), and [SHA256SUMS.txt](../manifests/SHA256SUMS.txt).
+The generated scientific payload is bound by [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) and authenticated at row level by [PUBLIC_FILE_MANIFEST.tsv](../manifests/PUBLIC_FILE_MANIFEST.tsv), [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv), [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv), and [SHA256SUMS.txt](../manifests/SHA256SUMS.txt). When the authoritative freeze record itself is sensitively excluded, the exporter records its original SHA-256 and byte count, and the verifier requires those values to bind uniquely to the corresponding sensitive exclusion row without publishing the record.
 
 ## Inclusion rules
 
@@ -54,7 +54,7 @@ When safe sanitization is not possible, exclude the payload and ledger the termi
 
 ## Documentation overlay and immutable manifests
 
-The snapshot manifests describe 3,035 scientific payload rows created by the exporter. Public-facing guide, status, rights, and release-policy files added afterward form a documentation overlay. They are intentionally not inserted retroactively into the generated payload manifest.
+The snapshot manifests describe 3,087 scientific payload rows created by the exporter. Public-facing guide, status, rights, and release-policy files added afterward form a documentation overlay. They are intentionally not inserted retroactively into the generated payload manifest.
 
 Do not hand-edit a generated manifest to make it match later documentation. That would erase the distinction between exported payload and public wrapper. Verify both layers through the default history-aware publication gate and the committed checksums appropriate to each layer. The gate checks every commit reachable from the publication `HEAD` in addition to the current index and tracked working-tree views.
 
@@ -77,12 +77,12 @@ Old terminals, failed routes, parks, zero-credit assets, and superseded manuscri
 
 ## Anonymous-submission separation
 
-Candidate-C8 is an anonymous manuscript; this public archive is a named record. The Candidate source/PDF must not be edited to link to this repository, public maintainer identity, release page, issue tracker, or another de-anonymizing locator.
+Candidate-C9 is an anonymous manuscript; this public archive is a named record. The Candidate source/PDF must not be edited to link to this repository, public maintainer identity, release page, issue tracker, or another de-anonymizing locator.
 
 Public documentation must remain outside the Candidate tree. A public release does not authorize submission, upload, OpenReview action, arXiv posting, or author disclosure. If an anonymous review process is active, its rules and de-anonymization restrictions control.
 
 ## Scientific and review boundaries
 
-The release is a research record, not a statement of peer review, acceptance, priority, collision-free novelty, or submission readiness. AI-assisted review evidence remains labeled as AI evidence. The current formal state and next gate are maintained in [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md).
+The release is a research record, not evidence of submission, peer review, acceptance, novelty, priority, an OpenReview action, an arXiv posting, or submission readiness. AI-assisted review evidence remains labeled as AI evidence. Master-R11/Candidate-C9 control; Master-R10/Candidate-C8 remain immutable historical lineage. Formal progress remains 92%, 95% is not adopted, and independent-human verification and author sign-off remain pending. The current formal state and next gate are maintained in [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md).
 
 Rights are separate from release eligibility: see [LICENSE](../LICENSE), [CONTENT_RIGHTS.md](../CONTENT_RIGHTS.md), and [THIRD_PARTY_NOTICE.md](../THIRD_PARTY_NOTICE.md).

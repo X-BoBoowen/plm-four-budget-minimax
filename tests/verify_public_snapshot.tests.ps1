@@ -166,7 +166,7 @@ function Get-InventoryDigest([object[]] $PublicRows, [object[]] $ExcludedRows) {
     return Get-BytesHash ([System.Text.UTF8Encoding]::new($false).GetBytes(($lines -join "`n") + "`n"))
 }
 
-function Write-SnapshotMetadata([string] $Root) {
+function Write-SnapshotMetadata([string] $Root, [string] $FreezeRecordSha256 = '', [int64] $FreezeRecordBytes = -1) {
     $publicRows = @(Import-Csv -Delimiter "`t" -LiteralPath (Join-Path $Root 'manifests/PUBLIC_FILE_MANIFEST.tsv'))
     $excludedRows = @(Import-Csv -Delimiter "`t" -LiteralPath (Join-Path $Root 'manifests/EXCLUSION_LEDGER.tsv'))
     $thirdPartyRows = @(Import-Csv -Delimiter "`t" -LiteralPath (Join-Path $Root 'manifests/THIRD_PARTY_LEDGER.tsv'))
@@ -186,11 +186,16 @@ function Write-SnapshotMetadata([string] $Root) {
             status = [string] $row.publication_status
         }
     }
+    $freezeRecordPath = Join-Path $Root 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+    if ([string]::IsNullOrEmpty($FreezeRecordSha256)) { $FreezeRecordSha256 = Get-Hash $freezeRecordPath }
+    if ($FreezeRecordBytes -lt 0) { $FreezeRecordBytes = (Get-Item -LiteralPath $freezeRecordPath).Length }
     $metadata = [ordered]@{
         schema_version = 1
         authoritative_source = [ordered]@{
             freeze_time = '2026-08-27T22:07:30.1617434+08:00'
             record_locator = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+            record_sha256 = $FreezeRecordSha256
+            record_bytes = $FreezeRecordBytes
             file_count = $publicRows.Count + $excludedRows.Count
             bytes = $sourceBytes
         }
@@ -366,6 +371,23 @@ function New-BaseFixture {
     Copy-Item -LiteralPath $policyPath -Destination (Join-Path $baseFixture 'tools/public_archive_policy.json')
     Copy-Item -LiteralPath (Join-Path $repoRoot 'paper/master_r10/main.pdf') -Destination (Join-Path $baseFixture 'paper/master_r10/main.pdf')
     Copy-Item -LiteralPath (Join-Path $repoRoot 'paper/iclr2027_candidate_c8/main.pdf') -Destination (Join-Path $baseFixture 'paper/iclr2027_candidate_c8/main.pdf')
+    $fixturePolicyPath = Join-Path $baseFixture 'tools/public_archive_policy.json'
+    $fixturePolicy = Get-Content -Raw -LiteralPath $fixturePolicyPath | ConvertFrom-Json
+    $fixtureMasterHash = Get-Hash (Join-Path $baseFixture 'paper/master_r10/main.pdf')
+    $fixtureCandidateHash = Get-Hash (Join-Path $baseFixture 'paper/iclr2027_candidate_c8/main.pdf')
+    $fixturePolicy.controlling_hashes = [pscustomobject]@{
+        'Master-R10' = $fixtureMasterHash
+        'Candidate-C8' = $fixtureCandidateHash
+    }
+    $fixturePolicy.controlling_artifacts = [pscustomobject]@{
+        'Master-R10' = [pscustomobject]@{ repository_relative_source_path = 'paper/master_r10/main.pdf'; publication_status = 'controlling technical master' }
+        'Candidate-C8' = [pscustomobject]@{ repository_relative_source_path = 'paper/iclr2027_candidate_c8/main.pdf'; publication_status = 'current anonymous conference candidate; submission-readiness audit pending' }
+    }
+    $fixturePolicy.controlling_role_order = @('Master-R10', 'Candidate-C8')
+    $fixturePolicy.anonymous_candidate_role = 'Candidate-C8'
+    $fixturePolicy.snapshot_lock.source_freeze_time = '2026-08-27T22:07:30.1617434+08:00'
+    $fixturePolicy.snapshot_lock.source_freeze_record = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+    Write-Utf8File $fixturePolicyPath (($fixturePolicy | ConvertTo-Json -Depth 20) + "`n")
 
     Write-Utf8File (Join-Path $baseFixture '.gitattributes') "* -text -whitespace`n"
     Write-Utf8File (Join-Path $baseFixture '.gitignore') ".env`n"
@@ -1033,7 +1055,7 @@ try {
             }
         }
 
-        foreach ($metadataCase in @('public-count', 'source-count', 'source-bytes', 'histogram', 'inventory-digest', 'freeze-time')) {
+        foreach ($metadataCase in @('public-count', 'source-count', 'source-bytes', 'histogram', 'inventory-digest', 'freeze-time', 'freeze-locator')) {
             Test-Case "verifier rejects snapshot metadata mutation $metadataCase" {
                 Invoke-MutationTest ('metadata-field-' + $metadataCase) 'SNAPSHOT_METADATA' {
                     param($root)
@@ -1052,9 +1074,62 @@ try {
                             Write-ReleaseChecksums $root
                             return
                         }
+                        'freeze-locator' { $metadata.authoritative_source.record_locator = 'strategy/forged-authority.md' }
                     }
                     Write-Utf8File $path (($metadata | ConvertTo-Json -Depth 10) + "`n")
                     Write-ReleaseChecksums $root
+                }
+            }
+        }
+
+        Test-Case 'verifier rejects a forged authoritative freeze-record hash' {
+            Invoke-MutationTest 'metadata-freeze-record-forged-hash' 'SNAPSHOT_METADATA' {
+                param($root)
+                $path = Join-Path $root 'manifests/SNAPSHOT_METADATA.json'
+                $metadata = Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+                $metadata.authoritative_source.record_sha256 = 'F' * 64
+                Write-Utf8File $path (($metadata | ConvertTo-Json -Depth 10) + "`n")
+                Write-ReleaseChecksums $root
+            }
+        }
+
+        foreach ($excludedCase in @('clean', 'missing-row', 'wrong-hash', 'non-sensitive')) {
+            Test-Case "verifier binds an excluded authoritative freeze record: $excludedCase" {
+                $root = New-MutationFixture ('metadata-freeze-record-excluded-' + $excludedCase)
+                $recordRelativePath = 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md'
+                $recordPath = Join-Path $root $recordRelativePath
+                $recordHash = Get-Hash $recordPath
+                $recordBytes = (Get-Item -LiteralPath $recordPath).Length
+                $manifestPath = Join-Path $root 'manifests/PUBLIC_FILE_MANIFEST.tsv'
+                $manifestLines = @(Get-Content -LiteralPath $manifestPath | Where-Object { -not $_.StartsWith($recordRelativePath + "`t", [System.StringComparison]::Ordinal) })
+                Write-Utf8File $manifestPath (($manifestLines -join "`n") + "`n")
+                Remove-Item -LiteralPath $recordPath -Force
+                $ledgerPath = Join-Path $root 'manifests/EXCLUSION_LEDGER.tsv'
+                $ledgerLines = [System.Collections.Generic.List[string]](Get-Content -LiteralPath $ledgerPath)
+                $sensitiveIndex = -1
+                for ($index = 1; $index -lt $ledgerLines.Count; $index++) {
+                    $fields = $ledgerLines[$index].Split("`t")
+                    if ($fields[3] -ceq 'EXCLUDED_SENSITIVE') { $sensitiveIndex = $index; break }
+                }
+                Assert-True ($sensitiveIndex -gt 0) 'fixture has a sensitive exclusion row'
+                $fields = $ledgerLines[$sensitiveIndex].Split("`t")
+                $fields[1] = if ($excludedCase -eq 'wrong-hash') { 'E' * 64 } else { $recordHash }
+                $fields[2] = [string] $recordBytes
+                if ($excludedCase -eq 'non-sensitive') { $fields[3] = 'EXCLUDED_DUPLICATE'; $fields[4] = 'Exact duplicate payload excluded.' }
+                $ledgerLines[$sensitiveIndex] = $fields -join "`t"
+                if ($excludedCase -eq 'missing-row') { $ledgerLines.RemoveAt($sensitiveIndex) }
+                Write-Utf8File $ledgerPath (($ledgerLines -join "`n") + "`n")
+                Write-SnapshotMetadata $root $recordHash $recordBytes
+                Write-ReleaseChecksums $root
+                $null = Invoke-Git $root @('add', '--all')
+                $result = Invoke-Tool $verifierPath $root
+                if ($excludedCase -eq 'clean') {
+                    Assert-Equal 0 $result.ExitCode 'opaque sensitive exclusion row authenticates the absent authority record'
+                    Assert-Contains $result.Output 'blockers=0' 'clean excluded authority record passes'
+                }
+                else {
+                    Assert-True ($result.ExitCode -ne 0) "tampered excluded authority record fails closed: $excludedCase"
+                    Assert-Contains $result.Output '[SNAPSHOT_METADATA]' "tampered excluded authority record reports metadata blocker: $excludedCase"
                 }
             }
         }

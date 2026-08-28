@@ -9,15 +9,15 @@ The public archive supports four bounded forms of reproduction:
 3. regenerating the analytic theory figure; and
 4. running public archive-policy/exporter tests and selected public component validators.
 
-It does not support a clean rebuild or complete validation replay of current Master-R10/Candidate-C8. The missing dependencies are explicit below.
+It does not support a clean rebuild or complete validation replay of current Master-R11/Candidate-C9. The missing dependencies are explicit below.
 
 ## Verify hashes and counts
 
 From the repository root in PowerShell:
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/master_r10/main.pdf').Hash
-(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/iclr2027_candidate_c8/main.pdf').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/master_r11/main.pdf').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/iclr2027_candidate_c9/main.pdf').Hash
 
 $public = Import-Csv 'manifests/PUBLIC_FILE_MANIFEST.tsv' -Delimiter "`t"
 $excluded = Import-Csv 'manifests/EXCLUSION_LEDGER.tsv' -Delimiter "`t"
@@ -32,15 +32,15 @@ $thirdParty.Count -eq $metadata.accounting.third_party_count
 Expected controlling hashes:
 
 ```text
-Master-R10  02A2E29B82CEE800CC235BE03A72F59A19678E927BE07FE59C6D3D8C679DD3FD
-Candidate-C8  5A6A0952BEE0EFEFC01A95B6F24763D190414ED36950C03440C99CF381651330
+Master-R11  94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01
+Candidate-C9  94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01
 ```
 
 Use [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) as the binding source for the freeze time, counts, exclusion histogram, inventory digest, ledger hashes, and controlling-artifact bindings. Verify individual tracked files against [SHA256SUMS.txt](../manifests/SHA256SUMS.txt); use [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) for the row-level artifact roles.
 
 ## Regenerate the analytic figure
 
-Requirements: Python, NumPy, and Matplotlib. From `paper/master_r10/` run:
+Requirements: Python, NumPy, and Matplotlib. From `paper/master_r11/` run:
 
 ```text
 <PYTHON_EXECUTABLE> figures/+generate_theory_summary.py
@@ -48,9 +48,9 @@ Requirements: Python, NumPy, and Matplotlib. From `paper/master_r10/` run:
 
 The script and contract are public:
 
-- [generator](../paper/master_r10/figures/+generate_theory_summary.py);
-- [figure README](../paper/master_r10/figures/README.md); and
-- [figure contract](../paper/master_r10/figures/+FIGURE_CONTRACT.md).
+- [generator](../paper/master_r11/figures/+generate_theory_summary.py);
+- [figure README](../paper/master_r11/figures/README.md); and
+- [figure contract](../paper/master_r11/figures/+FIGURE_CONTRACT.md).
 
 The figure is generated from analytic formulas. It contains no empirical measurements or simulated performance evidence. The audited environment expected the CSV and PNG to reproduce byte-for-byte; PDF timestamps and generated SVG identifiers may vary without changing the plotted content.
 
@@ -72,20 +72,22 @@ Selected mathematical component validators are public under [`validation/`](../v
 
 [`audit/reproduction/`](../audit/reproduction/) preserves a Windows/PowerShell 7 workflow using Python, Tectonic 0.17.0, Poppler, cached TeX resources, and a font configuration. Its [environment record](../audit/reproduction/ENVIRONMENT.md) and [run script](../audit/reproduction/run_all.ps1) are sanitized derivatives.
 
-That script targets Candidate-C1-R1 and Master-R3. It is historical evidence, not a one-command R10/C8 replay. Its `<WINDOWS_USER_PROFILE>` placeholders must be replaced with equivalent local executable paths, and the original workflow also expects project-local dependencies that may not be present in this mirror.
+That script targets Candidate-C1-R1 and Master-R3. It is historical evidence, not a one-command R11/C9 replay. Its `<WINDOWS_USER_PROFILE>` placeholders must be replaced with equivalent local executable paths, and the original workflow also expects project-local dependencies that may not be present in this mirror.
 
 ## What cannot be reproduced from this mirror alone
 
 The current public source tree omits:
 
-- Master-R10 and Candidate-C8 Appendix A source;
-- Master-R10 and Candidate-C8 Appendix B source;
+- Master-R11 and Candidate-C9 Appendix A source;
+- Master-R11 and Candidate-C9 Appendix B source;
 - current `test_revision.py` and `verify_build.py` sources;
 - ICLR conference style and bibliography style files;
 - third-party full texts and extracted source payloads;
 - build logs, page renders, contact sheets, caches, and closed package archives.
 
-These omissions are recorded in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv) and [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv). Because `main.tex` inputs excluded Appendix A/B and excluded third-party templates, a clean controlling-manuscript build is not possible from the public mirror alone. The final build/test/proof-replay results are preserved as audit records under [`audit/plm_4b_c7_final_bounded_revision_r0/`](../audit/plm_4b_c7_final_bounded_revision_r0/), not claimed as freshly reproduced here.
+These omissions are recorded in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv) and [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv). Because `main.tex` inputs excluded Appendix A/B and excluded third-party templates, a clean controlling-manuscript build is not possible from the public mirror alone. The R10/C8 build/test/proof-replay results are preserved as historical audit records under [`audit/plm_4b_c7_final_bounded_revision_r0/`](../audit/plm_4b_c7_final_bounded_revision_r0/), not claimed as a fresh public R11/C9 rebuild.
+
+The controlling PDFs record all substantive main text through page 9 and non-counted material beginning on page 10. Hash and layout checks do not create independent-human verification or author sign-off; both remain pending. The archive itself is not submission, acceptance, novelty, priority, OpenReview, or arXiv evidence.
 
 ## Interpretation limits
 

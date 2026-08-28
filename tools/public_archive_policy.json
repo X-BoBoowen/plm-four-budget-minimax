@@ -29,7 +29,9 @@
     "paper/master_r8/main.pdf",
     "paper/master_r8_r1/main.pdf",
     "paper/master_r9/main.pdf",
-    "paper/master_r10/main.pdf"
+    "paper/master_r10/main.pdf",
+    "paper/master_r11/main.pdf",
+    "paper/iclr2027_candidate_c9/main.pdf"
   ],
   "allowed_milestone_directories": [],
   "allowed_binary_path_patterns": [
@@ -76,7 +78,11 @@
     "paper/master_r9/figures/*.pdf",
     "paper/master_r9/figures/*.png",
     "paper/master_r10/figures/*.pdf",
-    "paper/master_r10/figures/*.png"
+    "paper/master_r10/figures/*.png",
+    "paper/master_r11/figures/*.pdf",
+    "paper/master_r11/figures/*.png",
+    "paper/iclr2027_candidate_c9/figures/*.pdf",
+    "paper/iclr2027_candidate_c9/figures/*.png"
   ],
   "preserve_duplicate_roots": ["paper"],
   "third_party_path_patterns": [
@@ -160,24 +166,26 @@
     "private-contact"
   ],
   "controlling_hashes": {
-    "Master-R10": "02A2E29B82CEE800CC235BE03A72F59A19678E927BE07FE59C6D3D8C679DD3FD",
-    "Candidate-C8": "5A6A0952BEE0EFEFC01A95B6F24763D190414ED36950C03440C99CF381651330"
+    "Master-R11": "94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01",
+    "Candidate-C9": "94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01"
   },
+  "controlling_role_order": ["Master-R11", "Candidate-C9"],
+  "anonymous_candidate_role": "Candidate-C9",
   "controlling_artifacts": {
-    "Master-R10": {
-      "repository_relative_source_path": "paper/master_r10/main.pdf",
+    "Master-R11": {
+      "repository_relative_source_path": "paper/master_r11/main.pdf",
       "publication_status": "controlling technical master"
     },
-    "Candidate-C8": {
-      "repository_relative_source_path": "paper/iclr2027_candidate_c8/main.pdf",
+    "Candidate-C9": {
+      "repository_relative_source_path": "paper/iclr2027_candidate_c9/main.pdf",
       "publication_status": "current anonymous conference candidate; submission-readiness audit pending"
     }
   },
   "snapshot_lock": {
     "schema_version": 1,
-    "source_freeze_time": "2026-08-27T22:07:30.1617434+08:00",
-    "source_freeze_record": "strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md",
-    "source_file_count": 7937,
-    "source_bytes": 1157301153
+    "source_freeze_time": "2026-08-28T20:41:01.0367578+08:00",
+    "source_freeze_record": "PROJECT_STATE.md",
+    "source_file_count": 8065,
+    "source_bytes": 1180280852
   }
 }

@@ -633,9 +633,44 @@ function Test-SnapshotMetadata([string] $Root, [object] $Policy) {
     if ($null -eq $recordLocator -or $recordLocator -cne [string] $snapshotLock.source_freeze_record) {
         Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'freeze-record'
     }
-    elseif (-not (Test-Path -LiteralPath (Join-Path $Root $recordLocator) -PathType Leaf) -or
-        -not [System.IO.File]::ReadAllText((Join-Path $Root $recordLocator)).Contains($expectedFreeze)) {
-        Add-Blocker 'SNAPSHOT_METADATA' $recordLocator 'freeze-record-evidence'
+    else {
+        $recordHashProperty = $metadata.authoritative_source.PSObject.Properties['record_sha256']
+        $recordBytesProperty = $metadata.authoritative_source.PSObject.Properties['record_bytes']
+        [int64] $recordBytes = -1
+        $recordHash = if ($null -eq $recordHashProperty) { '' } else { [string] $recordHashProperty.Value }
+        $recordBindingValid = $recordHash -cmatch '^[A-F0-9]{64}$' -and
+            $null -ne $recordBytesProperty -and
+            [int64]::TryParse([string] $recordBytesProperty.Value, [ref] $recordBytes) -and
+            $recordBytes -ge 0
+        if (-not $recordBindingValid) {
+            Add-Blocker 'SNAPSHOT_METADATA' $relativePath 'freeze-record-binding'
+        }
+        else {
+            $publicRecordRows = @($publicRows | Where-Object {
+                [string] $_.source_relative_path -ceq $recordLocator -and
+                [string] $_.source_sha256 -ceq $recordHash -and
+                [string] $_.source_bytes -ceq [string] $recordBytes
+            })
+            $excludedRecordRows = @($excludedRows | Where-Object {
+                [string] $_.source_sha256 -ceq $recordHash -and
+                [string] $_.bytes -ceq [string] $recordBytes
+            })
+            $recordPath = Join-Path $Root $recordLocator
+            if (Test-Path -LiteralPath $recordPath -PathType Leaf) {
+                if ($publicRecordRows.Count -ne 1 -or $excludedRecordRows.Count -ne 0 -or
+                    -not [System.IO.File]::ReadAllText($recordPath).Contains($expectedFreeze)) {
+                    Add-Blocker 'SNAPSHOT_METADATA' $recordLocator 'freeze-record-evidence'
+                }
+            }
+            else {
+                $excludedLocator = if ($excludedRecordRows.Count -eq 1) { [string] $excludedRecordRows[0].source_relative_path } else { '' }
+                $excludedLocatorBound = $excludedLocator -ceq $recordLocator -or $excludedLocator -cmatch '^SENSITIVE_PATH_[0-9]{6}$'
+                if ($publicRecordRows.Count -ne 0 -or $excludedRecordRows.Count -ne 1 -or
+                    [string] $excludedRecordRows[0].exclusion_class -cne 'EXCLUDED_SENSITIVE' -or -not $excludedLocatorBound) {
+                    Add-Blocker 'SNAPSHOT_METADATA' $recordLocator 'freeze-record-exclusion-binding'
+                }
+            }
+        }
     }
 
     [int64] $sourceBytes = 0

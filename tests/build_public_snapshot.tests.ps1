@@ -176,8 +176,12 @@ LOCAL_IDENTITY = re.compile(r"(?i)(?:\\Users\\|/Users/|/home/|$regexCredential)"
             publication_status = 'current anonymous conference candidate; submission-readiness audit pending'
         }
     }) -Force
-    $policy.controlling_hashes.'Master-R10' = Get-FileSha256 (Join-Path $sourceRoot 'paper/master_r10/main.pdf')
-    $policy.controlling_hashes.'Candidate-C8' = Get-FileSha256 (Join-Path $sourceRoot 'paper/iclr2027_candidate_c8/main.pdf')
+    $policy.controlling_hashes = [pscustomobject]@{
+        'Master-R10' = Get-FileSha256 (Join-Path $sourceRoot 'paper/master_r10/main.pdf')
+        'Candidate-C8' = Get-FileSha256 (Join-Path $sourceRoot 'paper/iclr2027_candidate_c8/main.pdf')
+    }
+    $policy.controlling_role_order = @('Master-R10', 'Candidate-C8')
+    $policy.anonymous_candidate_role = 'Candidate-C8'
     $policyJson = $policy | ConvertTo-Json -Depth 20
     [System.IO.File]::WriteAllText($fixturePolicyPath, $policyJson, [System.Text.UTF8Encoding]::new($false))
 
@@ -265,6 +269,8 @@ LOCAL_IDENTITY = re.compile(r"(?i)(?:\\Users\\|/Users/|/home/|$regexCredential)"
     Assert-Equal 1 ([int] $metadata.schema_version) 'snapshot metadata schema is versioned'
     Assert-True ($metadataText.Contains('"freeze_time": "2026-08-27T22:07:30.1617434+08:00"')) 'snapshot metadata preserves the exact authoritative freeze'
     Assert-Equal 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md' ([string] $metadata.authoritative_source.record_locator) 'snapshot metadata identifies the freeze record'
+    Assert-Equal (Get-FileSha256 (Join-Path $sourceRoot 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md')) ([string] $metadata.authoritative_source.record_sha256) 'snapshot metadata binds the original freeze-record hash'
+    Assert-Equal (Get-Item -LiteralPath (Join-Path $sourceRoot 'strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md')).Length ([int64] $metadata.authoritative_source.record_bytes) 'snapshot metadata binds the original freeze-record byte count'
     Assert-Equal $sourceFilesForLock.Count ([int] $metadata.authoritative_source.file_count) 'snapshot metadata records the complete source file count'
     Assert-Equal $sourceBytesForLock ([int64] $metadata.authoritative_source.bytes) 'snapshot metadata records the complete source byte count'
     Assert-Equal $publicRows.Count ([int] $metadata.accounting.public_manifest_count) 'snapshot metadata records the public count'
