@@ -77,12 +77,12 @@ Old terminals, failed routes, parks, zero-credit assets, and superseded manuscri
 
 ## Anonymous-submission separation
 
-Candidate-C10 is an anonymous manuscript; this public archive is a named record. The Candidate source/PDF must not be edited to link to this repository, public maintainer identity, release page, issue tracker, or another de-anonymizing locator.
+Candidate-C11 is an anonymous manuscript; this public archive is a named record. The Candidate source/PDF must not be edited to link to this repository, public maintainer identity, release page, issue tracker, or another de-anonymizing locator.
 
 Public documentation must remain outside the Candidate tree. A public release does not authorize submission, upload, OpenReview action, arXiv posting, or author disclosure. If an anonymous review process is active, its rules and de-anonymization restrictions control.
 
 ## Scientific and review boundaries
 
-The release is a research record, not evidence of submission, peer review, acceptance, novelty, priority, an OpenReview action, an arXiv posting, or submission readiness. AI-assisted review evidence remains labeled as AI evidence. Master-R12/Candidate-C10 control; Master-R11/Candidate-C9 are their immediate parent and Master-R10/Candidate-C8 remain earlier immutable lineage. Formal progress remains 92%, and 95% is not adopted. Author review and responsibility are recorded, but no independent external-human peer review or audit is claimed. The current formal state and next gate are maintained in [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md).
+The release is a research record, not evidence of submission, peer review, acceptance, novelty, priority, an OpenReview action, an arXiv posting, or submission readiness. AI-assisted review evidence remains labeled as AI evidence. Master-R13/Candidate-C11 control; Master-R12/Candidate-C10 are their immediate parent, while Master-R11/Candidate-C9 and Master-R10/Candidate-C8 remain earlier immutable lineage. Formal progress remains 92%, and 95% is not adopted. Author review and responsibility are recorded, but no independent external-human peer review or audit is claimed. The current formal state and next gate are maintained in [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md).
 
 Rights are separate from release eligibility: see [LICENSE](../LICENSE), [CONTENT_RIGHTS.md](../CONTENT_RIGHTS.md), and [THIRD_PARTY_NOTICE.md](../THIRD_PARTY_NOTICE.md).

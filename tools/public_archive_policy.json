@@ -33,7 +33,9 @@
     "paper/master_r11/main.pdf",
     "paper/iclr2027_candidate_c9/main.pdf",
     "paper/master_r12/main.pdf",
-    "paper/iclr2027_candidate_c10/main.pdf"
+    "paper/iclr2027_candidate_c10/main.pdf",
+    "paper/master_r13/main.pdf",
+    "paper/iclr2027_candidate_c11/main.pdf"
   ],
   "allowed_milestone_directories": [],
   "allowed_binary_path_patterns": [
@@ -88,7 +90,11 @@
     "paper/master_r12/figures/*.pdf",
     "paper/master_r12/figures/*.png",
     "paper/iclr2027_candidate_c10/figures/*.pdf",
-    "paper/iclr2027_candidate_c10/figures/*.png"
+    "paper/iclr2027_candidate_c10/figures/*.png",
+    "paper/master_r13/figures/*.pdf",
+    "paper/master_r13/figures/*.png",
+    "paper/iclr2027_candidate_c11/figures/*.pdf",
+    "paper/iclr2027_candidate_c11/figures/*.png"
   ],
   "preserve_duplicate_roots": ["paper"],
   "third_party_path_patterns": [
@@ -172,26 +178,26 @@
     "private-contact"
   ],
   "controlling_hashes": {
-    "Master-R12": "42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA",
-    "Candidate-C10": "42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA"
+    "Master-R13": "A69E3096BAA1C0268E95B0992A8E4583E35E272A89666972E91195D643D591F8",
+    "Candidate-C11": "A69E3096BAA1C0268E95B0992A8E4583E35E272A89666972E91195D643D591F8"
   },
-  "controlling_role_order": ["Master-R12", "Candidate-C10"],
-  "anonymous_candidate_role": "Candidate-C10",
+  "controlling_role_order": ["Master-R13", "Candidate-C11"],
+  "anonymous_candidate_role": "Candidate-C11",
   "controlling_artifacts": {
-    "Master-R12": {
-      "repository_relative_source_path": "paper/master_r12/main.pdf",
+    "Master-R13": {
+      "repository_relative_source_path": "paper/master_r13/main.pdf",
       "publication_status": "controlling technical master"
     },
-    "Candidate-C10": {
-      "repository_relative_source_path": "paper/iclr2027_candidate_c10/main.pdf",
-      "publication_status": "current anonymous conference candidate; submission-readiness audit pending"
+    "Candidate-C11": {
+      "repository_relative_source_path": "paper/iclr2027_candidate_c11/main.pdf",
+      "publication_status": "current anonymous conference candidate; final submission-readiness audit pending"
     }
   },
   "snapshot_lock": {
     "schema_version": 2,
-    "source_freeze_time": "2026-08-29T13:16:04.0744178+08:00",
+    "source_freeze_time": "2026-08-29T18:00:54.1027644+08:00",
     "source_freeze_record": "PROJECT_STATE.md",
-    "source_file_count": 8147,
-    "source_bytes": 1183371077
+    "source_file_count": 8242,
+    "source_bytes": 1186507042
   }
 }

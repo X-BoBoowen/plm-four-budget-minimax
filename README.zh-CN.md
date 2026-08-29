@@ -6,7 +6,7 @@
 
 当一个有界部分线性模型（partially linear model，PLM）分别公开结果侧与倾向侧干扰类的逼近预算和随机预算时，目标系数的期望绝对误差在信息论意义上必须包含哪些交互项？
 
-在论文刻意限定的狭窄定理域内，本档案记录了一个四预算刻画。核心贡献是证明方向性 `O/P` 项的匹配必要性。双分支 TAME 上界架构和 `q+AB+M` 下界结构均为继承内容，档案不把它们表述为新贡献。一个次要结果在每个固定样本量/预算单元中把五种下界机制放进同一个工程化公开类对，但这一同一公开类对提升并非标量全局下界组装所必需。可从[项目概览](docs/PROJECT_OVERVIEW.md)、[科学结果图](docs/SCIENTIFIC_RESULT.md)和[控制性论文](paper/master_r12/main.pdf)开始阅读。
+在论文刻意限定的狭窄定理域内，本档案记录了一个四预算刻画。核心贡献是证明方向性 `O/P` 项的匹配必要性。双分支 TAME 上界架构和 `q+AB+M` 下界结构均为继承内容，档案不把它们表述为新贡献。一个次要结果在每个固定样本量/预算单元中，用同一个工程化公开类对实现五个分量不等式：活跃的原生 hard-law families 在其中共存，而未激活的命名 splice 可以复用共同 `q` 子族。这一同一公开类对提升并非标量全局下界组装所必需。可从[项目概览](docs/PROJECT_OVERVIEW.md)、[科学结果图](docs/SCIENTIFIC_RESULT.md)和[控制性论文](paper/master_r13/main.pdf)开始阅读。
 
 主要记号为
 
@@ -16,18 +16,18 @@ M = (s ∧ t)^2       O = t(a ∧ t)       P = s(b ∧ s)
 X = AB + M + O + P
 ```
 
-当 `0 < v_- < B_0^2` 时，控制性定理以仅依赖固定 `rho` 的常数，从上下两侧把极小极大风险控制在 `q+X` 的常数倍。这不是普适 PLM 定理。定理域限定为固定无限空间、固定方差、已知预算、顺序 M1、类对特定规则和期望 `L1` 风险。它不声称有限空间匹配、异方差、自适应、共同规则、计算保证、置信区间、因果结论或一般泛函结论。精确定理和边界层见 [SCIENTIFIC_RESULT.md](docs/SCIENTIFIC_RESULT.md)。
+当 `0 < v_- < B_0^2` 时，控制性定理以仅依赖固定 `rho` 的常数，从上下两侧把极小极大风险控制在 `q+X` 的常数倍。这不是普适 PLM 定理。定理域限定为固定无限空间、固定方差、已知的事前上界证书、顺序 M1、类对特定规则和期望 `L1` 风险。它不声称有限空间匹配、异方差、自适应、共同规则、计算保证、置信区间、因果结论或一般泛函结论。精确定理和边界层见 [SCIENTIFIC_RESULT.md](docs/SCIENTIFIC_RESULT.md)。
 
 ## 控制性产物与状态
 
-- [Master-R12 PDF](paper/master_r12/main.pdf) 是完整技术主稿。SHA-256：`42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA`。
-- [Candidate-C10 PDF](paper/iclr2027_candidate_c10/main.pdf) 是当前匿名会议候选稿。SHA-256：`42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA`。
+- [Master-R13 PDF](paper/master_r13/main.pdf) 是完整技术主稿。SHA-256：`A69E3096BAA1C0268E95B0992A8E4583E35E272A89666972E91195D643D591F8`。
+- [Candidate-C11 PDF](paper/iclr2027_candidate_c11/main.pdf) 是当前匿名会议候选稿。SHA-256：`A69E3096BAA1C0268E95B0992A8E4583E35E272A89666972E91195D643D591F8`。
 - 正式项目进度为 **92%**。**95%** 仅是提议，尚未采纳，并且仍取决于投稿就绪审计。
-- 已记录的终止状态为 `MASTER-R12 AND CANDIDATE-C10 AUTHOR-SIGN-OFF DISCLOSURE FINALIZED AND VERIFIED — PUBLIC SNAPSHOT EXPORT AUTHORIZED`。
+- 已记录的终止状态为 `MASTER-R13 AND CANDIDATE-C11 ANCILLARY SAME-PAIR/DEFINITION/POSITIONING REPAIR INTEGRATED AND VERIFIED`。
 
 全部实质性正文（包括完整结论）在第 9 页结束；第 10 页开始非计数材料，包括 Reproducibility Statement、最终作者责任 AI 声明和参考文献。本档案**未经同行评审、未被接收，也尚未达到投稿就绪状态**。作者审阅与责任承担已经记录；不声称完成了独立外部人工同行评审或审计。百分比只是项目进度标记，不是接收概率或科学置信度。详见 [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) 和 [AI_ASSISTANCE_AND_AUDIT_STATUS.md](docs/AI_ASSISTANCE_AND_AUDIT_STATUS.md)。
 
-> **匿名投稿边界：** 不得在 Candidate-C10 或匿名 Candidate 投稿中加入指向这个具名公开仓库、其维护者身份或任何其他可去匿名公开定位符的链接。Candidate-C10 必须与本公开档案保持分离。
+> **匿名投稿边界：** 不得在 Candidate-C11 或匿名 Candidate 投稿中加入指向这个具名公开仓库、其维护者身份或任何其他可去匿名公开定位符的链接。Candidate-C11 必须与本公开档案保持分离。
 
 ## 档案快照
 
@@ -53,9 +53,9 @@ X = AB + M + O + P
 
 ## 核验与复现
 
-使用 [manifests/SHA256SUMS.txt](manifests/SHA256SUMS.txt) 核验除校验和文件自身以外的每个跟踪文件，使用[快照元数据](manifests/SNAPSHOT_METADATA.json)核验具约束力的冻结/核算记录，并使用 [manifests/CONTROLLING_ARTIFACTS.tsv](manifests/CONTROLLING_ARTIFACTS.tsv) 核验两个控制性 PDF。解析型理论图可依照[图形说明](paper/master_r12/figures/README.md)，使用 Python、NumPy 和 Matplotlib 重新生成。公开档案政策测试位于 [tests/](tests/)。
+使用 [manifests/SHA256SUMS.txt](manifests/SHA256SUMS.txt) 核验除校验和文件自身以外的每个跟踪文件，使用[快照元数据](manifests/SNAPSHOT_METADATA.json)核验具约束力的冻结/核算记录，并使用 [manifests/CONTROLLING_ARTIFACTS.tsv](manifests/CONTROLLING_ARTIFACTS.tsv) 核验两个控制性 PDF。解析型理论图可依照[图形说明](paper/master_r13/figures/README.md)，使用 Python、NumPy 和 Matplotlib 重新生成。公开档案政策测试位于 [tests/](tests/)。
 
-公开镜像**不支持**对当前 R12/C10 验证套件进行干净重建或完整重放：当前 Appendix A/B 源文件、当前验证脚本、会议模板、构建中间文件和第三方全文均已排除并登记。R10/C8 已记录的构建、证明重放、视觉检查和回归证据作为历史谱系保存在 [audit/plm_4b_c7_final_bounded_revision_r0/](audit/plm_4b_c7_final_bounded_revision_r0/)。测试只是佐证，不能替代解析证明审查或独立外部人工核验。
+公开镜像**不支持**对当前 R13/C11 验证套件进行干净重建或完整重放：当前 Appendix A/B 源文件、当前验证脚本、会议模板、构建中间文件和第三方全文均已排除并登记。R10/C8 已记录的构建、证明重放、视觉检查和回归证据作为历史谱系保存在 [audit/plm_4b_c7_final_bounded_revision_r0/](audit/plm_4b_c7_final_bounded_revision_r0/)。测试只是佐证，不能替代解析证明审查或独立外部人工核验。
 
 ## 权利、评审与发布边界
 

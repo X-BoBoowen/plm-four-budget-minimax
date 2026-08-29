@@ -19,14 +19,14 @@ The payload manifest is exhaustive for the source snapshot bound by [SNAPSHOT_ME
 | `RESEARCH_CHARTER.md` | Early mission, gates, and kill/pivot policy; historical context, not the current theorem statement. |
 | `RESEARCH_QUESTION.md` | Evolution from mission-level mapping to the PLM question; later sections supersede the early “no direction selected” header. |
 | `LESSONS_FROM_G07.md` | Failure-informed admission rules derived from a parked program. |
-| `CLAIM_LEDGER.md` | Large historical claim ledger containing superseded percentages and artifacts. For current authority use the controlling manifest, Master-R12, current audits, and `PUBLICATION_STATUS.md`. |
+| `CLAIM_LEDGER.md` | Large historical claim ledger containing superseded percentages and artifacts. For current authority use the controlling manifest, Master-R13, current audits, and `PUBLICATION_STATUS.md`. |
 | `.gitattributes`, `.gitignore` | Repository byte-preservation and ignore rules. |
 | `audit/` | Recorded proof, build, visual, source, package, and reproduction audits. Audit prose records what was checked; it is not itself a proof. |
 | `docs/` | Public guides plus preserved design/implementation records. |
 | `ideas/` | Idea tournament, ranking, killed, failed-at-generation, and parked records. |
 | `literature/` | First-party literature maps, theorem-level comparisons, bibliographic metadata, and audit notes. Third-party full texts are excluded. |
 | `manifests/` | Binding snapshot metadata plus public payload, exclusion, third-party, checksum, and controlling-artifact indexes. These are the archive-accounting authority. |
-| `paper/` | Architecture records, historical manuscript generations, figures, current Master-R12, and anonymous Candidate-C10. |
+| `paper/` | Architecture records, historical manuscript generations, figures, current Master-R13, and anonymous Candidate-C11. |
 | `programs/` | Broader frontier and synthesis program records, including negative and null outcomes. |
 | `review/` | Internal and AI-assisted red-team/reviewer-style evidence. Read its [directory boundary](../review/README.md); it does not establish independent human review. |
 | `strategy/` | Frozen protocols, authority boundaries, decisions, terminals, credit rules, and phase transitions. |
@@ -39,9 +39,10 @@ The payload manifest is exhaustive for the source snapshot bound by [SNAPSHOT_ME
 
 | Subtree | Reader use |
 |---|---|
-| [`paper/master_r12/`](../paper/master_r12/) | Controlling technical manuscript, PDF, source files that are public, claim/assumption/citation/proof indexes, and analytic figure assets. |
-| [`paper/iclr2027_candidate_c10/`](../paper/iclr2027_candidate_c10/) | Current anonymous Candidate. Do not add public-repository links or identity markers. |
-| [`paper/master_r11/`](../paper/master_r11/), [`paper/iclr2027_candidate_c9/`](../paper/iclr2027_candidate_c9/) | Immediate historical parent containing the pre-sign-off disclosure. |
+| [`paper/master_r13/`](../paper/master_r13/) | Controlling technical manuscript, PDF, source files that are public, claim/assumption/citation/proof indexes, and analytic figure assets. |
+| [`paper/iclr2027_candidate_c11/`](../paper/iclr2027_candidate_c11/) | Current anonymous Candidate. Do not add public-repository links or identity markers. |
+| [`paper/master_r12/`](../paper/master_r12/), [`paper/iclr2027_candidate_c10/`](../paper/iclr2027_candidate_c10/) | Immediate historical parent containing the author-sign-off disclosure finalization. |
+| [`paper/master_r11/`](../paper/master_r11/), [`paper/iclr2027_candidate_c9/`](../paper/iclr2027_candidate_c9/) | Earlier preserved pre-sign-off submission-compliance lineage. |
 | [`paper/master_r10/`](../paper/master_r10/), [`paper/iclr2027_candidate_c8/`](../paper/iclr2027_candidate_c8/) | Earlier preserved proof-bookkeeping/positioning lineage. |
 | [`paper/architecture/`](../paper/architecture/) | Claim hierarchy, terminology, evidence budget, proof placement, and manuscript architecture. |
 | `paper/master*`, `paper/iclr2027_candidate*` | Preserved historical manuscript generations; use [MANUSCRIPT_VERSION_MAP.md](MANUSCRIPT_VERSION_MAP.md) and the [historical TeX erratum](HISTORICAL_TEX_ERRATUM.md). |
@@ -51,7 +52,7 @@ The payload manifest is exhaustive for the source snapshot bound by [SNAPSHOT_ME
 | [`strategy/plm_4b_c7_final_bounded_revision_r0/`](../strategy/plm_4b_c7_final_bounded_revision_r0/) | Final bounded-revision protocol, claim boundaries, authorized diff, and AI-return intake. |
 | [`audit/plm_4b_c7_final_bounded_revision_r0/`](../audit/plm_4b_c7_final_bounded_revision_r0/) | Current public proof replay, build/visual, positioning, authorized-diff, test, and proof-event records. |
 | [`validation/plm_4b_common_stochastic_k10/`](../validation/plm_4b_common_stochastic_k10/) | Public exact-identity/falsifier tests for the common-stochastic lower component. |
-| [`audit/reproduction/`](../audit/reproduction/) | Older frozen reproduction workflow and run records; it targets Candidate-C1-R1/Master-R3, not R12/C10. |
+| [`audit/reproduction/`](../audit/reproduction/) | Older frozen reproduction workflow and run records; it targets Candidate-C1-R1/Master-R3, not R13/C11. |
 | [`review/`](../review/) | Red-team reports and reviewer simulations; check each report's credit boundary. |
 | [`literature/audits/`](../literature/audits/) | Theorem-level literature audit trail and negative-search records. |
 
@@ -69,4 +70,4 @@ To understand an omission, search [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_
 
 ## Current proof-source caveat
 
-Master-R12's [main source](../paper/master_r12/main.tex) inputs Appendix A and Appendix B, but those two current sources are not present in the public mirror. Their exclusion is recorded in the exclusion ledger. Use the [controlling PDF](../paper/master_r12/main.pdf), [proof location index](../paper/master_r12/PROOF_LOCATION_INDEX.md), and preserved R10/C8 [proof replay audit](../audit/plm_4b_c7_final_bounded_revision_r0/PROOF_REPLAY_AUDIT.md). Do not infer that a public source link exists merely because the TeX input command appears in `main.tex`, and do not claim a clean R12/C10 rebuild from this mirror.
+Master-R13's [main source](../paper/master_r13/main.tex) inputs Appendix A and Appendix B, but those two current sources are not present in the public mirror. Their exclusion is recorded in the exclusion ledger. Use the [controlling PDF](../paper/master_r13/main.pdf), [proof location index](../paper/master_r13/PROOF_LOCATION_INDEX.md), and preserved R10/C8 [proof replay audit](../audit/plm_4b_c7_final_bounded_revision_r0/PROOF_REPLAY_AUDIT.md). Do not infer that a public source link exists merely because the TeX input command appears in `main.tex`, and do not claim a clean R13/C11 rebuild from this mirror.

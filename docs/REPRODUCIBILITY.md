@@ -9,15 +9,15 @@ The public archive supports four bounded forms of reproduction:
 3. regenerating the analytic theory figure; and
 4. running public archive-policy/exporter tests and selected public component validators.
 
-It does not support a clean rebuild or complete validation replay of current Master-R12/Candidate-C10. The missing dependencies are explicit below.
+It does not support a clean rebuild or complete validation replay of current Master-R13/Candidate-C11. The missing dependencies are explicit below.
 
 ## Verify hashes and counts
 
 From the repository root in PowerShell:
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/master_r12/main.pdf').Hash
-(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/iclr2027_candidate_c10/main.pdf').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/master_r13/main.pdf').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/iclr2027_candidate_c11/main.pdf').Hash
 
 $public = Import-Csv 'manifests/PUBLIC_FILE_MANIFEST.tsv' -Delimiter "`t"
 $excluded = Import-Csv 'manifests/EXCLUSION_LEDGER.tsv' -Delimiter "`t"
@@ -32,15 +32,15 @@ $thirdParty.Count -eq $metadata.accounting.third_party_count
 Expected controlling hashes:
 
 ```text
-Master-R12  42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA
-Candidate-C10  42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA
+Master-R13  A69E3096BAA1C0268E95B0992A8E4583E35E272A89666972E91195D643D591F8
+Candidate-C11  A69E3096BAA1C0268E95B0992A8E4583E35E272A89666972E91195D643D591F8
 ```
 
 Use [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) as the binding source for the freeze time, counts, exclusion histogram, inventory digest, ledger hashes, and controlling-artifact bindings. Verify individual tracked files against [SHA256SUMS.txt](../manifests/SHA256SUMS.txt); use [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) for the row-level artifact roles.
 
 ## Regenerate the analytic figure
 
-Requirements: Python, NumPy, and Matplotlib. From `paper/master_r12/` run:
+Requirements: Python, NumPy, and Matplotlib. From `paper/master_r13/` run:
 
 ```text
 <PYTHON_EXECUTABLE> figures/+generate_theory_summary.py
@@ -48,9 +48,9 @@ Requirements: Python, NumPy, and Matplotlib. From `paper/master_r12/` run:
 
 The script and contract are public:
 
-- [generator](../paper/master_r12/figures/+generate_theory_summary.py);
-- [figure README](../paper/master_r12/figures/README.md); and
-- [figure contract](../paper/master_r12/figures/+FIGURE_CONTRACT.md).
+- [generator](../paper/master_r13/figures/+generate_theory_summary.py);
+- [figure README](../paper/master_r13/figures/README.md); and
+- [figure contract](../paper/master_r13/figures/+FIGURE_CONTRACT.md).
 
 The figure is generated from analytic formulas. It contains no empirical measurements or simulated performance evidence. The audited environment expected the CSV and PNG to reproduce byte-for-byte; PDF timestamps and generated SVG identifiers may vary without changing the plotted content.
 
@@ -72,20 +72,20 @@ Selected mathematical component validators are public under [`validation/`](../v
 
 [`audit/reproduction/`](../audit/reproduction/) preserves a Windows/PowerShell 7 workflow using Python, Tectonic 0.17.0, Poppler, cached TeX resources, and a font configuration. Its [environment record](../audit/reproduction/ENVIRONMENT.md) and [run script](../audit/reproduction/run_all.ps1) are sanitized derivatives.
 
-That script targets Candidate-C1-R1 and Master-R3. It is historical evidence, not a one-command R11/C9 replay. Its `<WINDOWS_USER_PROFILE>` placeholders must be replaced with equivalent local executable paths, and the original workflow also expects project-local dependencies that may not be present in this mirror.
+That script targets Candidate-C1-R1 and Master-R3. It is historical evidence, not a one-command R13/C11 replay. Its `<WINDOWS_USER_PROFILE>` placeholders must be replaced with equivalent local executable paths, and the original workflow also expects project-local dependencies that may not be present in this mirror.
 
 ## What cannot be reproduced from this mirror alone
 
 The current public source tree omits:
 
-- Master-R12 and Candidate-C10 Appendix A source;
-- Master-R12 and Candidate-C10 Appendix B source;
+- Master-R13 and Candidate-C11 Appendix A source;
+- Master-R13 and Candidate-C11 Appendix B source;
 - current `test_revision.py` and `verify_build.py` sources;
 - ICLR conference style and bibliography style files;
 - third-party full texts and extracted source payloads;
 - build logs, page renders, contact sheets, caches, and closed package archives.
 
-These omissions are recorded in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv) and [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv). Because `main.tex` inputs excluded Appendix A/B and excluded third-party templates, a clean controlling-manuscript build is not possible from the public mirror alone. The R10/C8 build/test/proof-replay results are preserved as historical audit records under [`audit/plm_4b_c7_final_bounded_revision_r0/`](../audit/plm_4b_c7_final_bounded_revision_r0/), not claimed as a fresh public R11/C9 rebuild.
+These omissions are recorded in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv) and [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv). Because `main.tex` inputs excluded Appendix A/B and excluded third-party templates, a clean controlling-manuscript build is not possible from the public mirror alone. The R10/C8 build/test/proof-replay results are preserved as historical audit records under [`audit/plm_4b_c7_final_bounded_revision_r0/`](../audit/plm_4b_c7_final_bounded_revision_r0/), not claimed as a fresh public R13/C11 rebuild.
 
 The controlling PDFs record all substantive main text through page 9 and non-counted material beginning on page 10. Author review and responsibility are recorded separately from the hash/layout checks; those checks do not create independent external-human review or audit. The archive itself is not submission, acceptance, novelty, priority, OpenReview, or arXiv evidence.
 
