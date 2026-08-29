@@ -1,38 +1,38 @@
 {
   "schema_version": 2,
   "authoritative_source": {
-    "freeze_time": "2026-08-28T20:41:01.0367578+08:00",
+    "freeze_time": "2026-08-29T13:16:04.0744178+08:00",
     "record_locator": "PROJECT_STATE.md",
-    "record_sha256": "CFD6A64AEEB2495301A17341CC084E55DCB22AF80969953FDA2ADE6779022533",
-    "record_bytes": 644202,
-    "file_count": 8065,
-    "bytes": 1180280852
+    "record_sha256": "3D55A3E14EE3EC09A9CB49A532C6F897A3A884699A8874ACE154E2CB33046766",
+    "record_bytes": 647850,
+    "file_count": 8147,
+    "bytes": 1183371077
   },
   "accounting": {
-    "public_manifest_count": 3087,
-    "exclusion_count": 4978,
-    "third_party_count": 280,
-    "public_plus_exclusion_total": 8065,
+    "public_manifest_count": 3139,
+    "exclusion_count": 5008,
+    "third_party_count": 288,
+    "public_plus_exclusion_total": 8147,
     "exclusion_class_histogram": {
       "EXCLUDED_ARCHIVE": 12,
-      "EXCLUDED_BUILD_INTERMEDIATE": 1261,
-      "EXCLUDED_CACHE_OR_TEMP": 650,
+      "EXCLUDED_BUILD_INTERMEDIATE": 1269,
+      "EXCLUDED_CACHE_OR_TEMP": 651,
       "EXCLUDED_DUPLICATE": 39,
-      "EXCLUDED_SENSITIVE": 2698,
-      "EXCLUDED_THIRD_PARTY": 280,
-      "EXCLUDED_UNSUPPORTED_BINARY": 38
+      "EXCLUDED_SENSITIVE": 2709,
+      "EXCLUDED_THIRD_PARTY": 288,
+      "EXCLUDED_UNSUPPORTED_BINARY": 40
     },
     "inventory_digest_algorithm": "SHA-256 of UTF-8 LF SOURCE_INVENTORY_V1 records (public rows, then exclusion rows)",
-    "inventory_sha256": "1B783F7F5308E6CD4643B72A3847F0F99000D866533E681DE934A52082EEA8E9"
+    "inventory_sha256": "7CA50BA2326DBD87F959E2D0911A21C5075F92DA8105617934CC8C1DFC16DBBC"
   },
   "manifest_sha256": {
-    "PUBLIC_FILE_MANIFEST.tsv": "E72B0389EE93CD414F272FE9DCAFCEF558245FAFAE9F1D446A81B4CEC57A8F46",
-    "EXCLUSION_LEDGER.tsv": "F2C47C96E2A1D87817B7CEDFDE537116B13B21BC0F8AA54CF3697F5451B050D3",
-    "THIRD_PARTY_LEDGER.tsv": "35D9777557F25DC18B17718ABFADA8D60A0C16F34393462EF231227C72897451",
-    "CONTROLLING_ARTIFACTS.tsv": "B1FCF544B5BA1592AD95984046356DFD8EFD01A0E03394A448BE61F0678DA8F4"
+    "PUBLIC_FILE_MANIFEST.tsv": "DEB0F66EE507B1F7CBE01658124DE783C8559CF86602BE1B848AE5F59597153E",
+    "EXCLUSION_LEDGER.tsv": "DC92D3B7CFE85B52FA861BA9D537DCBA77255C0B40D01B2C852E629E8EC7E9E4",
+    "THIRD_PARTY_LEDGER.tsv": "190954AF2CCFDD676F53A251819DE9DE8C25B563C193DC82A1CCF71326B49989",
+    "CONTROLLING_ARTIFACTS.tsv": "839749E7F36308427CDCB4571EC1746100D78F4EBBE59FA9FEDAA7ED1B52B68F"
   },
   "controlling_artifacts": {
-    "Master-R11": {"path": "paper/master_r11/main.pdf", "sha256": "94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01", "status": "controlling technical master"},
-    "Candidate-C9": {"path": "paper/iclr2027_candidate_c9/main.pdf", "sha256": "94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01", "status": "current anonymous conference candidate; submission-readiness audit pending"}
+    "Master-R12": {"path": "paper/master_r12/main.pdf", "sha256": "42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA", "status": "controlling technical master"},
+    "Candidate-C10": {"path": "paper/iclr2027_candidate_c10/main.pdf", "sha256": "42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA", "status": "current anonymous conference candidate; submission-readiness audit pending"}
   }
 }

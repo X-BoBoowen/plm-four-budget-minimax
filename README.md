@@ -6,7 +6,7 @@
 
 When a bounded partially linear model (PLM) exposes separate approximation and stochastic budgets for its outcome and propensity nuisance classes, which interactions are information-theoretically necessary for the expected absolute error of the target coefficient?
 
-Within the manuscript's deliberately narrow theorem field, the archive records a four-budget characterization. The primary contribution is matching necessity of the directional `O/P` terms. The two-branch TAME upper architecture and the `q+AB+M` lower structure are inherited; the archive does not present them as new. A secondary result places the five lower mechanisms in one engineered public pair for each fixed sample-size/budget cell, but this same-public-pair lift is not needed for the scalar global lower assembly. See the [project overview](docs/PROJECT_OVERVIEW.md), [scientific result map](docs/SCIENTIFIC_RESULT.md), and [controlling manuscript](paper/master_r11/main.pdf).
+Within the manuscript's deliberately narrow theorem field, the archive records a four-budget characterization. The primary contribution is matching necessity of the directional `O/P` terms. The two-branch TAME upper architecture and the `q+AB+M` lower structure are inherited; the archive does not present them as new. A secondary result places the five lower mechanisms in one engineered public pair for each fixed sample-size/budget cell, but this same-public-pair lift is not needed for the scalar global lower assembly. See the [project overview](docs/PROJECT_OVERVIEW.md), [scientific result map](docs/SCIENTIFIC_RESULT.md), and [controlling manuscript](paper/master_r12/main.pdf).
 
 The main notation is
 
@@ -20,14 +20,14 @@ For `0 < v_- < B_0^2`, the controlling theorem bounds the minimax risk above and
 
 ## Controlling artifacts and status
 
-- [Master-R11 PDF](paper/master_r11/main.pdf) is the complete technical master. SHA-256: `94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01`.
-- [Candidate-C9 PDF](paper/iclr2027_candidate_c9/main.pdf) is the current anonymous conference candidate. SHA-256: `94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01`.
+- [Master-R12 PDF](paper/master_r12/main.pdf) is the complete technical master. SHA-256: `42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA`.
+- [Candidate-C10 PDF](paper/iclr2027_candidate_c10/main.pdf) is the current anonymous conference candidate. SHA-256: `42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA`.
 - Formal project progress is **92%**. A **95%** state is only a proposal; it is not adopted and remains contingent on a submission-readiness audit.
-- The recorded terminal is `MASTER-R11 AND CANDIDATE-C9 BOUNDED SUBMISSION-COMPLIANCE REVISION VERIFIED — PUBLIC SNAPSHOT EXPORT AUTHORIZED`.
+- The recorded terminal is `MASTER-R12 AND CANDIDATE-C10 AUTHOR-SIGN-OFF DISCLOSURE FINALIZED AND VERIFIED — PUBLIC SNAPSHOT EXPORT AUTHORIZED`.
 
-All substantive main text, including the complete Conclusion, ends on page 9. Page 10 starts non-counted material: the Reproducibility Statement, the pending AI statement, and references. This archive is **not peer reviewed, not accepted, and not submission-ready**. Independent human verification and explicit author sign-off remain pending. The percentage is a project-progress marker, not an acceptance probability or a scientific confidence score. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) and [AI_ASSISTANCE_AND_AUDIT_STATUS.md](docs/AI_ASSISTANCE_AND_AUDIT_STATUS.md).
+All substantive main text, including the complete Conclusion, ends on page 9. Page 10 starts non-counted material: the Reproducibility Statement, the final author-responsibility AI statement, and references. This archive is **not peer reviewed, not accepted, and not submission-ready**. Author review and responsibility are recorded; no independent external-human peer review or audit is claimed. The percentage is a project-progress marker, not an acceptance probability or a scientific confidence score. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md) and [AI_ASSISTANCE_AND_AUDIT_STATUS.md](docs/AI_ASSISTANCE_AND_AUDIT_STATUS.md).
 
-> **Anonymous-submission boundary:** do not add a link to this named public repository, its maintainer identity, or any other de-anonymizing public locator to Candidate-C9 or an anonymous Candidate submission. Candidate-C9 must remain separate from this public archive.
+> **Anonymous-submission boundary:** do not add a link to this named public repository, its maintainer identity, or any other de-anonymizing public locator to Candidate-C10 or an anonymous Candidate submission. Candidate-C10 must remain separate from this public archive.
 
 ## Archive snapshot
 
@@ -53,9 +53,9 @@ These records describe the preserved scientific snapshot payload. Public-facing 
 
 ## Verification and reproducibility
 
-Use [manifests/SHA256SUMS.txt](manifests/SHA256SUMS.txt) to verify every tracked file except the checksum file itself, [snapshot metadata](manifests/SNAPSHOT_METADATA.json) for the binding freeze/accounting record, and [manifests/CONTROLLING_ARTIFACTS.tsv](manifests/CONTROLLING_ARTIFACTS.tsv) for the two controlling PDFs. The analytic theory figure can be regenerated with Python, NumPy, and Matplotlib by following [the figure README](paper/master_r11/figures/README.md). Public archive-policy tests are under [tests/](tests/).
+Use [manifests/SHA256SUMS.txt](manifests/SHA256SUMS.txt) to verify every tracked file except the checksum file itself, [snapshot metadata](manifests/SNAPSHOT_METADATA.json) for the binding freeze/accounting record, and [manifests/CONTROLLING_ARTIFACTS.tsv](manifests/CONTROLLING_ARTIFACTS.tsv) for the two controlling PDFs. The analytic theory figure can be regenerated with Python, NumPy, and Matplotlib by following [the figure README](paper/master_r12/figures/README.md). Public archive-policy tests are under [tests/](tests/).
 
-The public mirror does **not** support a clean rebuild or full replay of the current R11/C9 validation suite: current Appendix A/B sources, current validation scripts, conference templates, build intermediates, and third-party full texts are excluded and ledgered. Recorded R10/C8 build, proof-replay, visual, and regression evidence remains preserved under [audit/plm_4b_c7_final_bounded_revision_r0/](audit/plm_4b_c7_final_bounded_revision_r0/) as historical lineage. Tests are corroborating evidence and do not replace analytic proof review or independent human verification.
+The public mirror does **not** support a clean rebuild or full replay of the current R12/C10 validation suite: current Appendix A/B sources, current validation scripts, conference templates, build intermediates, and third-party full texts are excluded and ledgered. Recorded R10/C8 build, proof-replay, visual, and regression evidence remains preserved under [audit/plm_4b_c7_final_bounded_revision_r0/](audit/plm_4b_c7_final_bounded_revision_r0/) as historical lineage. Tests are corroborating evidence and do not replace analytic proof review or independent external-human verification.
 
 ## Rights, review, and release boundaries
 

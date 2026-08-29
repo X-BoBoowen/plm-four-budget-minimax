@@ -9,15 +9,15 @@ The public archive supports four bounded forms of reproduction:
 3. regenerating the analytic theory figure; and
 4. running public archive-policy/exporter tests and selected public component validators.
 
-It does not support a clean rebuild or complete validation replay of current Master-R11/Candidate-C9. The missing dependencies are explicit below.
+It does not support a clean rebuild or complete validation replay of current Master-R12/Candidate-C10. The missing dependencies are explicit below.
 
 ## Verify hashes and counts
 
 From the repository root in PowerShell:
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/master_r11/main.pdf').Hash
-(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/iclr2027_candidate_c9/main.pdf').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/master_r12/main.pdf').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath 'paper/iclr2027_candidate_c10/main.pdf').Hash
 
 $public = Import-Csv 'manifests/PUBLIC_FILE_MANIFEST.tsv' -Delimiter "`t"
 $excluded = Import-Csv 'manifests/EXCLUSION_LEDGER.tsv' -Delimiter "`t"
@@ -32,15 +32,15 @@ $thirdParty.Count -eq $metadata.accounting.third_party_count
 Expected controlling hashes:
 
 ```text
-Master-R11  94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01
-Candidate-C9  94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01
+Master-R12  42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA
+Candidate-C10  42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA
 ```
 
 Use [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) as the binding source for the freeze time, counts, exclusion histogram, inventory digest, ledger hashes, and controlling-artifact bindings. Verify individual tracked files against [SHA256SUMS.txt](../manifests/SHA256SUMS.txt); use [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) for the row-level artifact roles.
 
 ## Regenerate the analytic figure
 
-Requirements: Python, NumPy, and Matplotlib. From `paper/master_r11/` run:
+Requirements: Python, NumPy, and Matplotlib. From `paper/master_r12/` run:
 
 ```text
 <PYTHON_EXECUTABLE> figures/+generate_theory_summary.py
@@ -48,9 +48,9 @@ Requirements: Python, NumPy, and Matplotlib. From `paper/master_r11/` run:
 
 The script and contract are public:
 
-- [generator](../paper/master_r11/figures/+generate_theory_summary.py);
-- [figure README](../paper/master_r11/figures/README.md); and
-- [figure contract](../paper/master_r11/figures/+FIGURE_CONTRACT.md).
+- [generator](../paper/master_r12/figures/+generate_theory_summary.py);
+- [figure README](../paper/master_r12/figures/README.md); and
+- [figure contract](../paper/master_r12/figures/+FIGURE_CONTRACT.md).
 
 The figure is generated from analytic formulas. It contains no empirical measurements or simulated performance evidence. The audited environment expected the CSV and PNG to reproduce byte-for-byte; PDF timestamps and generated SVG identifiers may vary without changing the plotted content.
 
@@ -78,8 +78,8 @@ That script targets Candidate-C1-R1 and Master-R3. It is historical evidence, no
 
 The current public source tree omits:
 
-- Master-R11 and Candidate-C9 Appendix A source;
-- Master-R11 and Candidate-C9 Appendix B source;
+- Master-R12 and Candidate-C10 Appendix A source;
+- Master-R12 and Candidate-C10 Appendix B source;
 - current `test_revision.py` and `verify_build.py` sources;
 - ICLR conference style and bibliography style files;
 - third-party full texts and extracted source payloads;
@@ -87,14 +87,14 @@ The current public source tree omits:
 
 These omissions are recorded in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv) and [THIRD_PARTY_LEDGER.tsv](../manifests/THIRD_PARTY_LEDGER.tsv). Because `main.tex` inputs excluded Appendix A/B and excluded third-party templates, a clean controlling-manuscript build is not possible from the public mirror alone. The R10/C8 build/test/proof-replay results are preserved as historical audit records under [`audit/plm_4b_c7_final_bounded_revision_r0/`](../audit/plm_4b_c7_final_bounded_revision_r0/), not claimed as a fresh public R11/C9 rebuild.
 
-The controlling PDFs record all substantive main text through page 9 and non-counted material beginning on page 10. Hash and layout checks do not create independent-human verification or author sign-off; both remain pending. The archive itself is not submission, acceptance, novelty, priority, OpenReview, or arXiv evidence.
+The controlling PDFs record all substantive main text through page 9 and non-counted material beginning on page 10. Author review and responsibility are recorded separately from the hash/layout checks; those checks do not create independent external-human review or audit. The archive itself is not submission, acceptance, novelty, priority, OpenReview, or arXiv evidence.
 
 ## Interpretation limits
 
 - Hash equality verifies bytes, not mathematical truth.
 - A regression pass verifies registered checks, not every possible defect.
 - A rendered-page match verifies recorded visual equivalence, not theorem correctness.
-- An AI red-team pass is not independent human verification.
+- An AI red-team pass is not independent external-human verification.
 - Obtaining excluded third-party dependencies does not grant permission to redistribute them.
 
 For evidence-type distinctions, see [VALIDATION_AND_AUDIT_INDEX.md](VALIDATION_AND_AUDIT_INDEX.md).

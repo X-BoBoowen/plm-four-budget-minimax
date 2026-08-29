@@ -5,7 +5,7 @@
 Use the following order when two records appear to disagree:
 
 1. [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) identifies the current manuscripts and hashes.
-2. [Master-R11](../paper/master_r11/main.pdf) controls the scientific statement; its [claim ledger](../paper/master_r11/MANUSCRIPT_CLAIM_LEDGER.md) and [proof index](../paper/master_r11/PROOF_LOCATION_INDEX.md) provide scope/location maps.
+2. [Master-R12](../paper/master_r12/main.pdf) controls the scientific statement; its [claim ledger](../paper/master_r12/MANUSCRIPT_CLAIM_LEDGER.md) and [proof index](../paper/master_r12/PROOF_LOCATION_INDEX.md) provide scope/location maps.
 3. [PUBLICATION_STATUS.md](../PUBLICATION_STATUS.md) states the current public progress and submission boundary.
 4. The historical R10/C8 bounded-revision [protocol](../strategy/plm_4b_c7_final_bounded_revision_r0/PROTOCOL.md), [claim rules](../strategy/plm_4b_c7_final_bounded_revision_r0/CLAIM_BOUNDARY_RULES.md), and [audits](../audit/plm_4b_c7_final_bounded_revision_r0/) explain the scientific lineage; the successor R11/C9 bindings are recorded in [SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json).
 5. Earlier phase decisions, root ledgers, manuscript versions, tests, and reviews are historical or supporting records. They do not override later authority by themselves.
@@ -43,9 +43,9 @@ Concrete negative examples are preserved in [IDEA_RANKING.md](../ideas/IDEA_RANK
 
 For a scientific claim:
 
-1. find its exact statement in [Master-R11 source](../paper/master_r11/main.tex) or PDF;
-2. check the [manuscript claim ledger](../paper/master_r11/MANUSCRIPT_CLAIM_LEDGER.md);
-3. follow the [proof location index](../paper/master_r11/PROOF_LOCATION_INDEX.md);
+1. find its exact statement in [Master-R12 source](../paper/master_r12/main.tex) or PDF;
+2. check the [manuscript claim ledger](../paper/master_r12/MANUSCRIPT_CLAIM_LEDGER.md);
+3. follow the [proof location index](../paper/master_r12/PROOF_LOCATION_INDEX.md);
 4. inspect the relevant public appendix source or the PDF when a source is excluded;
 5. read the current proof/audit record for known repairs and limitations;
 6. treat tests and AI reviews as supporting, not controlling, evidence.
@@ -62,4 +62,4 @@ Opaque sensitive rows should remain opaque. Do not try to reconstruct private pa
 
 Historical terminals, failures, parks, percentages, and Candidate generations remain as recorded. A new public snapshot may append a successor and update the public guide, but it must not rewrite an older phase to make the path appear linear or uniformly successful. See [PUBLIC_RELEASE_POLICY.md](PUBLIC_RELEASE_POLICY.md).
 
-Master-R10/Candidate-C8 therefore remain historical lineage beneath the controlling Master-R11/Candidate-C9 pair. The successor keeps formal progress at 92%; 95% is not adopted, and independent-human verification and author sign-off remain pending.
+Master-R11/Candidate-C9 are the immediate historical parent of the controlling Master-R12/Candidate-C10 pair; Master-R10/Candidate-C8 remain earlier lineage. The successor keeps formal progress at 92%, and 95% is not adopted. Author review and responsibility are recorded, but no independent external-human peer review or audit is claimed.

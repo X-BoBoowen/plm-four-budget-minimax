@@ -25,11 +25,11 @@ The final bounded protocol states the evidence hierarchy directly: analytic proo
 | [BUILD_AND_VISUAL_AUDIT.md](../audit/plm_4b_c7_final_bounded_revision_r0/BUILD_AND_VISUAL_AUDIT.md) | 42-page builds, controlling hashes, clean registered log checks, anonymity scan, page-text/render equality, and visual inspection |
 | [TEST_REPORT.md](../audit/plm_4b_c7_final_bounded_revision_r0/TEST_REPORT.md) | 301/301 historical, 141/141 revision, 82/82 selector, 3/3 constant-DAG, zero exact-boundary failures, and 23/23 final PDF/build/render checks |
 
-These are preserved records from the R10/C8 final bounded revision. They remain scientific lineage for R11/C9, but they are not a fresh public rebuild or complete replay of the controlling successor.
+These are preserved records from the R10/C8 final bounded revision. They remain scientific lineage for R12/C10, but they are not a fresh public rebuild or complete replay of the controlling successor.
 
 ## Controlling successor record
 
-[SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) and [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) bind Master-R11/Candidate-C9 and their shared SHA-256 `94DAF8020421BE476477DFB190906B6BB40F6A160725FA000DA62825237E7A01`. The controlling PDFs have 42 pages; all substantive main text, including the complete Conclusion, ends on page 9, and page 10 starts non-counted material. The public mirror excludes the current Appendix A/B and third-party style payloads, so this archive does not claim a clean R11/C9 rebuild.
+[SNAPSHOT_METADATA.json](../manifests/SNAPSHOT_METADATA.json) and [CONTROLLING_ARTIFACTS.tsv](../manifests/CONTROLLING_ARTIFACTS.tsv) bind Master-R12/Candidate-C10 and their shared SHA-256 `42B4F0EA414C33082E9865008A89336E9E69F15B1ADD58557F04AF6F906399AA`. The controlling PDFs have 42 pages; all substantive main text, including the complete Conclusion, ends on page 9, and page 10 starts non-counted material. The public mirror excludes the current Appendix A/B and third-party style payloads, so this archive does not claim a clean R12/C10 rebuild.
 
 ## Public mathematical checks
 
@@ -43,7 +43,7 @@ Public executable evidence remains in several historical/component validation su
 
 Their ledgers and outputs state the exact scope of each check. A passing component test must not be promoted into a claim that every current source or dependency was replayed.
 
-The final R10/C8 scripts `validation/plm_4b_c7_final_bounded_revision_r0/test_revision.py` and `verify_build.py` are excluded as sensitive. Their hashes are recorded in the public final [TEST_REPORT.md](../audit/plm_4b_c7_final_bounded_revision_r0/TEST_REPORT.md), and their exclusion rows are in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv). Current R11/C9 excluded-source accounting is also in that ledger.
+The final R10/C8 scripts `validation/plm_4b_c7_final_bounded_revision_r0/test_revision.py` and `verify_build.py` are excluded as sensitive. Their hashes are recorded in the public final [TEST_REPORT.md](../audit/plm_4b_c7_final_bounded_revision_r0/TEST_REPORT.md), and their exclusion rows are in [EXCLUSION_LEDGER.tsv](../manifests/EXCLUSION_LEDGER.tsv). Current R12/C10 excluded-source accounting is also in that ledger.
 
 ## Build, visual, and anonymity evidence
 
@@ -55,7 +55,7 @@ The preserved R10/C8 public build report records:
 - identical extracted page text and 42/42 matching rendered page hashes; and
 - visual inspection of all pages plus focused proof/bookkeeping pages.
 
-This is strong historical build/visual evidence for the recorded environment. It is not a claim that the public mirror can rebuild R11/C9, because current Appendix A/B and third-party templates are absent.
+This is strong historical build/visual evidence for the recorded environment. It is not a claim that the public mirror can rebuild R12/C10, because current Appendix A/B and third-party templates are absent.
 
 ## AI-assisted review evidence
 
@@ -63,7 +63,7 @@ The archive includes hostile and reviewer-style reports under [`review/`](../rev
 
 [RETURN_INTAKE.md](../strategy/plm_4b_c7_final_bounded_revision_r0/RETURN_INTAKE.md) identifies the mathematical and AC/significance returns as external AI red-team evidence and assigns zero human-review and submission-readiness credit. Model/provider outputs are untrusted review evidence: useful for generating attacks and checks, but every substantive claim requires verification against the manuscript, proof, source, or primary literature.
 
-There is no independent human peer review or independent human audit in this public record. Explicit author sign-off also remains pending. Formal progress remains 92%; 95% is not adopted.
+There is no independent external-human peer review or independent external-human audit in this public record. Author review and responsibility are recorded. Formal progress remains 92%; 95% is not adopted.
 
 ## Package audits and excluded payloads
 
@@ -75,7 +75,7 @@ An exclusion row proves that a source item was classified and omitted under the 
 
 Before relying on a validation statement, ask:
 
-1. Is this the controlling R11/C9 record, the historical R10/C8 scientific audit set, or another historical/component record?
+1. Is this the controlling R12/C10 record, the immediate R11/C9 parent, the historical R10/C8 scientific audit set, or another historical/component record?
 2. Is the underlying source public, or only its audit/hash/exclusion record?
 3. Does the evidence test code, replay a proof, inspect a build, or simulate a review?
 4. Does the statement preserve the theorem field and contribution boundary?
@@ -83,4 +83,4 @@ Before relying on a validation statement, ask:
 
 For executable limits and commands, continue to [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
-The archive is not submission, acceptance, novelty, priority, OpenReview, or arXiv evidence, and no public repository link belongs inside anonymous Candidate-C9.
+The archive is not submission, acceptance, novelty, priority, OpenReview, or arXiv evidence, and no public repository link belongs inside anonymous Candidate-C10.
